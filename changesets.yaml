@@ -1,0 +1,30 @@
+# dart_changesets configuration — release train for the steward_cli package.
+# Pending intent files live in .changesets/*.md and name the Dart package
+# `steward_cli` (the versioned product package in packages/steward_cli).
+packages_dir: packages
+tag_format: 'steward_cli-v{version}'
+product_tag:
+  package: steward_cli
+  format: 'v{version}'
+version_files:
+  steward_cli:
+    - path: package.json
+      pattern: '"version": "{version}"'
+    - path: packages/steward_cli/lib/src/steward_version.dart
+      pattern: "const stewardPackageVersion = '{version}';"
+    - path: packages/steward_cli/server.json
+      pattern: '"version": "{version}"'
+    - path: packages/steward_cli/server.json
+      pattern: 'ghcr.io/arenukvern/steward-mcp:{version}'
+    - path: .plugin/plugin.json
+      pattern: '"version": "{version}"'
+    - path: .claude-plugin/plugin.json
+      pattern: '"version": "{version}"'
+    - path: .codex-plugin/plugin.json
+      pattern: '"version": "{version}"'
+    - path: .cursor-plugin/plugin.json
+      pattern: '"version": "{version}"'
+    - path: .claude-plugin/marketplace.json
+      pattern: '"version": "{version}"'
+    - path: .cursor-plugin/marketplace.json
+      pattern: '"version": "{version}"'

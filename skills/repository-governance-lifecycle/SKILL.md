@@ -7,7 +7,7 @@ license: MIT
 type: governance
 metadata:
   author: skill-steward
-  version: "1.3.0"
+  version: "1.3.1"
   category: governance
 ---
 

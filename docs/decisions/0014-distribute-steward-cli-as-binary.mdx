@@ -43,4 +43,4 @@ We will transition `steward_cli` to ship as precompiled target-specific binaries
 
 * `scripts/build_release_artifacts.sh` added to compile `steward_cli`.
 * `install.sh` added to the repository root.
-* `.github/workflows/release.yml` automates target compilation and asset attachment for `v*` GitHub Releases after the Changesets Version PR merges.
+* `.github/workflows/release.yml` runs the `dart_changesets` Version PR train and creates the `vX.Y.Z` product tag/release; `.github/workflows/publish.yml` compiles and attaches the target binaries and checksums to that `vX.Y.Z` GitHub Release after the Version PR merges (see [ADR 0029](0029-adopt-dart-changesets-for-steward-cli)).

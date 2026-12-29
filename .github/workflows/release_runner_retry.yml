@@ -2,7 +2,7 @@ name: Release runner acquisition retry
 
 on:
   workflow_run:
-    workflows: [Release]
+    workflows: [Release, Publish]
     types: [completed]
 
 permissions:
@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   maybe-rerun:
-    name: Retry Release after macOS runner acquisition cancel
+    name: Retry Release/Publish after macOS runner acquisition cancel
     if: >-
       (github.event.workflow_run.conclusion == 'cancelled' ||
         github.event.workflow_run.conclusion == 'failure') &&
@@ -21,6 +21,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RUN_ID: ${{ github.event.workflow_run.id }}
+          WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
+          WORKFLOW_NAME: ${{ github.event.workflow_run.name }}
           HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
           REPOSITORY: ${{ github.repository }}
         shell: bash
@@ -32,6 +34,8 @@ jobs:
           const runId = Number(process.env.RUN_ID);
           const repo = process.env.REPOSITORY;
           const branch = process.env.HEAD_BRANCH;
+          const workflowId = process.env.WORKFLOW_ID || 'release.yml';
+          const workflowName = process.env.WORKFLOW_NAME || 'Release';
 
           function ghApi(path) {
             return JSON.parse(
@@ -42,16 +46,26 @@ jobs:
             );
           }
 
-          const { workflow_runs } = ghApi(
-            `/repos/${repo}/actions/workflows/release.yml/runs?branch=${encodeURIComponent(branch)}&per_page=1`,
-          );
-          const newest = workflow_runs[0];
-          if (newest && newest.id !== runId) {
-            console.error(
-              `release_runner_retry: newer Release run ${newest.id} on ${branch} (head ${newest.head_sha}); skip trigger ${runId}.`,
-            );
-            process.stdout.write('skip');
-            process.exit(0);
+          // Tag-ref runs may not match a branch filter; a query failure only
+          // disables the newer-run guard, never the acquisition retry.
+          if (branch) {
+            try {
+              const { workflow_runs } = ghApi(
+                `/repos/${repo}/actions/workflows/${encodeURIComponent(workflowId)}/runs?branch=${encodeURIComponent(branch)}&per_page=1`,
+              );
+              const newest = workflow_runs[0];
+              if (newest && newest.id !== runId) {
+                console.error(
+                  `release_runner_retry: newer ${workflowName} run ${newest.id} on ${branch} (head ${newest.head_sha}); skip trigger ${runId}.`,
+                );
+                process.stdout.write('skip');
+                process.exit(0);
+              }
+            } catch (e) {
+              console.error(
+                `release_runner_retry: newer-run check skipped (${e.message}).`,
+              );
+            }
           }
 
           const { jobs } = ghApi(

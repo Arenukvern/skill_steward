@@ -45,7 +45,7 @@ ROOT="$(git rev-parse --show-toplevel)"
 cd "$ROOT"
 
 if [[ -z "$VERSION" ]]; then
-  VERSION="$(node -p "require('./package.json').version")"
+  VERSION="$(sed -nE "s/^version:[[:space:]]*([^[:space:]]+).*$/\1/p" packages/steward_cli/pubspec.yaml | head -n1)"
 fi
 
 if [[ ! "$VERSION" =~ ^v?[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$ ]]; then

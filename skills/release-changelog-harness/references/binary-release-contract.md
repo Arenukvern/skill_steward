@@ -18,7 +18,7 @@ Meta repos that ship **only** `SKILL.md` + docs use `npx skills`. Skill Steward 
 
 Binary trains still obey the **release legibility contract** from `SKILL.md`:
 
-1. Version/changelog in git (release-please, Changesets, or `CHANGELOG.md`).
+1. Version/changelog in git (release-please, Changesets/`dart_changesets`, or `CHANGELOG.md`).
 2. Tag `vX.Y.Z` is the publish event.
 3. CI attaches **artifacts that match** the tagged version (no “latest main” ambiguity).
 4. `install.sh` (or equivalent) defaults to **same version** as plugin manifest / expected server version when applicable.
@@ -31,7 +31,8 @@ tool/release/build_release_artifacts.sh    # compile executable per triple
 dist/release/*.tar.gz                      # bin/* + LICENSE
 dist/release/checksums.txt                 # sha256 of tarballs
 install.sh                                 # curl-friendly; no clone
-.github/workflows/release.yml              # single owner, or tag workflow with explicit token/handoff
+.github/workflows/release.yml              # version PR + product tag/release (or single owner)
+.github/workflows/publish.yml               # per-tag binary build/upload/verify (or dispatched leg)
 ```
 
 **CI matrix (typical):** `darwin-arm64`, `linux-x64` — add triples only when you will test them.
@@ -82,16 +83,18 @@ Pick one SSOT; sync everything else in the release PR:
 **Gate:** CI script fails if plugin manifest, embedded runtime version, and release asset names disagree.
 
 ### Polyglot Tooling and Version Synchronization
-* **Language Parity:** If the repository uses a Node-based version manager (such as Changesets) but the CLI or executable product is built in another language (e.g. Dart, Rust, Go), write any version-synchronization or packaging scripts in the product's primary language (e.g. `.dart` or `.rs` scripts) rather than Node/JavaScript.
-* **Why:** This maintains toolchain uniformity, type safety, and avoids introducing alien runtime dependencies (like Node/npm packages) inside compiler-specific package directories. Run them via the package manager scripts (e.g. `"changeset:version": "changeset version && dart run tool/sync_versions.dart"`).
+* **Language Parity:** If the repository uses a Node-based version manager (such as Changesets) but the CLI or executable product is built in another language (e.g. Dart, Rust, Go), prefer a native generator when one exists (e.g. `dart_changesets` for Dart/Flutter) or write any version-synchronization or packaging scripts in the product's primary language (e.g. `.dart` or `.rs` scripts) rather than Node/JavaScript.
+* **Why:** This maintains toolchain uniformity, type safety, and avoids introducing alien runtime dependencies (like Node/npm packages) inside compiler-specific package directories.
+* **Declared sync (`dart_changesets`):** `changesets.yaml` `version_files` lists every copy of the version (JSON manifest fields, embedded runtime constants, registry manifests) relative to the repo root and fails loudly on zero or ambiguous matches. `product_tag: {package: <pkg>, format: 'v{version}'}` keeps the public `vX.Y.Z` tag while per-package tags drive dispatch; no bespoke sync script is needed.
 
 ### GitHub Actions Trigger Limitations (GITHUB_TOKEN vs. PAT)
 * **Problem:** When a release workflow (such as `changesets/action` or a version bump commit step) pushes a Git tag using the default GitHub `GITHUB_TOKEN` credentials, GitHub will **not** trigger subsequent workflows (like a binary compilation workflow) configured to run on tag push (`on: push: tags`). This is a security feature to prevent recursive actions.
 * **Solutions:**
   1. **Prefer a single release owner:** Keep tag creation, artifact build, GitHub Release creation/update, asset upload, and postflight verification in the same workflow run. This works with `GITHUB_TOKEN` when workflow write permissions are enabled.
-  2. **Configure a PAT/App Token:** Authenticate the checkout and release steps in the tagging workflow using a Personal Access Token (PAT) or GitHub App installation token. Pushes made using custom tokens will correctly trigger tag-based workflows.
-  3. **Trigger on Workflow Run:** Alternatively, configure the binary release workflow to trigger upon the successful completion of the release/tagging workflow using `on: workflow_run`.
-  4. **Provide Manual Fallbacks:** Support a manual trigger (`on: workflow_dispatch`) or a manual tag re-push step (deleting and pushing the tag from a developer machine) to trigger compilation if automatic triggers fail.
+  2. **Dispatch explicitly with `gh workflow run`:** A `dart_changesets` action can create the product tag/release and start a per-tag publish workflow (`on: workflow_dispatch` with `tag`/`execute` inputs) using `GITHUB_TOKEN` plus `actions: write`; dispatching is not a tag-push trigger, so GitHub does not suppress it.
+  3. **Configure a PAT/App Token:** Authenticate the checkout and release steps in the tagging workflow using a Personal Access Token (PAT) or GitHub App installation token. Pushes made using custom tokens will correctly trigger tag-based workflows.
+  4. **Trigger on Workflow Run:** Alternatively, configure the binary release workflow to trigger upon the successful completion of the release/tagging workflow using `on: workflow_run`.
+  5. **Provide Manual Fallbacks:** Support a manual trigger (`on: workflow_dispatch`) on the per-tag publish workflow so an existing `vX.Y.Z` release can be rebuilt/finished without moving tags if automatic dispatch fails.
 
 ## MoE — is “don’t clone” always best?
 
@@ -119,6 +122,7 @@ Pick one SSOT; sync everything else in the release PR:
 
 - [ ] `build_release_artifacts.sh` (or Makefile `release-artifacts`) documented in DX_FAQ
 - [ ] `install.sh` supports `--version`, env override, checksum verify
+- [ ] Version SSOT declared once (`dart_changesets` `version_files` or equivalent) and drift-gated in CI
 - [ ] One release owner uploads tarballs + `checksums.txt` after version/changelog/tag truth is established
 - [ ] Postflight checks latest release tag, required assets, checksums, and stale install pins
 - [ ] Plugin / MCP config docs point to **binary path**, not `git clone && make`

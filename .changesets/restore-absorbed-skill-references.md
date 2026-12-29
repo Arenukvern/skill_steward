@@ -1,5 +1,5 @@
 ---
-"skill-steward": patch
+'steward_cli': patch
 ---
 
 Restore the compact procedures lost in the 0.6.0 skill consolidation inside their absorbing guild skills instead of restoring standalone directories. `repository-governance-lifecycle` gains `references/mixture-of-experts.md` (ADR-level MoE audit procedure), `references/storytelling-ethics.md` (role ledger, creation/application ethics gates, disclosure block), and `references/applicable-science.md` (elicitation prompts and virtue → proxy → limit matrix), plus a truthful `charter-and-ethics.md` note; `skill-authoring-lifecycle` gains `references/marketplace-setup.md` (layers, public/private decision matrix, host manifest boundaries, scaffold layouts, private-marketplace checklist, repo-local copy/init pattern); `harness-engineering-lifecycle` gains `references/mcp-production-practices.md` (design, transport, auth, operations, gateways, legibility). Each skill links its new references in `SKILL.md`, records provenance in `sources.md`, adds an eval case and T-row in `references/evals.md`.

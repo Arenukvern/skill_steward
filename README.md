@@ -245,7 +245,9 @@ skill_steward/              # GitHub: Arenukvern/skill_steward
 ├── install.sh              # Precompiled binary bootstrapper script
 ├── docs.json               # docs.page configuration
 ├── skills.sh.json          # skills.sh directory configuration
-├── CHANGELOG.md            # Version changelog (via Changesets)
+├── changesets.yaml         # dart_changesets release train + version_files sync
+├── .changesets/            # Pending release intent files (package steward_cli)
+├── CHANGELOG.md            # Version changelog (via dart_changesets)
 └── AGENTS.md               # Agent entry map
 ```
 

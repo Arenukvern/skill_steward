@@ -142,7 +142,8 @@
         { "title": "0025 — Steward presence readiness", "href": "/decisions/0025-steward-presence-readiness-signs" },
         { "title": "0026 — Parallel acceleration", "href": "/decisions/0026-parallel-acceleration-governance" },
         { "title": "0027 — T-named quality gates", "href": "/decisions/0027-t-named-skill-quality-gates" },
-        { "title": "0028 — Grounded output guidance", "href": "/decisions/0028-grounded-output-guidance" }
+        { "title": "0028 — Grounded output guidance", "href": "/decisions/0028-grounded-output-guidance" },
+        { "title": "0029 — dart_changesets for steward_cli", "href": "/decisions/0029-adopt-dart-changesets-for-steward-cli" }
       ]
     },
     {

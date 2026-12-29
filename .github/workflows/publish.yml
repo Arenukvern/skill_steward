@@ -1,0 +1,322 @@
+# Per-tag publish leg for steward_cli. There is no pub.dev publish: the
+# dart_changesets action dispatches this workflow for the steward_cli-vX.Y.Z
+# package tag after the version PR merges, and creates the product tag and
+# GitHub Release vX.Y.Z. This workflow builds the binaries, attaches them to
+# the GitHub Release, verifies the release trust contract, and queues the MCP
+# Registry publish. Manual dispatch with a vX.Y.Z or steward_cli-vX.Y.Z tag
+# rebuilds and finishes an existing release without moving tags.
+name: Publish
+
+on:
+  push:
+    tags:
+      - 'steward_cli-v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: >-
+          Tag to publish assets for: package tag steward_cli-vX.Y.Z (as
+          dispatched by the dart_changesets action) or product tag vX.Y.Z
+          (manual recovery for an existing release).
+        required: true
+        type: string
+      execute:
+        description: >-
+          Build and upload release assets. Uncheck to validate the tag only.
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-publish-${{ github.event.inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Validate release tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      source_tag: ${{ steps.resolve.outputs.source_tag }}
+      source_sha: ${{ steps.resolve.outputs.source_sha }}
+      product_tag: ${{ steps.resolve.outputs.product_tag }}
+      version: ${{ steps.resolve.outputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Resolve release tag
+        id: resolve
+        env:
+          INPUT_TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          raw="$INPUT_TAG"
+          semver_re='[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?'
+          if [[ "$raw" =~ ^steward_cli-v(${semver_re})$ ]]; then
+            version="${BASH_REMATCH[1]}"
+            package_tag="steward_cli-v$version"
+            product_tag="v$version"
+            source_tag="$package_tag"
+          elif [[ "$raw" =~ ^v(${semver_re})$ ]]; then
+            version="${BASH_REMATCH[1]}"
+            package_tag="steward_cli-v$version"
+            product_tag="v$version"
+            source_tag="$product_tag"
+          else
+            echo "::error::tag must match steward_cli-vX.Y.Z or vX.Y.Z (got: $raw)."
+            exit 1
+          fi
+
+          git fetch --force --tags origin >/dev/null 2>&1 || true
+          git rev-parse -q --verify "refs/tags/$source_tag" >/dev/null || {
+            echo "::error::Tag $source_tag does not exist on this repository."
+            exit 1
+          }
+          source_sha="$(git rev-list -n 1 "refs/tags/$source_tag")"
+          if git rev-parse -q --verify "refs/tags/$package_tag" >/dev/null && git rev-parse -q --verify "refs/tags/$product_tag" >/dev/null; then
+            package_sha="$(git rev-list -n 1 "refs/tags/$package_tag")"
+            product_sha="$(git rev-list -n 1 "refs/tags/$product_tag")"
+            if [[ "$package_sha" != "$product_sha" ]]; then
+              echo "::error::$product_tag ($product_sha) and $package_tag ($package_sha) point to different commits."
+              exit 1
+            fi
+          fi
+
+          pubspec_version="$(git show "$source_sha:packages/steward_cli/pubspec.yaml" | sed -nE 's/^version:[[:space:]]*([^[:space:]]+).*$/\1/p' | head -n1)"
+          if [[ "$pubspec_version" != "$version" ]]; then
+            echo "::error::Tag $source_tag has pubspec version $pubspec_version; expected $version."
+            exit 1
+          fi
+          pkg_json_version="$(git show "$source_sha:package.json" | node -pe "JSON.parse(fs.readFileSync(0,'utf8')).version")"
+          if [[ "$pkg_json_version" != "$version" ]]; then
+            echo "::error::Tag $source_tag has package.json version $pkg_json_version; expected $version."
+            exit 1
+          fi
+          if ! git show "$source_sha:CHANGELOG.md" | grep -Eq "^##[[:space:]]+$version([[:space:]]|$)"; then
+            echo "::error::CHANGELOG.md has no section for $version at tag $source_tag."
+            exit 1
+          fi
+
+          {
+            echo "source_tag=$source_tag"
+            echo "source_sha=$source_sha"
+            echo "product_tag=$product_tag"
+            echo "version=$version"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Check out release source
+        uses: actions/checkout@v5
+        with:
+          ref: refs/tags/${{ steps.resolve.outputs.source_tag }}
+          persist-credentials: false
+
+      - name: Assert checkout at release source
+        env:
+          SOURCE_TAG: ${{ steps.resolve.outputs.source_tag }}
+          SOURCE_SHA: ${{ steps.resolve.outputs.source_sha }}
+        run: |
+          set -euo pipefail
+          head_sha="$(git rev-parse HEAD)"
+          if [[ "$head_sha" != "$SOURCE_SHA" ]]; then
+            echo "::error::Checkout is $head_sha but $SOURCE_TAG is $SOURCE_SHA."
+            exit 1
+          fi
+
+      - name: Verify MCP registry version contracts
+        run: bash packages/steward_cli/tool/contracts/check_mcp_registry.sh
+
+  build-release-assets:
+    name: Build release assets (${{ matrix.triple }})
+    needs: prepare
+    if: >-
+      needs.prepare.result == 'success' &&
+      (github.event_name == 'push' || inputs.execute == true)
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - triple: darwin-arm64
+            # macos-14 arm64 runners retired 2026-11-02; macos-15 is Apple Silicon.
+            runner: macos-15
+          - triple: linux-x64
+            runner: ubuntu-latest
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: refs/tags/${{ needs.prepare.outputs.source_tag }}
+          persist-credentials: false
+
+      - name: Assert checkout at release source
+        env:
+          SOURCE_TAG: ${{ needs.prepare.outputs.source_tag }}
+          SOURCE_SHA: ${{ needs.prepare.outputs.source_sha }}
+        run: |
+          set -euo pipefail
+          head_sha="$(git rev-parse HEAD)"
+          if [[ "$head_sha" != "$SOURCE_SHA" ]]; then
+            echo "::error::Checkout is $head_sha but $SOURCE_TAG is $SOURCE_SHA."
+            exit 1
+          fi
+
+      - name: Setup Dart SDK
+        uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+
+      - name: Install steward_cli dependencies
+        working-directory: packages/steward_cli
+        run: dart pub get
+
+      - name: Build release artifact
+        env:
+          RELEASE_VERSION: ${{ needs.prepare.outputs.version }}
+          RELEASE_TRIPLE: ${{ matrix.triple }}
+        run: |
+          bash scripts/build_release_artifacts.sh \
+            --version "$RELEASE_VERSION" \
+            --triple "$RELEASE_TRIPLE"
+
+      - name: Upload release tarball
+        uses: actions/upload-artifact@v6
+        with:
+          name: release-${{ matrix.triple }}
+          path: dist/release/steward_*_${{ matrix.triple }}.tar.gz
+          if-no-files-found: error
+
+  github-release:
+    name: Create GitHub Release
+    needs: [prepare, build-release-assets]
+    if: >-
+      !cancelled() &&
+      needs.prepare.result == 'success' &&
+      needs.build-release-assets.result == 'success' &&
+      (github.event_name == 'push' || inputs.execute == true)
+    env:
+      RELEASE_TAG: ${{ needs.prepare.outputs.product_tag }}
+      RELEASE_VERSION: ${{ needs.prepare.outputs.version }}
+      SOURCE_TAG: ${{ needs.prepare.outputs.source_tag }}
+      SOURCE_SHA: ${{ needs.prepare.outputs.source_sha }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: refs/tags/${{ needs.prepare.outputs.source_tag }}
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Assert checkout at release source
+        run: |
+          set -euo pipefail
+          head_sha="$(git rev-parse HEAD)"
+          if [[ "$head_sha" != "$SOURCE_SHA" ]]; then
+            echo "::error::Checkout is $head_sha but $SOURCE_TAG is $SOURCE_SHA."
+            exit 1
+          fi
+
+      - name: Wait for product tag
+        run: |
+          set -euo pipefail
+          # On the version-PR merge, dart_changesets creates the product tag
+          # right after dispatching this workflow for the package tag.
+          for attempt in $(seq 1 36); do
+            if git ls-remote --exit-code --tags origin "refs/tags/$RELEASE_TAG" >/dev/null 2>&1; then
+              break
+            fi
+            if [[ "$attempt" -eq 36 ]]; then
+              echo "::error::Product tag $RELEASE_TAG does not exist." >&2
+              exit 1
+            fi
+            sleep 5
+          done
+          if ! git rev-parse -q --verify "refs/tags/$RELEASE_TAG" >/dev/null 2>&1; then
+            git fetch --force --tags origin >/dev/null 2>&1 || true
+          fi
+          product_sha="$(git rev-list -n 1 "refs/tags/$RELEASE_TAG")"
+          if [[ "$product_sha" != "$SOURCE_SHA" ]]; then
+            echo "::error::$RELEASE_TAG points to $product_sha; expected $SOURCE_SHA." >&2
+            exit 1
+          fi
+
+      - name: Download release tarballs
+        uses: actions/download-artifact@v6
+        with:
+          path: dist/release
+          merge-multiple: true
+
+      - name: Generate checksums
+        run: |
+          set -euo pipefail
+          cd dist/release
+          sha256sum -- *.tar.gz > checksums.txt
+          grep -q " steward_${RELEASE_VERSION}_linux-x64.tar.gz$" checksums.txt
+
+      - name: Extract release notes
+        run: |
+          python3 - <<'PY'
+          import os
+          import pathlib
+          import re
+          import sys
+
+          version = os.environ["RELEASE_VERSION"]
+          changelog = pathlib.Path("CHANGELOG.md").read_text()
+          match = re.search(
+              rf"^## {re.escape(version)}\n(?P<body>.*?)(?=^## |\Z)",
+              changelog,
+              flags=re.M | re.S,
+          )
+          if not match:
+              sys.exit(f"Could not find CHANGELOG.md section for {version}")
+          pathlib.Path("release-notes.md").write_text(match.group("body").strip() + "\n")
+          PY
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release edit "$RELEASE_TAG" \
+              --title "$RELEASE_TAG" \
+              --notes-file release-notes.md \
+              --latest
+          else
+            gh release create "$RELEASE_TAG" \
+              --title "$RELEASE_TAG" \
+              --notes-file release-notes.md \
+              --verify-tag \
+              --latest
+          fi
+          gh release upload "$RELEASE_TAG" dist/release/*.tar.gz dist/release/checksums.txt --clobber
+
+      - name: Verify release trust contract
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          bash scripts/verify_release.sh \
+            --repo "$GITHUB_REPOSITORY" \
+            --version "$RELEASE_VERSION"
+
+      # gh release create/upload uses GITHUB_TOKEN, so tag/release push does
+      # not fire dependent workflows; dispatch MCP publish explicitly after
+      # assets upload.
+      - name: Queue MCP Registry publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh workflow run publish_mcp_registry.yml \
+            -f version="${RELEASE_VERSION}"

@@ -8,6 +8,12 @@ informed:
 
 # Adopt Changesets for repo release notes
 
+> **Amended by [ADR 0029](0029-adopt-dart-changesets-for-steward-cli):** the
+> Changesets-style engine is now `dart_changesets` for `packages/steward_cli`;
+> intent files live in `.changesets/*.md` naming the package `steward_cli`,
+> and version sync is declared in `changesets.yaml`. The release legibility
+> contract in this ADR is unchanged.
+
 ## Context and Problem Statement
 
 Skill Steward is a **meta** repository: consumers care about skill content, install paths, docs, and validation behavior—not npm library semver in the traditional sense. Releases still need to be **legible**: what changed, for whom, and at which repo version.

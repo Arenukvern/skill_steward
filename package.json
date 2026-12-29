@@ -18,9 +18,11 @@
     "steward:analyze": "cd packages/steward_cli && dart pub get && dart analyze --fatal-infos",
     "steward:test": "cd packages/steward_cli && dart pub get && dart test",
     "agent:bundle:check": "dart run tool/install_agent_bundle.dart all --check",
-    "changeset": "changeset",
-    "changeset:version": "changeset version && dart run packages/steward_cli/tool/sync_versions.dart",
-    "changeset:status": "changeset status",
+    "changesets": "dart run dart_changesets@^1.0.4",
+    "changesets:add": "dart run dart_changesets@^1.0.4 add",
+    "changesets:status": "dart run dart_changesets@^1.0.4 status",
+    "changesets:version": "dart run dart_changesets@^1.0.4 version",
+    "changesets:doctor": "dart run dart_changesets@^1.0.4 doctor --no-network",
     "release:tag": "bash scripts/tag_release.sh",
     "release:verify": "bash scripts/verify_release.sh",
     "mcp:registry:check": "bash packages/steward_cli/tool/contracts/check_mcp_registry.sh"
@@ -30,7 +32,6 @@
     "pnpm": ">=9"
   },
   "devDependencies": {
-    "@changesets/cli": "^2.31.0",
     "@docs.page/cli": "^1.0.4"
   }
 }

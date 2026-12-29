@@ -1,0 +1,172 @@
+---
+status: accepted
+date: 2026-12-29
+decision-makers: Skill Steward maintainers
+consulted:
+informed:
+---
+
+# Adopt dart_changesets for steward_cli releases
+
+## Context and Problem Statement
+
+[ADR 0009](0009-adopt-changesets-for-repo-releases) adopted Changesets for
+structured release notes and [ADR 0013](0013-automated-release-via-changesets-action)
+automated the root `package.json` Version PR with `changesets/action@v1`.
+The repository then grew a real Dart release package, `steward_cli`, with
+[ADR 0014](0014-distribute-steward-cli-as-binary) binary distribution via
+`vX.Y.Z` GitHub Releases and `install.sh`, plus MCP Registry publishing from
+`packages/steward_cli/server.json`.
+
+The Node Changesets train versioned a private root npm package, not the Dart
+package actually compiled into release binaries. Keeping `package.json`,
+`pubspec.yaml`, `steward_version.dart`, `server.json`, plugin manifests, and
+marketplace entries aligned needed the custom `sync_versions.dart` generator
+and the Node runtime was only present for release bookkeeping.
+
+## Decision Drivers
+
+* **One version SSOT** — the packaged artifact is `steward_cli`; its
+  `pubspec.yaml` should own the version.
+* **Dart-native release tooling** — contributors and CI already require Dart
+  SDK; release bookkeeping should not depend on Node/npm changesets.
+* **Preserve the public contract** — `vX.Y.Z` product tags, GitHub Release
+  binaries + `checksums.txt`, `install.sh`, and MCP Registry publish stay
+  unchanged.
+* **Explicit, reviewable intent** — `.changesets/*.md` files still carry
+  changelog prose per consumer-facing PR.
+* **Loud drift failures** — version sync is declared and validated, not
+  silently rewritten by a bespoke script.
+
+## Considered Options
+
+* **Keep Node Changesets + `sync_versions.dart`** — works today, but adds a
+  second package ecosystem and a custom sync script that can drift.
+* **Manual `pubspec.yaml` + CHANGELOG** — fewer tools, but loses PR-time
+  intent files and the mechanical version-PR gate.
+* **`dart_changesets` for `steward_cli` (chosen)** — a Changesets-style Dart
+  engine with `.changesets/*.md` intents, a version PR, `version_files`
+  sync, and a `product_tag` that keeps the `vX.Y.Z` release contract.
+
+## Decision Outcome
+
+Chosen option: **`dart_changesets` for `steward_cli`**, replacing Node
+`@changesets/cli` and `scripts/tag_release.sh` in the automated train.
+
+### Configuration and version sync
+
+`changesets.yaml` at the repository root:
+
+* Discovers `packages/steward_cli` (`packages_dir: packages`).
+* Sets `tag_format: 'steward_cli-v{version}'` for per-package tags and
+  `product_tag: {package: steward_cli, format: 'v{version}'}` for the public
+  binary tag and GitHub Release.
+* Declares `version_files` for `steward_cli` so the version PR updates every
+  SSOT copy from the current `pubspec.yaml` version: root `package.json`,
+  `packages/steward_cli/lib/src/steward_version.dart`,
+  `packages/steward_cli/server.json` (version and OCI identifier), the four
+  root plugin manifests, and the two root marketplace entries. A zero or
+  ambiguous match fails the version PR loudly.
+* Does **not** mark the package `publish_to: none`: `dart_changesets` treats
+  `publish_to: none` as private and skips releasing it. `steward_cli` remains
+  a release package without a pub.dev publish leg; binaries are the product
+  artifact (ADR 0014).
+* Keeps the root `CHANGELOG.md` as the single changelog by symlinking
+  `packages/steward_cli/CHANGELOG.md` and `packages/steward_cli/LICENSE` to
+  their root files, so `dart_changesets` package-level gates and release-note
+  extraction read the same history.
+
+### Release train and binary handoff
+
+* `.github/workflows/release.yml` (name `Release`) runs on pushes to
+  `main`/`master` with `Arenukvern/dart_changesets@v1`. It assembles or
+  updates the `chore: version packages` PR on `changesets/version-packages`;
+  merging that PR pushes `steward_cli-vX.Y.Z` and `vX.Y.Z`, creates the
+  GitHub Release from the changelog section, and dispatches `publish.yml` for
+  the package tag (`gh workflow run`, hence `actions: write`).
+* `.github/workflows/publish.yml` (name `Publish`) is the per-tag binary
+  leg: it validates the tag/pubspec/package.json/changelog/MCP contracts,
+  builds `darwin-arm64` and `linux-x64` tarballs, attaches them and
+  `checksums.txt` to the `vX.Y.Z` release, runs `scripts/verify_release.sh`,
+  and dispatches `publish_mcp_registry.yml`. Manual dispatch with an existing
+  `vX.Y.Z` or `steward_cli-vX.Y.Z` tag rebuilds and finishes that release
+  without moving tags.
+* `.github/workflows/changesets.yml` PR gate checks `.changesets/*.md`,
+  requires the package name `steward_cli`, runs
+  `dart run dart_changesets@^1.0.4 status`, and skips
+  `changesets/version-packages` version PRs.
+* `scripts/tag_release.sh`, `pnpm changesets:version`, and
+  `scripts/verify_release.sh` stay as local preflight/recovery helpers;
+  `scripts/tag_release.sh` validates the same contracts before creating the
+  package and product tags manually and is no longer run by CI.
+* `packages/steward_cli/tool/sync_versions.dart`, `.changeset/`, and the
+  `@changesets/cli` dependency are removed; `pnpm changesets*` scripts wrap
+  the Dart engine.
+
+## Consequences
+
+### Good
+
+* `steward_cli` `pubspec.yaml` is the version SSOT; every other manifest is
+  bumped atomically by `version_files` with drift failures.
+* The release train and binary build use the same Dart toolchain as the
+  product, and no npm Changesets dependency is needed.
+* Public `vX.Y.Z` tags, GitHub Releases, `install.sh`, checksums, and MCP
+  Registry publishing keep their existing contract.
+* PR intent files remain plain markdown in `.changesets/`, readable without
+  GitHub API.
+
+### Bad
+
+* `dart_changesets` hardcodes `.changesets/` (plural) and package-level
+  changelogs; `packages/steward_cli/CHANGELOG.md` is a symlink to root
+  `CHANGELOG.md` so the root history stays the single file.
+* The repository carries a publishable-shaped Dart package without a pub.dev
+  publish leg; `doctor` still requires package `README.md`, `CHANGELOG.md`,
+  and `LICENSE` (satisfied, the latter two via symlinks).
+
+### Neutral
+
+* Version PRs still created with `GITHUB_TOKEN` do not trigger PR CI
+  automatically (same GitHub restriction noted in ADR 0013). The release
+  workflow wires the optional `RELEASE_PLEASE_TOKEN` secret to the action's
+  `token` input; when absent, it uses `GITHUB_TOKEN` and explicit
+  `workflow_dispatch`, and when present, tag pushes trigger the push-triggered
+  publish leg and Version PR branches run CI.
+* `Release runner acquisition retry` listens to both `Release` and `Publish`
+  and qualifies runner-shortage failures against the triggering workflow.
+
+### Charter-and-ethics audit
+
+* **Anti-Bloat:** Removes the Node release dependency and the custom
+  `sync_versions.dart` generator instead of layering a third release tool.
+* **Reversibility:** Intent files, changelog, and `vX.Y.Z` tags remain plain
+  git artifacts; a different generator can consume the same `CHANGELOG.md`
+  and tags.
+* **Legibility:** `changesets.yaml` declares every synced version file in one
+  readable place; the release/Publish split names which workflow owns tags
+  versus binary assets.
+* **Behavior-as-Truth:** `scripts/changeset-check.sh`,
+  `packages/steward_cli/tool/contracts/check_mcp_registry.sh`,
+  `scripts/verify_release.sh`, and the Publish workflow validate the claims
+  above.
+* **Artisan Restraint:** No signed-tag, provenance, or pub.dev claims are
+  added beyond what the existing checks verify.
+
+## Confirmation
+
+* `dart run dart_changesets@^1.0.4 status` lists `.changesets/*.md` intents
+  as `steward_cli` bumps.
+* `dart run dart_changesets@^1.0.4 doctor --no-network` reports `OK`.
+* `pnpm run validate`, `pnpm run mcp:registry:check`, and `actionlint`
+  pass; `scripts/verify_release.sh` continues to verify latest release
+  assets and checksums.
+
+## Links
+
+* [`dart_changesets`](https://github.com/Arenukvern/dart_changesets)
+* [DX_FAQ — Release desk](../DX_FAQ)
+* [ADR 0009 — Adopt Changesets](0009-adopt-changesets-for-repo-releases)
+* [ADR 0013 — changesets/action train](0013-automated-release-via-changesets-action)
+* [ADR 0014 — Binary distribution](0014-distribute-steward-cli-as-binary)
+* [`steward_cli` pubspec](../../packages/steward_cli/pubspec.yaml)

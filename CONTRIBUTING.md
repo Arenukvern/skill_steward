@@ -12,7 +12,7 @@ Read [docs/NORTH_STAR.mdx](docs/NORTH_STAR.mdx) for scope, [docs/start_here/docs
 4. For a repo-quality contract change, follow [docs/repo-quality-contracts.mdx](docs/repo-quality-contracts.mdx).
 5. Run the relevant validation before PR.
 6. Update registry/catalog surfaces when adding or renaming installable skills.
-7. If the PR changes consumer-facing surfaces, run `pnpm changeset` and commit the generated `.changeset/*.md` ([ADR 0009](docs/decisions/0009-adopt-changesets-for-repo-releases.mdx)).
+7. If the PR changes consumer-facing surfaces, run `pnpm changesets:add` and commit the generated `.changesets/*.md` naming `steward_cli` ([ADR 0029](docs/decisions/0029-adopt-dart-changesets-for-steward-cli.mdx)).
 8. Open a pull request.
 
 ## Skill quality bar

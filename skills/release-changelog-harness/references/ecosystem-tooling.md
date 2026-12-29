@@ -6,7 +6,7 @@ Pick **one primary generator** per repo. Link upstream docs; do not duplicate th
 
 | Tool | Best for | Agent hook |
 |------|----------|------------|
-| **Changesets** | Monorepos, explicit release notes per change | Add/edit `.changeset/*.md` in PR |
+| **Changesets** | Monorepos, explicit release notes per change | Add/edit `.changeset/*.md` in PR (use `dart_changesets` for Dart packages) |
 | **release-please** | Conventional commits, single or mono repo | Ensure commit messages match parser |
 | **semantic-release** | Fully automated npm publish pipelines | Less human intent per PR—document trade-off in ADR |
 
@@ -16,6 +16,7 @@ Pick **one primary generator** per repo. Link upstream docs; do not duplicate th
 
 | Tool | Best for | Agent hook |
 |------|----------|------------|
+| **dart_changesets** | Dart/Flutter packages or workspaces needing explicit per-PR intents, version PR, `version_files` sync, product tag | Add/edit `.changesets/*.md` naming the package; `changesets.yaml` declares sync + tags |
 | **Melos** | Multi-package Dart repos | `melos version`, changelog commands |
 | **Manual CHANGELOG + tag** | Single package | Edit `CHANGELOG.md` section `[Unreleased]` |
 | **Custom scripts** (product harness) | product-style plugin.json + binaries | [binary-release-contract.md](binary-release-contract.md) — extend, don’t replace |
@@ -32,7 +33,7 @@ Pick **one primary generator** per repo. Link upstream docs; do not duplicate th
 
 | Tool | Best for | Agent hook |
 |------|----------|------------|
-| **Root CHANGELOG.md** | skill_steward, small meta repos | One bullet per merged PR affecting consumers |
+| **Root CHANGELOG.md** | small meta repos (skill_steward uses `dart_changesets` for `steward_cli` + root CHANGELOG) | One bullet per merged PR affecting consumers |
 | **ADR + tag** | Infrequent meta releases | ADR notes breaking changes to install paths |
 
 ## Cross-cutting CI checks
@@ -62,7 +63,7 @@ Implement with your stack’s workflow file; keep command names in **DX_FAQ**, n
 |-----------|------------------------|
 | **Product MCP** | release-please + Release tarballs + `install.sh` |
 | **Platform Libs** | pub/npm publish + changelog per package |
-| Meta Steward | Changesets + single Release workflow + `install.sh` |
+| Meta Steward | `dart_changesets` + Release/Publish workflows + `install.sh` |
 | **CLI Harness** | fixtures + package versions; binaries when standalone CLI ships |
 
 Align **wording** (“what changed for agents?”) across siblings; **do not** force one npm tool on all.

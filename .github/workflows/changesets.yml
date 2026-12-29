@@ -11,20 +11,14 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: pnpm/action-setup@v6
-
-      - uses: actions/setup-node@v6
+      - uses: dart-lang/setup-dart@v1
         with:
-          node-version: "24"
-          cache: pnpm
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+          sdk: stable
 
       - name: Fetch base branch
         run: git fetch origin "${{ github.base_ref }}:refs/remotes/origin/${{ github.base_ref }}" --depth=1 || true
 
       - name: Require changeset on consumer-facing diffs
         env:
-          SKIP_CHANGESET_CHECK: ${{ (contains(github.event.pull_request.title, '[skip changeset]') || startsWith(github.head_ref, 'changeset-release/')) && '1' || '' }}
+          SKIP_CHANGESET_CHECK: ${{ (contains(github.event.pull_request.title, '[skip changeset]') || startsWith(github.head_ref, 'changesets/version-packages') || startsWith(github.head_ref, 'changeset-release/')) && '1' || '' }}
         run: bash scripts/changeset-check.sh "origin/${{ github.base_ref }}"
