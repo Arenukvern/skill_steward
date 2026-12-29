@@ -45,10 +45,10 @@ DOCS SITE              → https://docs.page/arenukvern/skill_steward · ../docs
 DOCS CI                → pnpm run docs:check  (@docs.page/cli)
 INSTALL for users      → npx skills add arenukvern/skill_steward
 UPDATE installed       → this file (Updating installed skills)
-ANALYZE steward_cli    → pnpm run steward:analyze  (xsoulspace_lints; CI on PR)
-VALIDATE before PR     → pnpm run validate  (skill structure; CI also runs analyze/test/eval/list)
+ANALYZE steward_cli    → dart analyze --fatal-infos packages/steward_cli  (xsoulspace_lints; CI on PR)
+VALIDATE before PR     → dart run packages/steward_cli/bin/steward.dart validate  (skill structure; CI also runs analyze/test/eval/list)
 CITE / EVAL SKILLS     → skill-authoring-lifecycle (sources + eval cases)
-EVAL CI (T1 behavior-critical)       → pnpm run eval · evals/cases/*.yaml · ADR 0011
+EVAL CI (T1 behavior-critical)       → dart run packages/steward_cli/bin/steward.dart eval · evals/cases/*.yaml · ADR 0011
 STEWARD CLI              → ../packages/steward_cli/README.md  (ADR 0007)
 HONEST CLAIM ROUTING    → this file (Honest claim routing) · evidence/current-dogfood-status · evidence/archive/first-adopter-golden-path (reference)
 EVIDENCE ROUTING       → core/evidence-artifacts.mdx · core/evidence-ladder.mdx · ADR 0023
@@ -114,7 +114,7 @@ Treat split/compress/promote/demote/delete/stay-native as movement rules for the
 | Audit public dogfood proof | `docs/evidence/archive/current-dogfood-reproducibility.mdx` | Public/auditable subset with durable anchors; not the current-status source |
 | Start a minimal current-status ledger | `steward evidence init --minimal` | Creates one claim/status ledger; not an evidence archive, benchmark, or readiness claim |
 | Turn blocked JSON into next actions | `steward blocked explain` | Artifact routing for blocked evidence; does not repair or prove |
-| Validate Skill Steward skills | `pnpm run validate`, `steward validate skills`, `steward validate all`, `pnpm run eval` | Split validation ownership and T1 behavior-critical routing cases |
+| Validate Skill Steward skills | `dart run packages/steward_cli/bin/steward.dart validate`, `steward validate skills`, `steward validate all`, `dart run packages/steward_cli/bin/steward.dart eval` | Split validation ownership and T1 behavior-critical routing cases |
 | Adopt general repo stewardship | `repo-quality-system-lifecycle` + repo-quality-contracts.mdx | Charter, docs lattice, type-native gates, evidence, safety, maturity proof |
 | Prove a repo-local harness contract | `steward doctor/actions/probe/benchmark` | Runtime dogfood evidence; separate from skill evals |
 | Generate plugin/rule descriptors | `steward bundle` | Validated wiring artifacts; host install remains explicit |
@@ -129,7 +129,7 @@ Harness work is one part of engineering stewardship. Use the narrowest pillar th
 | Governance | Charter, ADRs, FAQs, ethics, plan hygiene | `repository-governance-lifecycle` |
 | Knowledge | Source provenance, docs traceability, public-story disclosure | `skill-authoring-lifecycle` |
 | Skill lifecycle | Authoring and auditing installable skills | `skill-authoring-lifecycle` |
-| Quality gates | T1 behavior-critical static skill evals and bounded improvement loops | `skill-authoring-lifecycle`, `pnpm run eval` |
+| Quality gates | T1 behavior-critical static skill evals and bounded improvement loops | `skill-authoring-lifecycle`, `dart run packages/steward_cli/bin/steward.dart eval` |
 | Harness engineering (local → cross-repo) | `steward.yaml`, typed actions, probes, benchmarks, cross-repo generalization | `harness-engineering-lifecycle` |
 | Release legibility | Changelog, versioning, release artifacts | `release-changelog-harness` |
 | Review and handoff | Agent handoff | `multi-agent-handoff` |
@@ -141,9 +141,13 @@ GitHub product name: **Skill Steward** (`Arenukvern/skill_steward`). Clone it an
 
 ```bash
 cd <skill-steward-checkout>
-pnpm install          # packageManager: pnpm@9 (see package.json)
-pnpm run steward:analyze
-pnpm run validate
+dart pub get --directory packages/steward_cli
+dart analyze --fatal-infos packages/steward_cli
+dart run packages/steward_cli/bin/steward.dart validate
+
+# Docs link check only (root package.json is docs tooling for @docs.page/cli)
+pnpm install
+pnpm run docs:check
 ```
 
 ### Maintainer local override from a clone
@@ -304,7 +308,7 @@ Historical dated note: [Maintainer-local integration roadmap — 2026-06-08](evi
 |-------|-----------------|----------|
 | Agent skill consumer | `npx skills add arenukvern/skill_steward` | Installing portable stewardship skills. |
 | Repo adopter or CI runner | `install.sh`, then `steward <command>` | Installing the optional `steward` CLI for repo validation/adoption without Dart. |
-| Maintainer changing this checkout | `pnpm run validate` or `cd packages/steward_cli && dart run :steward validate` | Proving source changes against the current checkout. |
+| Maintainer changing this checkout | `dart run packages/steward_cli/bin/steward.dart validate` or `cd packages/steward_cli && dart run :steward validate` | Proving source changes against the current checkout. |
 
 ```bash
 # All meta-skills
@@ -399,7 +403,7 @@ docker run --rm -i \
   ghcr.io/arenukvern/steward-mcp:<version>
 ```
 
-Manifest: `packages/steward_cli/server.json`. Contract check: `pnpm run mcp:registry:check`.
+Manifest: `packages/steward_cli/server.json`. Contract check: `bash packages/steward_cli/tool/contracts/check_mcp_registry.sh`.
 
 ## 🔄 Updating installed skills
 
@@ -501,7 +505,7 @@ cp -r templates/skill skills/my-skill-name
 # 2. Edit skills/my-skill-name/SKILL.md (name == directory name)
 
 # 3. Validate from the repo root
-pnpm run validate
+dart run packages/steward_cli/bin/steward.dart validate
 
 # 4. Register
 #    - skills.sh.json (current repo schema)
@@ -514,10 +518,10 @@ pnpm run validate
 ## ✅ Validate desk
 
 ```bash
-pnpm run validate                   # canonical repo-root validation
-pnpm run validate:json              # machine-readable report
-pnpm run eval                       # T1 behavior-critical rule-based skill cases (ADR 0011)
-pnpm run list                       # skill names + descriptions
+dart run packages/steward_cli/bin/steward.dart validate                   # canonical repo-root validation
+dart run packages/steward_cli/bin/steward.dart validate --json              # machine-readable report
+dart run packages/steward_cli/bin/steward.dart eval                       # T1 behavior-critical rule-based skill cases (ADR 0011)
+dart run packages/steward_cli/bin/steward.dart list                       # skill names + descriptions
 
 # Dart meta CLI (primary)
 cd packages/steward_cli && dart pub get
@@ -530,7 +534,7 @@ Optional Cursor hook: `../plugins/steward-validate-on-save/README.md`.
 
 Fix all `error:` lines before merge. Warnings (long SKILL.md, missing skills.sh entry) should be addressed or justified in PR.
 
-`pnpm run eval` is for T1 behavior-critical skill routing and docs-SSOT quality. Runtime dogfood and local harness benchmarks use `steward benchmark --scenario <id> --json`; do not put product runtime scenarios under skill evals. Benchmark execution is durability-gated: `source.steward_contract` and any file-backed scenario manifest must be clean and tracked before actions run.
+`dart run packages/steward_cli/bin/steward.dart eval` is for T1 behavior-critical skill routing and docs-SSOT quality. Runtime dogfood and local harness benchmarks use `steward benchmark --scenario <id> --json`; do not put product runtime scenarios under skill evals. Benchmark execution is durability-gated: `source.steward_contract` and any file-backed scenario manifest must be clean and tracked before actions run.
 
 ### Measuring whether a skill, MCP tool, CLI or concept helps
 
@@ -556,9 +560,9 @@ For tools, add protocol, parity, and actual-effect checks.
 
 | Change | Required validation | Notes |
 |--------|---------------------|-------|
-| Skill text/frontmatter | `pnpm run validate` + `pnpm run eval` when T1 behavior-critical | Update `evals/cases/*.yaml` when routing changed. |
+| Skill text/frontmatter | `dart run packages/steward_cli/bin/steward.dart validate` + `dart run packages/steward_cli/bin/steward.dart eval` when T1 behavior-critical | Update `evals/cases/*.yaml` when routing changed. |
 | Docs only | `pnpm run docs:check` + targeted link/readthrough | Keep docs as pointers to behavior SSOT. |
-| Steward CLI code | `pnpm run steward:analyze` + relevant Dart tests + `pnpm run validate` | Impact checks are advisory, not a preflight; never rename by find-and-replace. |
+| Steward CLI code | `dart analyze --fatal-infos packages/steward_cli` + relevant Dart tests + `dart run packages/steward_cli/bin/steward.dart validate` | Impact checks are advisory, not a preflight; never rename by find-and-replace. |
 | Local harness contract | `steward doctor/actions/probe/benchmark` in the target repo | Record `durability_blocked` honestly when inputs are dirty. |
 | Release/distribution | `dart_changesets` check + README/DX install/update commands | Keep `npx skills` and `steward install/update` boundaries explicit. |
 
@@ -611,16 +615,16 @@ Skill                  → repository-governance-lifecycle
 
 ## 🚀 Release desk (dart_changesets)
 
-Skill Steward uses [`dart_changesets`](https://github.com/Arenukvern/dart_changesets) for the `steward_cli` package version + root `CHANGELOG.md` (skills are not individually versioned; `packages/steward_cli/pubspec.yaml` is the version SSOT, synced by `changesets.yaml` `version_files` into root `package.json`, `steward_version.dart`, `server.json`, plugin manifests, and marketplace entries). **Binary release train enabled** — the Release workflow creates the `vX.Y.Z` product tag/release on version-PR merge and dispatches the Publish workflow, which builds AOT binaries (darwin-arm64, linux-x64), uploads `checksums.txt`, verifies latest, and queues MCP Registry publish. See [ADR 0029](decisions/0029-adopt-dart-changesets-for-steward-cli), [ADR 0014](decisions/0014-distribute-steward-cli-as-binary), and [binary-release-contract.md](https://github.com/arenukvern/skill_steward/blob/main/skills/release-changelog-harness/references/binary-release-contract.md).
+Skill Steward uses [`dart_changesets`](https://github.com/Arenukvern/dart_changesets) for the `steward_cli` package version + root `CHANGELOG.md` (skills are not individually versioned; `packages/steward_cli/pubspec.yaml` is the version SSOT, synced by `changesets.yaml` `version_files` into `steward_version.dart`, `server.json`, plugin manifests, and marketplace entries). **Binary release train enabled** — the Release workflow creates the `vX.Y.Z` product tag/release on version-PR merge and dispatches the Publish workflow, which builds AOT binaries (darwin-arm64, linux-x64), uploads `checksums.txt`, verifies latest, and queues MCP Registry publish. See [ADR 0029](decisions/0029-adopt-dart-changesets-for-steward-cli), [ADR 0014](decisions/0014-distribute-steward-cli-as-binary), and [binary-release-contract.md](https://github.com/arenukvern/skill_steward/blob/main/skills/release-changelog-harness/references/binary-release-contract.md).
 
 ```bash
 # PR: describe consumer impact (required when skills/docs/plugins/registry change)
-pnpm changesets:add
+dart run dart_changesets@^1.0.4 add
 # Pick patch | minor | major for "steward_cli", write one imperative sentence
 
 # Maintainer: inspect pending release notes locally
-pnpm changesets:status
-pnpm changesets:doctor
+dart run dart_changesets@^1.0.4 status
+dart run dart_changesets@^1.0.4 doctor --no-network
 
 # CI: Release workflow creates/updates "chore: version packages" on
 # changesets/version-packages. After that PR merges, it pushes
@@ -629,7 +633,7 @@ pnpm changesets:doctor
 
 # Local preflight checks without mutating git:
 bash scripts/tag_release.sh --dry-run
-pnpm run release:verify -- --version vX.Y.Z
+bash scripts/verify_release.sh --version vX.Y.Z
 
 # Compile and package binaries locally:
 ./scripts/build_release_artifacts.sh
@@ -692,14 +696,14 @@ install hooks elsewhere  → ../plugins/steward-validate-on-save/README.md
 template                   → ../templates/plugin/
 ```
 
-`pnpm run validate` checks plugin manifests for schema, referenced skill ids, target surfaces, lifecycle actions, and shipped wiring artifact hashes. `steward bundle` compiles those manifests into deterministic descriptors under `.steward/bundles/`; it does not install skills, merge hooks, or mutate agent configuration. Skills remain separately installable with `npx skills add ... --skill <id>`.
+`dart run packages/steward_cli/bin/steward.dart validate` checks plugin manifests for schema, referenced skill ids, target surfaces, lifecycle actions, and shipped wiring artifact hashes. `steward bundle` compiles those manifests into deterministic descriptors under `.steward/bundles/`; it does not install skills, merge hooks, or mutate agent configuration. Skills remain separately installable with `npx skills add ... --skill <id>`.
 
 ## 🤖 Agent ops
 
 ```text
 Read first:  AGENTS.md, DESIGN_FAQ.mdx (why), DX_FAQ.mdx (how)
 Rules:       ../.cursor/rules/faq_usage.mdc
-After edit:  pnpm run validate + update correct FAQ layer
+After edit:  dart run packages/steward_cli/bin/steward.dart validate + update correct FAQ layer
 Schemas:     schemas/README.mdx
 ```
 

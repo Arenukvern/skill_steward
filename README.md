@@ -48,7 +48,7 @@ Same thread: useful docs for humans and agents, mechanical gates, and work worth
 |-------|-----------------|----------|
 | Agent skill consumer | `npx skills add arenukvern/skill_steward` | Installing portable stewardship skills. |
 | Repo adopter or CI runner | `install.sh`, then `steward <command>` | Installing the optional `steward` CLI for repo validation/adoption without Dart. |
-| Maintainer changing this checkout | `pnpm run validate` or `cd packages/steward_cli && dart run :steward validate` | Proving source changes against the current checkout. |
+| Maintainer changing this checkout | `dart run packages/steward_cli/bin/steward.dart validate` or `cd packages/steward_cli && dart run :steward validate` | Proving source changes against the current checkout. |
 
 ### Skills (`npx skills`)
 
@@ -160,7 +160,7 @@ not bundled into the agent plugin manifests.
 
 ```bash
 # Preview generated local agent payloads
-pnpm run agent:bundle:check
+dart run tool/install_agent_bundle.dart all --check
 
 # Materialize local plugin/skill payloads for all supported targets
 dart run tool/install_agent_bundle.dart all
@@ -262,9 +262,16 @@ skill_steward/              # GitHub: Arenukvern/skill_steward
 ## Validate locally
 
 ```bash
+dart run packages/steward_cli/bin/steward.dart validate
+dart run packages/steward_cli/bin/steward.dart eval
+```
+
+Docs links only (`@docs.page/cli`; root `package.json` and `pnpm-lock.yaml` are
+kept solely for docs tooling):
+
+```bash
 pnpm install
-pnpm run validate
-pnpm run eval
+pnpm run docs:check
 ```
 
 Dart CLI directly:

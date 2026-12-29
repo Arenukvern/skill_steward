@@ -45,8 +45,8 @@ Every skill must include **`references/sources.md`** listing URLs for specs, pap
 
 | Tier | Skills | Required |
 |------|--------|----------|
-| **T1 — Behavior-critical eval-gated** | `harness-engineering-lifecycle`, `multi-agent-handoff`, `repo-quality-system-lifecycle`, `repository-governance-lifecycle`, `skill-authoring-lifecycle` | `references/evals.md` + ≥2 files in `evals/cases/*.yaml`; `pnpm run eval` passes |
-| **T2 — Structural validate-only** | All other skills under `skills/` | `pnpm run validate`; optional `evals.md` when behavior-critical |
+| **T1 — Behavior-critical eval-gated** | `harness-engineering-lifecycle`, `multi-agent-handoff`, `repo-quality-system-lifecycle`, `repository-governance-lifecycle`, `skill-authoring-lifecycle` | `references/evals.md` + ≥2 files in `evals/cases/*.yaml`; `dart run packages/steward_cli/bin/steward.dart eval` passes |
+| **T2 — Structural validate-only** | All other skills under `skills/` | `dart run packages/steward_cli/bin/steward.dart validate`; optional `evals.md` when behavior-critical |
 
 Case schema: [eval-case-schema.md](https://github.com/arenukvern/skill_steward/blob/main/skills/skill-authoring-lifecycle/references/eval-case-schema.md). Skill: `skill-authoring-lifecycle`.
 
@@ -202,8 +202,8 @@ Before merging:
 - [ ] `name` matches directory name and naming rules
 - [ ] `description` includes trigger phrases
 - [ ] No `README.md` inside skill folder (agents ignore it; use `references/` instead)
-- [ ] `pnpm run validate` passes
-- [ ] **T1 behavior-critical only:** `pnpm run eval` passes; `evals/cases/` updated if routing/description changed
+- [ ] `dart run packages/steward_cli/bin/steward.dart validate` passes
+- [ ] **T1 behavior-critical only:** `dart run packages/steward_cli/bin/steward.dart eval` passes; `evals/cases/` updated if routing/description changed
 - [ ] Skill listed in `skills.sh.json` and root `README.md`
 - [ ] No secrets, API keys, or machine-specific absolute paths
 
@@ -215,10 +215,10 @@ uv tool install skills-ref
 skills-ref validate ./skills/my-skill
 ```
 
-This repo validates skills using the `steward` CLI (or via `pnpm` scripts in development):
+This repo validates skills using the `steward` CLI (or its Dart entrypoint from a checkout):
 
 ```bash
-pnpm run validate    # all skills — structure (delegates to steward validate)
-pnpm run eval        # T1 behavior-critical — evals/cases/*.yaml rules only (delegates to steward eval)
-pnpm run eval:json   # machine-readable output
+dart run packages/steward_cli/bin/steward.dart validate    # all skills — structure (delegates to steward validate)
+dart run packages/steward_cli/bin/steward.dart eval        # T1 behavior-critical — evals/cases/*.yaml rules only (delegates to steward eval)
+dart run packages/steward_cli/bin/steward.dart eval --json   # machine-readable output
 ```

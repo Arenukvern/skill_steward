@@ -40,7 +40,7 @@ Docs should point here instead of paraphrasing behavior.
 
 | Behavior | Executable owner | Notes |
 |----------|------------------|-------|
-| Maintainer commands | [`package.json`](https://github.com/arenukvern/skill_steward/blob/main/package.json) | Script names are the command SSOT; DX_FAQ explains usage. |
+| Maintainer commands | [`packages/steward_cli/bin/steward.dart`](https://github.com/arenukvern/skill_steward/blob/main/packages/steward_cli/bin/steward.dart) + [`steward.yaml`](https://github.com/arenukvern/skill_steward/blob/main/steward.yaml) | Dart CLI and repo contract are the command owners; DX_FAQ explains usage. Root `package.json` is docs tooling only (`@docs.page/cli`). |
 | Steward CLI behavior | [`packages/steward_cli/`](https://github.com/arenukvern/skill_steward/tree/main/packages/steward_cli) | Dart code is the runtime truth for validate/eval/list/contract commands. |
 | Repo-local contract | [`steward.yaml`](https://github.com/arenukvern/skill_steward/blob/main/steward.yaml) | Declares repo archetype, stewardship pillars, evidence policy, and, when harness-enabled, local actions/probes. |
 | Portable data shapes | [`docs/schemas/*.json`](../schemas/README) | JSON Schema covers shape; Dart validators enforce cross-field and repo-state rules. |

@@ -34,7 +34,7 @@ Sibling work: product harness repositories own runtime/framework harnesses. Skil
 
 | Status | Evidence | Do not overclaim |
 |--------|----------|------------------|
-| Proven | Installable skills, docs lattice, `pnpm run validate`, T1 behavior-critical static/rule evals, schema files, repo-local `steward.yaml` contract shape | Product runtime correctness or production agent behavior |
+| Proven | Installable skills, docs lattice, `dart run packages/steward_cli/bin/steward.dart validate`, T1 behavior-critical static/rule evals, schema files, repo-local `steward.yaml` contract shape | Product runtime correctness or production agent behavior |
 | Emerging | Benchmark loops, MCP/CLI parity checks, security posture, org patterns, richer fresh-agent workflows | Harness readiness without benchmark evidence |
 | Not owned | Product diagnostics, framework automation, public package-manager behavior, domain tutorial catalogs | Replacing product repos or public skill registries |
 
@@ -65,7 +65,7 @@ Harness engineering is one pillar, not the umbrella. The umbrella is structural 
 | Knowledge | FAQ split, docs maps, concept docs, source citations, durable provenance, public-story disclosure | Active: docs lattice + `skill-authoring-lifecycle` |
 | Repo quality contracts | Type-native gates, safe actions, evidence, maturity proof | Active: `repo-quality-system-lifecycle`, `steward.yaml` |
 | Skill lifecycle | Skill authoring, packaging, installability, marketplace readiness | Active: `skill-authoring-lifecycle`, `release-changelog-harness` |
-| Quality gates | Validation, T1 behavior-critical static skill evals, prompt suites, bounded improvement loops | Active: `skill-authoring-lifecycle`, `pnpm run eval` |
+| Quality gates | Validation, T1 behavior-critical static skill evals, prompt suites, bounded improvement loops | Active: `skill-authoring-lifecycle`, `dart run packages/steward_cli/bin/steward.dart eval` |
 | Harness engineering | CLI/MCP/core parity, repo-local contracts, dogfood feedback loops | Active: `harness-engineering-lifecycle` |
 | Release legibility | Changelog, versioning, artifact provenance, release impact | Active: `release-changelog-harness` |
 | Review and handoff | Multi-agent handoff, PR review patterns | Active: `multi-agent-handoff` |

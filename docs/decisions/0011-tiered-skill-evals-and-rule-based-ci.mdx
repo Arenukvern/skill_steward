@@ -32,10 +32,10 @@ How much automation belongs in this repo?
 
 Chosen: **T-named rule-based CI + offline behavioral evals.**
 
-| Tier | Skills | CI (`pnpm run eval`) | Offline (maintainer) |
+| Tier | Skills | CI (`steward eval`) | Offline (maintainer) |
 |------|--------|----------------------|----------------------|
 | **T1 — Behavior-critical eval-gated** | `harness-engineering-lifecycle`, `mcp-harness-repo-maintainer`, `mixture-of-experts`, `multi-agent-handoff`, `plugin-marketplace-setup`, `repo-quality-system-lifecycle`, `repository-governance-lifecycle`, `skill-authoring-lifecycle`, `skill-eval-improve`, `steward-continuity-boundary-lifecycle`, `vision-alignment-foresight` | >=2 `evals/cases/*.yaml`; schema + static rules | `references/evals.md`, held-out prompts, plugin-eval, SkillOpt loop |
-| **T2 — Structural validate-only** | All other marketplace skills | `pnpm run validate` only | Optional `evals.md` when behavior-critical |
+| **T2 — Structural validate-only** | All other marketplace skills | `steward validate` only | Optional `evals.md` when behavior-critical |
 
 **CI scope (explicit non-goals):** No LLM judge in CI. No claim that rule-based routing simulation equals production agent routing or repo quality proof.
 

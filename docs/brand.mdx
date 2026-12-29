@@ -160,7 +160,7 @@ node -e "const fs = require('fs'); const clean = fs.readFileSync('logo.svg', 'ut
 
 - All visual changes must cite ADR 0012 and this document.
 - Assets live under `docs/brand/assets/` only.
-- **Do not** extend `pnpm run validate`, `scripts/validate-skills.mjs`, or the steward CLI for brand assets. Governance is human + docs checklist + `CONTRIBUTING.md`.
+- **Do not** extend `dart run packages/steward_cli/bin/steward.dart validate`, `scripts/validate-skills.mjs`, or the steward CLI for brand assets. Governance is human + docs checklist + `CONTRIBUTING.md`.
 - Significant changes require a changeset (ADR 0009, amended by ADR 0029) when public-facing.
 - Plan hygiene applies: extract learnings into this file or a new ADR, then remove temporary experiments.
 

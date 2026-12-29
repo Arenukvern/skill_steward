@@ -6,7 +6,6 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)"
 SERVER_JSON="$ROOT_DIR/packages/steward_cli/server.json"
 DOCKERFILE="$ROOT_DIR/packages/steward_cli/Dockerfile.registry"
 RELEASE_WORKFLOW="$ROOT_DIR/.github/workflows/publish_mcp_registry.yml"
-PKG_JSON="$ROOT_DIR/package.json"
 PUBSPEC="$ROOT_DIR/packages/steward_cli/pubspec.yaml"
 VERSION_DART="$ROOT_DIR/packages/steward_cli/lib/src/steward_version.dart"
 REGISTRY_NAME='io.github.Arenukvern/steward-mcp'
@@ -32,8 +31,13 @@ const fs = require('fs');
 const path = require('path');
 const root = process.env.ROOT_DIR;
 const expected = process.env.version;
-const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
-const packageName = pkg.name;
+const productManifest = JSON.parse(
+  fs.readFileSync(path.join(root, '.plugin/plugin.json'), 'utf8'),
+);
+const packageName = productManifest.name;
+if (!packageName) {
+  throw new Error('.plugin/plugin.json has no name');
+}
 
 function isRootPluginSource(source) {
   if (source === '.') return true;
@@ -47,7 +51,7 @@ function isRootPluginSource(source) {
 function assertTopLevelVersion(file, label) {
   const manifest = JSON.parse(fs.readFileSync(file, 'utf8'));
   if (manifest.version !== expected) {
-    throw new Error(`${label} version ${manifest.version} != package.json ${expected}`);
+    throw new Error(`${label} version ${manifest.version} != pubspec.yaml ${expected}`);
   }
 }
 
@@ -61,7 +65,7 @@ function assertMarketplace(file) {
     throw new Error(`${file}: missing root ${packageName} plugin entry`);
   }
   if (hit.version !== expected) {
-    throw new Error(`${file}: root plugin version ${hit.version} != package.json ${expected}`);
+    throw new Error(`${file}: root plugin version ${hit.version} != pubspec.yaml ${expected}`);
   }
 }
 
@@ -104,7 +108,7 @@ run_plugin_version_negative_test() {
     cp "$ROOT_DIR/$rel" "$tmp/$rel"
   done
   mkdir -p "$tmp/packages/steward_cli"
-  cp "$PKG_JSON" "$tmp/package.json"
+  cp "$PUBSPEC" "$tmp/packages/steward_cli/pubspec.yaml"
   DRIFT_PLUGIN_JSON="$tmp/.plugin/plugin.json" node <<'NODE'
 const fs = require('fs');
 const file = process.env.DRIFT_PLUGIN_JSON;
@@ -165,10 +169,10 @@ run_negative_fixture_test() {
 
 [[ -f "$SERVER_JSON" ]] || fail "missing packages/steward_cli/server.json"
 [[ -f "$DOCKERFILE" ]] || fail "missing packages/steward_cli/Dockerfile.registry"
-[[ -f "$PKG_JSON" ]] || fail "missing package.json"
+[[ -f "$PUBSPEC" ]] || fail "missing packages/steward_cli/pubspec.yaml"
 
-version="$(node -p "require('$PKG_JSON').version")"
-[[ -n "$version" ]] || fail "package.json version is empty"
+version="$(sed -nE 's/^version:[[:space:]]*([^[:space:]]+).*$/\1/p' "$PUBSPEC" | head -n1)"
+[[ -n "$version" ]] || fail "pubspec.yaml version is empty"
 
 export SERVER_JSON version REGISTRY_NAME OCI_PREFIX
 node <<'NODE'
@@ -185,7 +189,7 @@ if (!description || description.length > 100) {
   throw new Error('description must be between 1 and 100 characters');
 }
 if (server.version !== expected) {
-  throw new Error(`server.json version ${server.version} != package.json ${expected}`);
+  throw new Error(`server.json version ${server.version} != pubspec.yaml ${expected}`);
 }
 if (!oci) {
   throw new Error('OCI package is missing');
@@ -216,13 +220,9 @@ if (!workdir) {
 }
 NODE
 
-pubspec_version="$(sed -nE 's/^version:[[:space:]]*([^[:space:]]+).*$/\1/p' "$PUBSPEC" | head -n1)"
-[[ "$pubspec_version" == "$version" ]] ||
-  fail "pubspec.yaml version ($pubspec_version) != package.json ($version)"
-
 dart_const="$(sed -nE "s/^const stewardPackageVersion = '([^']+)';/\1/p" "$VERSION_DART" | head -n1)"
 [[ "$dart_const" == "$version" ]] ||
-  fail "steward_version.dart ($dart_const) != package.json ($version)"
+  fail "steward_version.dart ($dart_const) != pubspec.yaml ($version)"
 
 grep -qE '^LABEL[[:space:]]+io\.modelcontextprotocol\.server\.name="io\.github\.Arenukvern/steward-mcp"' "$DOCKERFILE" ||
   fail "Dockerfile.registry is missing active MCP ownership label"
@@ -261,7 +261,7 @@ if [[ -f "$RELEASE_WORKFLOW" ]]; then
   grep -Fq 'ghcr.io/arenukvern/steward-mcp:latest' "$RELEASE_WORKFLOW" ||
     fail "publish workflow must support ghcr.io/arenukvern/steward-mcp:latest"
   grep -Fq 'Resolve GHCR tags' "$RELEASE_WORKFLOW" ||
-    fail "publish workflow must gate :latest against main package.json"
+    fail "publish workflow must gate :latest against main pubspec.yaml"
 fi
 
 run_negative_fixture_test

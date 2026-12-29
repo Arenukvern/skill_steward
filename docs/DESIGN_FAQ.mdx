@@ -66,13 +66,13 @@ A: Relational and governance work needs continuity, boundary awareness, ethical 
 A: Only when repeated or held-out evidence shows continuity improves real repo work. Keep the vocabulary and non-claims in one place: [ADR 0021](decisions/0021-protocol-first-steward-status-gates) defines the gates, and [NORTH_STAR](NORTH_STAR#adoption-claim-vocabulary) defines adjacent adoption/maturity claims.
 
 **Q: Why Changesets for a skills repo that is not an npm product?**
-A: **Release legibility**—structured `.changesets/*.md` intents in PRs and `CHANGELOG.md` in git so humans and agents know what shipped at each repo version. Skills themselves are not semver’d; the `steward_cli` package version tags the repository (synced to root `package.json` and manifests by `changesets.yaml`). [ADR 0009](decisions/0009-adopt-changesets-for-repo-releases) · [ADR 0029](decisions/0029-adopt-dart-changesets-for-steward-cli) · skill `release-changelog-harness`.
+A: **Release legibility**—structured `.changesets/*.md` intents in PRs and `CHANGELOG.md` in git so humans and agents know what shipped at each repo version. Skills themselves are not semver’d; the `steward_cli` package version tags the repository (synced to `steward_version.dart`, `server.json`, plugin manifests and marketplace entries by `changesets.yaml`). Root `package.json`/`pnpm-lock.yaml` remain only for `@docs.page/cli` docs checks. [ADR 0009](decisions/0009-adopt-changesets-for-repo-releases) · [ADR 0029](decisions/0029-adopt-dart-changesets-for-steward-cli) · skill `release-changelog-harness`.
 
 **Q: Why does Skill Steward ship precompiled release binaries?**
 A: **Zero-dependency consumer access.** While primary artifacts are portable skills, the `steward` CLI performs project-local installation and validation. Requiring Dart SDK for non-Dart teams was a high-friction barrier. Compiling native target-specific binaries (darwin-arm64, linux-x64) via GitHub Actions enables a fast, zero-dependency `install.sh` bootstrapper. [ADR 0014](decisions/0014-distribute-steward-cli-as-binary) (modifying [ADR 0010](decisions/0010-binary-releases-for-product-harness-not-meta-steward)).
 
 **Q: How are skills evaluated (Microsoft / Google / Codex style)?**
-A: **T-named quality gates:** T1 behavior-critical charter skills require `evals/cases/*.yaml` + `pnpm run eval` (rule-based, no LLM in CI). T2 structural skills require validation only unless real usage promotes them to T1. Behavioral suites and judges stay offline (`references/evals.md`, plugin-eval, SkillOpt loop). Design language from [Chrome evals](https://developer.chrome.com/docs/ai/evals/design). [ADR 0011](decisions/0011-tiered-skill-evals-and-rule-based-ci) · [ADR 0027](decisions/0027-t-named-skill-quality-gates).
+A: **T-named quality gates:** T1 behavior-critical charter skills require `evals/cases/*.yaml` + `dart run packages/steward_cli/bin/steward.dart eval` (rule-based, no LLM in CI). T2 structural skills require validation only unless real usage promotes them to T1. Behavioral suites and judges stay offline (`references/evals.md`, plugin-eval, SkillOpt loop). Design language from [Chrome evals](https://developer.chrome.com/docs/ai/evals/design). [ADR 0011](decisions/0011-tiered-skill-evals-and-rule-based-ci) · [ADR 0027](decisions/0027-t-named-skill-quality-gates).
 
 **Q: Does an official benchmark prove a skill, tool or stewardship concept is good?**
 A: Only the measured claim under the recorded conditions. MCP conformance tests protocol behavior; local effect/permission tests cover tool boundaries; paired agent tasks measure usefulness. OWASP is risk guidance, not a pass certificate. Public benchmark methods can inform local tasks, but a modified suite must be labeled a derivative. Concepts such as evolutionary simplicity earn their place through better decisions and lower future rework, with an explicit counterexample or removal condition. Keep safety, correctness, purpose and cost separate. [Research and benchmark map](https://github.com/arenukvern/skill_steward/blob/main/skills/skill-authoring-lifecycle/references/evaluation-research-2026-10.md).
@@ -124,7 +124,7 @@ A: Not yet. The current MCP surface is dogfood/experimental until it uses produc
 
 ## Quality
 
-**Q: Why `pnpm run validate` instead of only human review?**
+**Q: Why `dart run packages/steward_cli/bin/steward.dart validate` instead of only human review?**
 A: Cheap CI gate on frontmatter, naming, and registry consistency before merge.
 
 **Q: Why reject domain/framework skills in this repo?**

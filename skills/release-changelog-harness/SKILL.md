@@ -86,7 +86,7 @@ Full concept essays: https://docs.page/arenukvern/skill_steward
 
 - [ ] Agent can read "what's unreleased" from git without GitHub API; CI fails when a version bump lacks notes; DX_FAQ commands are copy-paste ready.
 - [ ] No duplicate version sources; if binaries, tag assets match the version SSOT and `install.sh` defaults to latest.
-- [ ] `pnpm run validate` / `pnpm run eval` and `git diff --check` green before the release PR.
+- [ ] `dart run packages/steward_cli/bin/steward.dart validate` / `dart run packages/steward_cli/bin/steward.dart eval` and `git diff --check` green before the release PR.
 
 ## Anti-patterns
 

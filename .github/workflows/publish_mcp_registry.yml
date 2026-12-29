@@ -4,14 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Released semver (no v prefix; must match package.json on the release tag)
+        description: Released semver (no v prefix; must match pubspec.yaml on the release tag)
         required: true
         type: string
       skip_latest_tag:
         description: >-
           Do not push ghcr.io/arenukvern/steward-mcp:latest (use when republishing
           an older version). By default :latest moves only when version matches
-          package.json on main.
+          pubspec.yaml on main.
         required: false
         type: boolean
         default: false
@@ -49,25 +49,19 @@ jobs:
           ref: refs/tags/v${{ env.RELEASE_VERSION }}
           persist-credentials: false
 
-      - name: Assert tag matches package.json
+      - name: Assert tag matches pubspec.yaml
         shell: bash
         run: |
           set -euo pipefail
-          pkg_version="$(node -p "require('./package.json').version")"
-          if [[ "$pkg_version" != "${RELEASE_VERSION}" ]]; then
-            echo "::error::Tag v${RELEASE_VERSION} package.json version is $pkg_version."
+          pubspec_version="$(sed -nE 's/^version:[[:space:]]*([^[:space:]]+).*$/\1/p' packages/steward_cli/pubspec.yaml | head -n1)"
+          if [[ "$pubspec_version" != "${RELEASE_VERSION}" ]]; then
+            echo "::error::Tag v${RELEASE_VERSION} pubspec.yaml version is $pubspec_version."
             exit 1
           fi
-
-      - uses: pnpm/action-setup@v6
 
       - uses: actions/setup-node@v6
         with:
           node-version: "24"
-          cache: pnpm
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
 
       - name: Skip when registry version already published
         id: skip
@@ -92,7 +86,7 @@ jobs:
 
       - name: Verify MCP Registry contracts
         if: steps.skip.outputs.skip != 'true'
-        run: pnpm run mcp:registry:check
+        run: bash packages/steward_cli/tool/contracts/check_mcp_registry.sh
 
       - name: Resolve GHCR tags
         if: steps.skip.outputs.skip != 'true'
@@ -102,8 +96,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          main_version="$(curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/main/package.json" \
-            | node -pe "JSON.parse(fs.readFileSync(0,'utf8')).version")"
+          main_version="$(curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/main/packages/steward_cli/pubspec.yaml" \
+            | sed -nE 's/^version:[[:space:]]*([^[:space:]]+).*$/\1/p' | head -n1)"
           push_latest=false
           if [[ "$SKIP_LATEST" != "true" && "${RELEASE_VERSION}" == "$main_version" ]]; then
             push_latest=true
@@ -111,7 +105,7 @@ jobs:
           tags="ghcr.io/arenukvern/steward-mcp:${RELEASE_VERSION}"
           if [[ "$push_latest" == "true" ]]; then
             tags="${tags}"$'\n'"ghcr.io/arenukvern/steward-mcp:latest"
-            echo "::notice::Also pushing :latest (main package.json is ${main_version})."
+            echo "::notice::Also pushing :latest (main pubspec.yaml is ${main_version})."
           else
             echo "::notice::Pushing version tag only (main=${main_version}, skip_latest=${SKIP_LATEST})."
           fi

@@ -5,17 +5,12 @@ HOOK=${1:-"$(cd "$(dirname "$0")/../hooks" && pwd)/validate-on-skill-edit.sh"}
 FIXTURE=$(mktemp -d)
 trap 'rm -rf "$FIXTURE"' EXIT
 mkdir -p "$FIXTURE/bin" "$FIXTURE/repo/packages/steward_cli" "$FIXTURE/repo/skills/demo/references"
-touch "$FIXTURE/repo/packages/steward_cli/pubspec.yaml" "$FIXTURE/repo/package.json" "$FIXTURE/repo/skills/demo/references/sources.md"
+touch "$FIXTURE/repo/packages/steward_cli/pubspec.yaml" "$FIXTURE/repo/skills/demo/references/sources.md"
 cat > "$FIXTURE/bin/dart" <<'STUB'
 #!/usr/bin/env bash
 echo dart >> "$HOOK_CALLS"
 echo 'validation diagnostic' >&2
 exit 7
-STUB
-cat > "$FIXTURE/bin/pnpm" <<'STUB'
-#!/usr/bin/env bash
-echo pnpm >> "$HOOK_CALLS"
-exit 0
 STUB
 chmod +x "$FIXTURE/bin/"*
 export PATH="$FIXTURE/bin:$PATH"

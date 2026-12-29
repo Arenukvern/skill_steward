@@ -52,10 +52,15 @@ Encode special characters in branch names per [live previews](https://use.docs.p
 From repo root:
 
 ```bash
+pnpm install
 pnpm run docs:check
 ```
 
-Runs [`@docs.page/cli check`](https://use.docs.page/cli) — validates `docs.json` and internal doc links. This runs in GitHub Actions on every PR (see `.github/workflows/validate-skills.yml`).
+Root `package.json` and `pnpm-lock.yaml` exist only for docs tooling
+(`@docs.page/cli`). `pnpm run docs:check` runs
+[`@docs.page/cli check`](https://use.docs.page/cli) — validates `docs.json` and
+internal doc links. This runs in GitHub Actions on every PR (see
+`.github/workflows/validate-skills.yml`).
 
 ## Publishing workflow
 

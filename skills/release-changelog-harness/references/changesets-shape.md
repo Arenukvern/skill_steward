@@ -48,8 +48,8 @@ product_tag:
   format: 'v{version}'
 version_files:
   steward_cli:
-    - path: package.json
-      pattern: '"version": "{version}"'
+    - path: packages/steward_cli/lib/src/steward_version.dart
+      pattern: "const stewardPackageVersion = '{version}';"
 ```
 
 `version_files` patterns are repo-root-relative, must contain `{version}`,

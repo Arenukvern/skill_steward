@@ -18,8 +18,8 @@ paths:
 
 Add, review, and validate an installable skill package under `skills/` in the Skill Steward marketplace.
 
-Ordinary work: [work discipline](references/work-discipline.md). `pnpm run validate`
-is the delivery gate; `pnpm run eval` when routing behavior changed. Do not grow
+Ordinary work: [work discipline](references/work-discipline.md). `dart run packages/steward_cli/bin/steward.dart validate`
+is the delivery gate; `dart run packages/steward_cli/bin/steward.dart eval` when routing behavior changed. Do not grow
 cases the edit will not run. Cite sources in `references/sources.md`. Superseded
 skill directories were removed in 0.6.0; the six guild skills are the entire
 `skills/` surface. Compression, deletion and a declared rewrite lane are
@@ -60,7 +60,7 @@ metadata:
 
 ## Phase 2: Review & Audit Checklist
 
-`pnpm run validate` already enforces frontmatter, naming, registry, plugin
+`dart run packages/steward_cli/bin/steward.dart validate` already enforces frontmatter, naming, registry, plugin
 manifests and plan hygiene; [docs/STANDARDS](https://docs.page/arenukvern/skill_steward/STANDARDS) holds the
 full format spec. Check only what a machine cannot:
 
@@ -74,7 +74,7 @@ full format spec. Check only what a machine cannot:
 - [ ] Skill can run from a **copied directory** without relying on **agent-specific assumptions** or repo-relative paths outside its package, unless documented.
 - [ ] If bundled in a product plugin, the product repo owns the copy/init script and **host manifests**; the skill stays canonical in `skills/{name}/`.
 - [ ] Marketplace language distinguishes skills-only install, local copy/init, host manifests and public submission proof; vendor-specific claims cite current sources. See [plugin and marketplace setup](references/marketplace-setup.md) for the decision matrix, manifest boundaries, scaffold patterns, and private-marketplace checklist.
-- [ ] Skill id in `skills.sh.json`, row in `README.md`, `pnpm run validate` green; T1: `evals/cases/*.yaml` + `pnpm run eval`.
+- [ ] Skill id in `skills.sh.json`, row in `README.md`, `dart run packages/steward_cli/bin/steward.dart validate` green; T1: `evals/cases/*.yaml` + `dart run packages/steward_cli/bin/steward.dart eval`.
 
 ## Phase 3: Deprecation & Renaming (Changesets)
 

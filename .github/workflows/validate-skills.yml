@@ -43,7 +43,7 @@ jobs:
           node-version: "24"
           cache: pnpm
 
-      - name: Install dependencies
+      - name: Install docs tooling dependencies
         run: pnpm install --frozen-lockfile
 
       - uses: dart-lang/setup-dart@v1
@@ -92,7 +92,7 @@ jobs:
         run: pnpm run docs:check
 
       - name: Verify MCP Registry manifest contracts
-        run: pnpm run mcp:registry:check
+        run: bash packages/steward_cli/tool/contracts/check_mcp_registry.sh
 
       - name: Smoke build MCP Registry OCI image
         run: docker build -f packages/steward_cli/Dockerfile.registry -t steward-mcp:ci .

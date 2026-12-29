@@ -2,7 +2,7 @@
 
 Version: **1** · [ADR 0011](https://docs.page/arenukvern/skill_steward/decisions/0011-tiered-skill-evals-and-rule-based-ci)
 
-Rule-based cases run in CI via `pnpm run eval`. They do **not** execute agents or LLM judges.
+Rule-based cases run in CI via `dart run packages/steward_cli/bin/steward.dart eval`. They do **not** execute agents or LLM judges.
 
 ## File location
 

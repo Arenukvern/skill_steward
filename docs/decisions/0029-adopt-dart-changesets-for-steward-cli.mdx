@@ -12,14 +12,15 @@ informed:
 
 [ADR 0009](0009-adopt-changesets-for-repo-releases) adopted Changesets for
 structured release notes and [ADR 0013](0013-automated-release-via-changesets-action)
-automated the root `package.json` Version PR with `changesets/action@v1`.
+automated the root Version PR with `changesets/action@v1`.
 The repository then grew a real Dart release package, `steward_cli`, with
 [ADR 0014](0014-distribute-steward-cli-as-binary) binary distribution via
 `vX.Y.Z` GitHub Releases and `install.sh`, plus MCP Registry publishing from
 `packages/steward_cli/server.json`.
 
 The Node Changesets train versioned a private root npm package, not the Dart
-package actually compiled into release binaries. Keeping `package.json`,
+package actually compiled into release binaries. At the time, root
+`package.json` was the versioned release manifest; keeping it,
 `pubspec.yaml`, `steward_version.dart`, `server.json`, plugin manifests, and
 marketplace entries aligned needed the custom `sync_versions.dart` generator
 and the Node runtime was only present for release bookkeeping.
@@ -62,7 +63,7 @@ Chosen option: **`dart_changesets` for `steward_cli`**, replacing Node
   `product_tag: {package: steward_cli, format: 'v{version}'}` for the public
   binary tag and GitHub Release.
 * Declares `version_files` for `steward_cli` so the version PR updates every
-  SSOT copy from the current `pubspec.yaml` version: root `package.json`,
+  SSOT copy from the current `pubspec.yaml` version:
   `packages/steward_cli/lib/src/steward_version.dart`,
   `packages/steward_cli/server.json` (version and OCI identifier), the four
   root plugin manifests, and the two root marketplace entries. A zero or
@@ -85,23 +86,24 @@ Chosen option: **`dart_changesets` for `steward_cli`**, replacing Node
   GitHub Release from the changelog section, and dispatches `publish.yml` for
   the package tag (`gh workflow run`, hence `actions: write`).
 * `.github/workflows/publish.yml` (name `Publish`) is the per-tag binary
-  leg: it validates the tag/pubspec/package.json/changelog/MCP contracts,
-  builds `darwin-arm64` and `linux-x64` tarballs, attaches them and
-  `checksums.txt` to the `vX.Y.Z` release, runs `scripts/verify_release.sh`,
-  and dispatches `publish_mcp_registry.yml`. Manual dispatch with an existing
-  `vX.Y.Z` or `steward_cli-vX.Y.Z` tag rebuilds and finishes that release
-  without moving tags.
+  leg: it validates the tag/pubspec/changelog/MCP contracts, builds
+  `darwin-arm64` and `linux-x64` tarballs, attaches them and `checksums.txt`
+  to the `vX.Y.Z` release, runs `scripts/verify_release.sh`, and dispatches
+  `publish_mcp_registry.yml`. Manual dispatch with an existing `vX.Y.Z` or
+  `steward_cli-vX.Y.Z` tag rebuilds and finishes that release without moving
+  tags.
 * `.github/workflows/changesets.yml` PR gate checks `.changesets/*.md`,
   requires the package name `steward_cli`, runs
   `dart run dart_changesets@^1.0.4 status`, and skips
   `changesets/version-packages` version PRs.
-* `scripts/tag_release.sh`, `pnpm changesets:version`, and
+* `scripts/tag_release.sh`, `dart run dart_changesets@^1.0.4 version`, and
   `scripts/verify_release.sh` stay as local preflight/recovery helpers;
   `scripts/tag_release.sh` validates the same contracts before creating the
   package and product tags manually and is no longer run by CI.
 * `packages/steward_cli/tool/sync_versions.dart`, `.changeset/`, and the
-  `@changesets/cli` dependency are removed; `pnpm changesets*` scripts wrap
-  the Dart engine.
+  `@changesets/cli` dependency are removed. Maintainer commands run directly
+  through Dart and shell scripts; root `package.json` and `pnpm-lock.yaml`
+  remain only for `@docs.page/cli` docs checks.
 
 ## Consequences
 
@@ -110,7 +112,8 @@ Chosen option: **`dart_changesets` for `steward_cli`**, replacing Node
 * `steward_cli` `pubspec.yaml` is the version SSOT; every other manifest is
   bumped atomically by `version_files` with drift failures.
 * The release train and binary build use the same Dart toolchain as the
-  product, and no npm Changesets dependency is needed.
+  product, and no npm Changesets dependency or root pnpm command facade is
+  needed; docs tooling remains the only Node dependency.
 * Public `vX.Y.Z` tags, GitHub Releases, `install.sh`, checksums, and MCP
   Registry publishing keep their existing contract.
 * PR intent files remain plain markdown in `.changesets/`, readable without
@@ -158,9 +161,10 @@ Chosen option: **`dart_changesets` for `steward_cli`**, replacing Node
 * `dart run dart_changesets@^1.0.4 status` lists `.changesets/*.md` intents
   as `steward_cli` bumps.
 * `dart run dart_changesets@^1.0.4 doctor --no-network` reports `OK`.
-* `pnpm run validate`, `pnpm run mcp:registry:check`, and `actionlint`
-  pass; `scripts/verify_release.sh` continues to verify latest release
-  assets and checksums.
+* `dart run packages/steward_cli/bin/steward.dart validate`,
+  `bash packages/steward_cli/tool/contracts/check_mcp_registry.sh`, and
+  `actionlint` pass; `scripts/verify_release.sh` continues to verify latest
+  release assets and checksums.
 
 ## Links
 
@@ -169,4 +173,4 @@ Chosen option: **`dart_changesets` for `steward_cli`**, replacing Node
 * [ADR 0009 — Adopt Changesets](0009-adopt-changesets-for-repo-releases)
 * [ADR 0013 — changesets/action train](0013-automated-release-via-changesets-action)
 * [ADR 0014 — Binary distribution](0014-distribute-steward-cli-as-binary)
-* [`steward_cli` pubspec](../../packages/steward_cli/pubspec.yaml)
+* [`steward_cli` pubspec](https://github.com/arenukvern/skill_steward/blob/main/packages/steward_cli/pubspec.yaml)

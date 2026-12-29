@@ -87,7 +87,7 @@ node -e "const fs = require('fs'); const clean = fs.readFileSync('logo.svg', 'ut
 
 - **Location:** All brand assets (logos, heroes, badges) must live under `docs/brand/` to keep the root directory clean.
 - **Verification:** Do **not** write automated validators or extend CLI tools to check brand assets. Maintain brand integrity through human code review and documentation checklists.
-- **Log changes:** Document all brand-related updates in `docs/brand.mdx` and log public-facing changes using changesets (`pnpm changesets:add`).
+- **Log changes:** Document all brand-related updates in `docs/brand.mdx` and log public-facing changes using changesets (`dart run dart_changesets@^1.0.4 add`).
 
 ---
 

@@ -21,4 +21,4 @@
 
 ## Changelog
 
-- 2026-12-29: restored applicable-science, storytelling-ethics, and MoE reference provenance from pre-0.6.0 sources; brand-guidelines uses `pnpm changesets:add` (dart_changesets).
+- 2026-12-29: restored applicable-science, storytelling-ethics, and MoE reference provenance from pre-0.6.0 sources; brand-guidelines uses `dart run dart_changesets@^1.0.4 add` (dart_changesets).

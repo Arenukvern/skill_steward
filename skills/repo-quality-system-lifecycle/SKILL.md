@@ -123,7 +123,7 @@ Use the weakest true claim, not the strongest desired one.
 |-------|----------|
 | Stewardship baseline exists | Charter, agent map, docs map, validation command are discoverable |
 | Quality contract is proven | Type-native gate runs or blocked state is documented |
-| Skill routing is covered | `pnpm run eval` plus T1 behavior-critical cases |
+| Skill routing is covered | `dart run packages/steward_cli/bin/steward.dart eval` plus T1 behavior-critical cases |
 | Harness readiness is proven | `doctor`, `actions list`, `action inspect`, `probe`, benchmark scenario |
 | Fresh-agent workflow is proven | Fresh agent completes one workflow without hidden context |
 

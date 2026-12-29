@@ -14,7 +14,7 @@ targets:
         config_snippet: hooks.json.snippet
 wiring_artifacts:
   - path: hooks/validate-on-skill-edit.sh
-    sha256: a5ada94d106a32bb721bc906151ecd1d98ac65e95ec59c6573a6c8a8963a997d
+    sha256: 968e447b9a709c48e1776edaffe582984dfa4ad792ebd2cc4875a229e7c885c6
   - path: hooks.json.snippet
     sha256: acbcd5c0fac95c73b41b5d6a9d64bd2513ec56d9f3b68b6e71d805c9d269cbde
 conflict_policy: fail

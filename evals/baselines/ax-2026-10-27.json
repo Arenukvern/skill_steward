@@ -5,7 +5,7 @@
     "Stage signals are deterministic_description_router_v1 — a substitute, not live agent sessions or skillgrade pairs.",
     "Each stage replays skills/ at the listed git revision with the current evals/cases tree and router.",
     "KB loaded is SKILL.md body size for the routed skill, not references.",
-    "pnpm run eval:ax writes evals/baselines/ax-latest-run.json only; it does not mutate this file."
+    "dart run packages/steward_cli/bin/steward.dart eval --ax writes evals/baselines/ax-latest-run.json only; it does not mutate this file."
   ],
   "stages": {
     "before": {

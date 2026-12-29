@@ -36,8 +36,8 @@ Use stable `T{N}` IDs plus descriptive names:
 
 | ID | Name | Meaning | Gate |
 |----|------|---------|------|
-| **T1** | **Behavior-critical eval-gated** | Skills whose routing or procedural drift can change agent decisions, claims, delegation, repo quality, governance, or evidence boundaries. | `pnpm run validate` plus `pnpm run eval`; at least two rule-based cases and `references/evals.md`. |
-| **T2** | **Structural validate-only** | Skills that must be well-formed, installable, and cited, but are not currently behavior-critical enough for routing evals. | `pnpm run validate`; optional eval notes when useful. |
+| **T1** | **Behavior-critical eval-gated** | Skills whose routing or procedural drift can change agent decisions, claims, delegation, repo quality, governance, or evidence boundaries. | `dart run packages/steward_cli/bin/steward.dart validate` plus `dart run packages/steward_cli/bin/steward.dart eval`; at least two rule-based cases and `references/evals.md`. |
+| **T2** | **Structural validate-only** | Skills that must be well-formed, installable, and cited, but are not currently behavior-critical enough for routing evals. | `dart run packages/steward_cli/bin/steward.dart validate`; optional eval notes when useful. |
 
 Human-facing docs should prefer `T1 behavior-critical` and `T2 structural`.
 Code identifiers should include both the stable ID and the reason, for example

@@ -85,7 +85,7 @@ String _target(List<String> args) {
 Directory _findRepoRoot(Directory start) {
   var current = start.absolute;
   while (true) {
-    if (File('${current.path}/package.json').existsSync() &&
+    if (File('${current.path}/packages/steward_cli/pubspec.yaml').existsSync() &&
         Directory('${current.path}/skills').existsSync()) {
       return current;
     }
@@ -98,9 +98,13 @@ Directory _findRepoRoot(Directory start) {
 }
 
 String _packageVersion(Directory root) {
-  final file = File('${root.path}/package.json');
-  final data = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
-  return data['version'] as String? ?? '0.0.0';
+  final file = File('${root.path}/packages/steward_cli/pubspec.yaml');
+  final pubspec = file.readAsStringSync();
+  final match = RegExp(
+    r'^version:\s*([^\s]+)',
+    multiLine: true,
+  ).firstMatch(pubspec);
+  return match?.group(1) ?? '0.0.0';
 }
 
 void _writeCursor(Directory root, bool check, List<String> writes) {

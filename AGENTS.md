@@ -28,8 +28,10 @@ default `.agents/skills/`; global `~/.agents/skills/` via `-g`.
 ## Standing rules
 
 1. **Original goal and native validation first** — governance shortens future
-   repair loops, never delays the current fix. `pnpm run validate` before
-   merging; `pnpm run eval` for T1 behavior-critical skill changes.
+   repair loops, never delays the current fix.
+   `dart run packages/steward_cli/bin/steward.dart validate` before merging;
+   `dart run packages/steward_cli/bin/steward.dart eval` for T1
+   behavior-critical skill changes.
 2. **Refactoring is delivery** — compression, deletion, deduplication and a
    declared rewrite lane are credited when measured before/after (rules,
    always-read bytes, files, gate time, latency, agent experience (AX) or
@@ -71,7 +73,7 @@ are the entire `skills/` surface.
 ## Validation
 
 ```bash
-pnpm run validate
+dart run packages/steward_cli/bin/steward.dart validate
 ```
 
 CI: `.github/workflows/validate-skills.yml`.

@@ -8,7 +8,7 @@ alwaysApply: true
 A: Explains **why** Guild repo decisions were made (meta-layer charter, skills vs plugins, ADRs, validation). Use when changing architecture, inclusion criteria, or documenting rationale. Path: `docs/DESIGN_FAQ.mdx`.
 
 **Q: What is DX_FAQ.mdx for?**  
-A: Explains **how** to contribute and install (npx skills, `pnpm run validate`, add skill workflow). Memory Palace format. Path: `docs/DX_FAQ.mdx`.
+A: Explains **how** to contribute and install (npx skills, `dart run packages/steward_cli/bin/steward.dart validate`, add skill workflow). Memory Palace format. Path: `docs/DX_FAQ.mdx`.
 
 **Q: What is the difference from `docs/decisions/` ADRs?**  
 A: ADRs are formal decision records for significant changes. DESIGN_FAQ is a compressed index of standing **why** answers; link to ADRs for full deliberation.
@@ -35,4 +35,4 @@ A: Yes. Example: DESIGN explains why plugins need a separate hook install; DX sh
 A: Architectural or charter **why** → `docs/DESIGN_FAQ.mdx` (+ new ADR if significant). Contributor workflow **how** → `docs/DX_FAQ.mdx`. Skill behavior → `skills/{name}/SKILL.md` only.
 
 **Q: Should I update FAQs when adding a skill?**  
-A: Update `docs/DX_FAQ.mdx` only if the maintainer workflow changes. Update `docs/DESIGN_FAQ.mdx` only if the change affects repo-level **why**. Always update `README.md`, `skills.sh.json`, and run `pnpm run validate`.
+A: Update `docs/DX_FAQ.mdx` only if the maintainer workflow changes. Update `docs/DESIGN_FAQ.mdx` only if the change affects repo-level **why**. Always update `README.md`, `skills.sh.json`, and run `dart run packages/steward_cli/bin/steward.dart validate`.

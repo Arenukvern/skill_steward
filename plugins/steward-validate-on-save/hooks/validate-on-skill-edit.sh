@@ -30,13 +30,5 @@ if command -v dart >/dev/null 2>&1 && [[ -f packages/steward_cli/pubspec.yaml ]]
   exec dart run :steward validate
 fi
 
-if command -v pnpm >/dev/null 2>&1 && [[ -f package.json ]]; then
-  exec pnpm run validate --silent
-fi
-
-if command -v npm >/dev/null 2>&1 && [[ -f package.json ]]; then
-  exec npm run validate --silent
-fi
-
-echo "steward-validate-on-save: need dart, pnpm, or npm to validate" >&2
+echo "steward-validate-on-save: need dart and packages/steward_cli to validate" >&2
 exit 1

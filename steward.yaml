@@ -36,11 +36,11 @@ stewardship:
     installable_skills: true
     registry: "skills.sh.json"
   quality:
-    validate: "pnpm run validate"
-    skill_eval: "pnpm run eval"
+    validate: "dart run packages/steward_cli/bin/steward.dart validate"
+    skill_eval: "dart run packages/steward_cli/bin/steward.dart eval"
     eval_suites:
       - id: skill-routing-t1-behavior-critical
-        command: "pnpm run eval"
+        command: "dart run packages/steward_cli/bin/steward.dart eval"
         scope: "skills/*/evals/cases/*.yaml"
         runner_ssot: "packages/steward_cli/lib/src/eval/eval_tiers.dart"
         proves: "rule-based T1 behavior-critical skill routing coverage, not real agent behavior"
@@ -187,7 +187,7 @@ actions:
     kind: command
     desc: Validate installable Skill Steward skills and generated indexes.
     command:
-      argv: ["pnpm", "run", "validate"]
+      argv: ["dart", "run", "packages/steward_cli/bin/steward.dart", "validate"]
       shell: false
     cwd: "."
     effects:
@@ -222,7 +222,7 @@ actions:
     kind: command
     desc: Run T1 behavior-critical rule-based skill evals.
     command:
-      argv: ["pnpm", "run", "eval"]
+      argv: ["dart", "run", "packages/steward_cli/bin/steward.dart", "eval"]
       shell: false
     cwd: "."
     effects:

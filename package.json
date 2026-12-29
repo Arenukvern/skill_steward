@@ -1,35 +1,10 @@
 {
-  "name": "skill-steward",
-  "version": "0.8.0",
+  "name": "skill-steward-docs-tooling",
   "private": true,
-  "description": "Engineering Stewardship for agent-operated repositories",
-  "license": "MIT",
-  "type": "module",
+  "description": "Docs tooling only for Skill Steward (@docs.page/cli)",
   "packageManager": "pnpm@9.15.4",
   "scripts": {
-    "validate": "cd packages/steward_cli && dart pub get && dart run :steward validate",
-    "validate:json": "cd packages/steward_cli && dart pub get && dart run :steward validate --json",
-    "eval": "cd packages/steward_cli && dart pub get && dart run :steward eval",
-    "eval:json": "cd packages/steward_cli && dart pub get && dart run :steward eval --json",
-    "eval:skill": "cd packages/steward_cli && dart pub get && dart run :steward eval --skill",
-    "eval:ax": "cd packages/steward_cli && dart pub get && dart run :steward eval --ax",
-    "list": "cd packages/steward_cli && dart pub get && dart run :steward list",
-    "docs:check": "node node_modules/@docs.page/cli/dist/cli.js check",
-    "steward:analyze": "cd packages/steward_cli && dart pub get && dart analyze --fatal-infos",
-    "steward:test": "cd packages/steward_cli && dart pub get && dart test",
-    "agent:bundle:check": "dart run tool/install_agent_bundle.dart all --check",
-    "changesets": "dart run dart_changesets@^1.0.4",
-    "changesets:add": "dart run dart_changesets@^1.0.4 add",
-    "changesets:status": "dart run dart_changesets@^1.0.4 status",
-    "changesets:version": "dart run dart_changesets@^1.0.4 version",
-    "changesets:doctor": "dart run dart_changesets@^1.0.4 doctor --no-network",
-    "release:tag": "bash scripts/tag_release.sh",
-    "release:verify": "bash scripts/verify_release.sh",
-    "mcp:registry:check": "bash packages/steward_cli/tool/contracts/check_mcp_registry.sh"
-  },
-  "engines": {
-    "node": ">=18",
-    "pnpm": ">=9"
+    "docs:check": "node node_modules/@docs.page/cli/dist/cli.js check"
   },
   "devDependencies": {
     "@docs.page/cli": "^1.0.4"

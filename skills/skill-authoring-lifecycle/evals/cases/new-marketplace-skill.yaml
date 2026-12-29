@@ -9,4 +9,4 @@ rules:
     terms: ["scaffold", "SKILL.md", "marketplace", "skill_steward"]
   - kind: body_includes_any
     path: SKILL.md
-    terms: ["skills.sh.json", "pnpm run validate", "docs/STANDARDS"]
+    terms: ["skills.sh.json", "dart run packages/steward_cli/bin/steward.dart validate", "docs/STANDARDS"]

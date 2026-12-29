@@ -9,9 +9,9 @@ Usage: scripts/tag_release.sh [--dry-run]
 
 Creates and pushes the package tag steward_cli-vX.Y.Z and the public Skill
 Steward release tag vX.Y.Z from packages/steward_cli/pubspec.yaml (version
-SSOT; package.json and the other changesets.yaml version_files are synced
-from it). Pushing the package tag triggers the Publish workflow on a
-maintainer-authenticated push; use workflow_dispatch on Publish for recovery.
+SSOT; the other changesets.yaml version_files are synced from it). Pushing
+the package tag triggers the Publish workflow on a maintainer-authenticated
+push; use workflow_dispatch on Publish for recovery.
 USAGE
 }
 
@@ -48,12 +48,6 @@ if [[ ! "$pubspec_version" =~ ^v?[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9
 fi
 
 version="$pubspec_version"
-package_json_version="$(node -p "require('./package.json').version")"
-if [[ "$package_json_version" != "$version" ]]; then
-  echo "package.json version ($package_json_version) does not match pubspec version ($version)." >&2
-  echo "Run: pnpm changesets:version" >&2
-  exit 1
-fi
 
 bash packages/steward_cli/tool/contracts/check_mcp_registry.sh
 
@@ -63,7 +57,7 @@ tag="v${version_no_prefix}"
 
 if ! grep -Eq "^##[[:space:]]+$version([[:space:]]|$)" CHANGELOG.md; then
   echo "CHANGELOG.md does not contain a release section for $version." >&2
-  echo "Run: pnpm changesets:version" >&2
+  echo "Run: dart run dart_changesets@^1.0.4 version" >&2
   exit 1
 fi
 

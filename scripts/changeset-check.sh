@@ -21,7 +21,7 @@ fi
 needs=false
 while IFS= read -r f; do
   case "$f" in
-    skills/*|plugins/*|docs/*|packages/steward_cli/*|steward.yaml|package.json|pnpm-lock.yaml|changesets.yaml|skills.sh.json|README.md|AGENTS.md|docs.json|CONTRIBUTING.md|CHANGELOG.md|scripts/*|.github/workflows/*)
+    skills/*|plugins/*|docs/*|packages/steward_cli/*|steward.yaml|changesets.yaml|skills.sh.json|README.md|AGENTS.md|docs.json|CONTRIBUTING.md|CHANGELOG.md|scripts/*|.github/workflows/*)
       needs=true
       break
       ;;
@@ -43,7 +43,7 @@ done
 
 if [[ "$count" -eq 0 ]]; then
   echo "changeset-check: no changeset found for consumer-facing changes." >&2
-  echo "  Add one: pnpm changesets:add" >&2
+  echo "  Add one: dart run dart_changesets@^1.0.4 add" >&2
   echo "  See docs/DX_FAQ.mdx (Release desk) and docs/decisions/0029-adopt-dart-changesets-for-steward-cli.mdx" >&2
   exit 1
 fi

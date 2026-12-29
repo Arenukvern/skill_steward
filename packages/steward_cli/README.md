@@ -135,7 +135,7 @@ dart run :steward doctor --json
 dart run :steward list
 ```
 
-From repo root: `pnpm run steward:analyze`
+From repo root: `dart analyze --fatal-infos packages/steward_cli`
 
 ## Portable invocation hierarchy
 
@@ -184,7 +184,7 @@ Skill Steward may ship zero-dependency `steward` binaries for consumer/bootstrap
 - **Boundary:** read-only v1 tools (`steward_list_actions`, `steward_inspect_action`, `steward_doctor`, `steward_explain_result`); no action execution over MCP
 - Local stdio after binary install: `steward mcp` (see [DX_FAQ](../../docs/DX_FAQ.mdx#mcp-registry-experimental-read-only-v1))
 - OCI smoke: `docker run --rm -i -v "$PWD:/workspace:ro" -w /workspace ghcr.io/arenukvern/steward-mcp:<version>`
-- Version drift check: `pnpm run mcp:registry:check` (also runs in `scripts/tag_release.sh` and the Publish workflow)
+- Version drift check: `bash packages/steward_cli/tool/contracts/check_mcp_registry.sh` (also runs in `scripts/tag_release.sh` and the Publish workflow)
 
 ## Decisions
 
