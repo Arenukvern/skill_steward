@@ -1,0 +1,8 @@
+[
+  {
+    "package": "steward_cli",
+    "version": "0.8.1",
+    "tag": "steward_cli-v0.8.1",
+    "directory": "packages/steward_cli"
+  }
+]
