@@ -60,9 +60,9 @@ class ObserveCommand extends Command<void> {
 }
 
 Future<Map<String, dynamic>> observePayload(
-  final String root,
-  final String profile, {
-  final String? fromPath,
+  String root,
+  String profile, {
+  String? fromPath,
 }) async {
   final configResult = await StewardConfig.loadChecked(root);
   final config = configResult.config;
@@ -82,7 +82,7 @@ Future<Map<String, dynamic>> observePayload(
       .toList();
   final failedExecution = _firstExecution(
     executions,
-    where: (final execution) => execution['status'] != 'passed',
+    where: (execution) => execution['status'] != 'passed',
   );
   final firstExecution = _firstExecution(executions);
   final representative = failedExecution ?? firstExecution;
@@ -141,8 +141,8 @@ Future<Map<String, dynamic>> observePayload(
 }
 
 Future<Map<String, dynamic>> _readProbePayload(
-  final String root,
-  final String fromPath,
+  String root,
+  String fromPath,
 ) async {
   final resolved = resolveUnderRoot(root, fromPath);
   final raw = await File(resolved).readAsString();
@@ -153,7 +153,7 @@ Future<Map<String, dynamic>> _readProbePayload(
   return Map<String, dynamic>.from(data);
 }
 
-String _recordId(final String prefix, final DateTime timestamp) {
+String _recordId(String prefix, DateTime timestamp) {
   final compact = timestamp
       .toIso8601String()
       .replaceAll(RegExp('[^0-9A-Za-z]+'), '')
@@ -162,9 +162,9 @@ String _recordId(final String prefix, final DateTime timestamp) {
 }
 
 _RecordAllocation _allocateRecordPath(
-  final String root,
-  final String relativeDir,
-  final String baseId,
+  String root,
+  String relativeDir,
+  String baseId,
 ) {
   for (var index = 0; index < 1000; index++) {
     final id = index == 0
@@ -178,13 +178,13 @@ _RecordAllocation _allocateRecordPath(
   throw StateError('Could not allocate a unique observation id for $baseId.');
 }
 
-String _excerpt(final Object? value) {
+String _excerpt(Object? value) {
   final text = value?.toString() ?? '';
   if (text.length <= 4096) return text;
   return text.substring(0, 4096);
 }
 
-int _totalDurationMs(final List<Map<String, dynamic>> executions) {
+int _totalDurationMs(List<Map<String, dynamic>> executions) {
   var total = 0;
   for (final execution in executions) {
     final duration = execution['duration_ms'];
@@ -196,8 +196,8 @@ int _totalDurationMs(final List<Map<String, dynamic>> executions) {
 }
 
 Map<String, dynamic>? _firstExecution(
-  final List<Map<String, dynamic>> executions, {
-  final bool Function(Map<String, dynamic> execution)? where,
+  List<Map<String, dynamic>> executions, {
+  bool Function(Map<String, dynamic> execution)? where,
 }) {
   for (final execution in executions) {
     if (where == null || where(execution)) {
@@ -207,7 +207,7 @@ Map<String, dynamic>? _firstExecution(
   return null;
 }
 
-Future<_GitFacts> _gitFacts(final String root) async {
+Future<_GitFacts> _gitFacts(String root) async {
   try {
     final commitResult = await Process.run('git', [
       'rev-parse',

@@ -18,8 +18,8 @@ import 'validation_result.dart';
 ///
 /// The heavy lifting is in [validateSkillStructure] + the rules.
 Future<SkillValidationResult> validateSingleSkill(
-  final String skillPath,
-  final String dirName,
+  String skillPath,
+  String dirName,
 ) async {
   final parsed = await readAndParseSkill(skillPath);
   final structure = await validateSkillStructure(
@@ -47,7 +47,7 @@ Future<SkillValidationResult> validateSingleSkill(
 /// References:
 /// - original Node implementation (validate-skills.mjs): loadRegistry + registry warnings
 /// - skills.sh.json (the SSOT for published skill ids)
-Future<Set<String>> loadRegistrySkillIds(final String rootDir) async {
+Future<Set<String>> loadRegistrySkillIds(String rootDir) async {
   try {
     final file = File(p.join(rootDir, 'skills.sh.json'));
     final raw = await file.readAsString();
@@ -93,13 +93,13 @@ Future<Set<String>> loadRegistrySkillIds(final String rootDir) async {
 /// We return a fresh list of [SkillValidationResult] because the class is immutable.
 ({List<SkillValidationResult> augmentedResults, List<String> registryWarnings})
 augmentWithRegistryWarnings(
-  final List<SkillValidationResult> results,
-  final Set<String> registryIds,
+  List<SkillValidationResult> results,
+  Set<String> registryIds,
 ) {
   final registryWarnings = <String>[];
 
   final skillNames = results
-      .map((final r) => r.name)
+      .map((r) => r.name)
       .whereType<String>()
       .toSet();
 
@@ -142,7 +142,7 @@ const repoContractValidationGroup = 'repoContract';
 const evidenceValidationGroup = 'evidence';
 
 Future<List<SkillValidationResult>> _collectSkillResults(
-  final String skillsDir,
+  String skillsDir,
 ) async {
   final dir = Directory(skillsDir);
   if (!dir.existsSync()) {
@@ -153,8 +153,8 @@ Future<List<SkillValidationResult>> _collectSkillResults(
   final skillDirs =
       entries
           .whereType<Directory>()
-          .map((final d) => d.path)
-          .where((final path) => !p.basename(path).startsWith('.'))
+          .map((d) => d.path)
+          .where((path) => !p.basename(path).startsWith('.'))
           .toList()
         ..sort();
 
@@ -167,8 +167,8 @@ Future<List<SkillValidationResult>> _collectSkillResults(
   return results;
 }
 
-ValidationGroupResult _skillsGroup(final List<SkillValidationResult> skills) {
-  final failed = skills.where((final r) => !r.isValid).length;
+ValidationGroupResult _skillsGroup(List<SkillValidationResult> skills) {
+  final failed = skills.where((r) => !r.isValid).length;
   return ValidationGroupResult(
     ok: failed == 0,
     checked: skills.length,
@@ -177,7 +177,7 @@ ValidationGroupResult _skillsGroup(final List<SkillValidationResult> skills) {
 }
 
 /// Validates only the installable skill directories.
-Future<ValidationReport> validateSkillsDirectory(final String skillsDir) async {
+Future<ValidationReport> validateSkillsDirectory(String skillsDir) async {
   final dir = Directory(skillsDir);
   if (!dir.existsSync()) {
     return const ValidationReport(
@@ -202,7 +202,7 @@ Future<ValidationReport> validateSkillsDirectory(final String skillsDir) async {
 }
 
 /// Validates the central skills.sh.json registry against skill directories.
-Future<ValidationReport> validateSkillRegistry(final String skillsDir) async {
+Future<ValidationReport> validateSkillRegistry(String skillsDir) async {
   final skills = await _collectSkillResults(skillsDir);
   final skillsGroup = _skillsGroup(skills);
 
@@ -245,7 +245,7 @@ Future<ValidationReport> validateSkillRegistry(final String skillsDir) async {
 }
 
 /// Validates repo-level Steward contract surfaces.
-Future<ValidationReport> validateRepoContract(final String root) async {
+Future<ValidationReport> validateRepoContract(String root) async {
   final warnings = <String>[];
 
   for (final planName in ['task.md', 'implementation_plan.md']) {
@@ -281,9 +281,9 @@ Future<ValidationReport> validateRepoContract(final String root) async {
     if (config.configPath != null) {
       warnings.addAll(
         configResult.diagnostics
-            .where((final diagnostic) => diagnostic.isError)
+            .where((diagnostic) => diagnostic.isError)
             .map(
-              (final diagnostic) => '${diagnostic.path}: ${diagnostic.message}',
+              (diagnostic) => '${diagnostic.path}: ${diagnostic.message}',
             ),
       );
     }
@@ -318,7 +318,7 @@ Future<ValidationReport> validateRepoContract(final String root) async {
 }
 
 /// Validates committed adoption-run evidence records.
-Future<ValidationReport> validateEvidence(final String root) async {
+Future<ValidationReport> validateEvidence(String root) async {
   final warnings = <String>[];
   try {
     warnings.addAll(await validateAdoptionRunEvidence(root));
@@ -347,7 +347,7 @@ Future<ValidationReport> validateEvidence(final String root) async {
 /// References:
 /// - original Node validator main (registry block after per-skill results)
 /// - packages/steward_cli/lib/src/repo_root.dart (findRepoRoot)
-Future<ValidationReport> validateAllSkills(final String skillsDir) async {
+Future<ValidationReport> validateAllSkills(String skillsDir) async {
   final registry = await validateSkillRegistry(skillsDir);
   final groups = Map<String, ValidationGroupResult>.from(registry.groups);
   final warnings = <String>[...registry.registryWarnings];
@@ -372,7 +372,7 @@ Future<ValidationReport> validateAllSkills(final String skillsDir) async {
     warnings.addAll(group.errors);
   }
 
-  final ok = groups.values.every((final group) => group.ok);
+  final ok = groups.values.every((group) => group.ok);
 
   return ValidationReport(
     skills: registry.skills,
@@ -384,7 +384,7 @@ Future<ValidationReport> validateAllSkills(final String skillsDir) async {
 
 /// Convenience helper that returns the validation result as a JSON string
 /// in (approximately) the same shape as the original Node validator --json output.
-Future<String> validateAllSkillsToJson(final String skillsDir) async {
+Future<String> validateAllSkillsToJson(String skillsDir) async {
   final report = await validateAllSkills(skillsDir);
   final json = const JsonEncoder.withIndent('  ').convert(report.toJson());
   return json;

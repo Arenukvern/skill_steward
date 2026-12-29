@@ -39,7 +39,7 @@ A: Harnesses are only the executable feedback lane. Skill Steward also owns gove
 A: **Skills** are portable instructions (`SKILL.md`, `npx skills`). **Plugins** are wiring (editor hooks, install glue) that skills CLI does not handle automatically. See [ADR 0004](decisions/0004-plugin-packaging-and-install-path).
 
 **Q: How do public vs private marketplaces work across agents?**
-A: **Public skills:** public Git + `npx skills add` + skills.sh. **Public plugins:** Editor marketplace manifests (`.cursor-plugin/`, `.claude-plugin/`). **Private:** private Git with team install (editor team marketplaces, agent `/plugin` commands + tokens, same `npx skills` if clone access).
+A: **Public skills:** public Git + `npx skills add` + skills.sh. **Public plugins:** Editor marketplace manifests (`.cursor-plugin/`, `.claude-plugin/`). **Private:** private Git with team install (editor team marketplaces, agent `/plugin` commands + tokens, same `npx skills` if clone access). Layers, install matrix, manifest boundaries, and the private checklist live in the [plugin and marketplace setup reference](https://github.com/arenukvern/skill_steward/blob/main/skills/skill-authoring-lifecycle/references/marketplace-setup.md).
 
 **Q: How should sibling repos differ?**
 A: One primary archetype per repo: app, library, CLI/tool, plugin, harness/action contract, or meta/governance. Product-centric repos own their runtime and domain guidance; Skill Steward owns structural stewardship patterns, skills, specs, and quality contracts. Skill `harness-engineering-lifecycle` covers the local contract and cross-repo harness lifecycle.
@@ -50,8 +50,8 @@ A: They are **thin interfaces** to the same **core**—CLI for CI and scripts, a
 **Q: Why require `references/sources.md` per skill?**
 A: Research and external knowledge must survive beyond one chat—links are provenance for humans and agents. Skill `skill-authoring-lifecycle` defines the practice and the eval/improve loop. Validator warns if `sources.md` is missing.
 
-**Q: Why is there a storytelling skill in a stewardship repo?**
-A: Public work often publishes not only code but ethics, decisions, and the path that produced them. That narrative is operational knowledge: it needs creation ethics (consent, no invented biography, no stolen voice), application ethics (no hype, no hiding generators, no test-as-triumph), and maintenance (walk claims, update the generated/curated ledger, stop the story becoming a second spec). Story ethics guidance lives in `repository-governance-lifecycle` and is domain-agnostic. It is not a fiction workshop and not an ADR replacement. [NORTH_STAR](NORTH_STAR) still refuses domain tutorial catalogs.
+**Q: Why does a stewardship repo carry storytelling ethics guidance?**
+A: Public work often publishes not only code but ethics, decisions, and the path that produced them. That narrative is operational knowledge: it needs creation ethics (consent, no invented biography, no stolen voice), application ethics (no hype, no hiding generators, no test-as-triumph), and maintenance (walk claims, update the generated/curated ledger, stop the story becoming a second spec). Story ethics guidance lives in `repository-governance-lifecycle` as the restored [storytelling-ethics reference](https://github.com/arenukvern/skill_steward/blob/main/skills/repository-governance-lifecycle/references/storytelling-ethics.md) — role ledger, creation/application gates, and disclosure template — paired with [applicable-science.md](https://github.com/arenukvern/skill_steward/blob/main/skills/repository-governance-lifecycle/references/applicable-science.md) for ethics elicitation and constraint translation. It is domain-agnostic, not a fiction workshop, and not an ADR replacement. [NORTH_STAR](NORTH_STAR) still refuses domain tutorial catalogs.
 
 **Q: Why keep each skill small and focused?**
 A: Agents load name + description first; bloated skills waste context. One outcome per skill; depth in `references/` or separate skills.
@@ -110,8 +110,8 @@ A: Skills are canonical in `skills/`; plugins reference skill ids in `plugin.yam
 
 ## Harness
 
-**Q: Why a mcp-harness-repo-maintainer skill instead of only product CLIs?**
-A: Skill Steward teaches **how to build** agent-first harnesses (CLI+MCP parity, docs map, Skill Steward skill composition). Product repos ship the actual tools; see [OpenAI harness engineering](https://openai.com/index/harness-engineering/).
+**Q: Why a `harness-engineering-lifecycle` skill instead of only product CLIs?**
+A: Skill Steward teaches **how to build** agent-first harnesses (CLI+MCP parity, docs map, Skill Steward skill composition). The former `mcp-harness-repo-maintainer` role merged into `harness-engineering-lifecycle`, which now carries the restored [MCP production practices reference](https://github.com/arenukvern/skill_steward/blob/main/skills/harness-engineering-lifecycle/references/mcp-production-practices.md) for design, transport, auth, operations, and gateways. Product repos ship the actual tools; see [OpenAI harness engineering](https://openai.com/index/harness-engineering/).
 
 **Q: Why emphasize CLI before MCP in harness docs?**
 A: Deterministic gates (`doctor`, contracts, validate) belong in terminal/CI; MCP is the conversational layer on the same catalog—standard CLI vs MCP parity pattern.

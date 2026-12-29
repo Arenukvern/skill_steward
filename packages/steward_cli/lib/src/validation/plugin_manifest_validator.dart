@@ -11,20 +11,20 @@ import '../path_safety.dart';
 /// These manifests are not vendor marketplace manifests. They document local
 /// wiring bundles under plugins/{id}/ while keeping canonical SKILL.md files in
 /// skills/{id}/.
-List<Directory> discoverStewardPluginDirectories(final String rootPath) {
+List<Directory> discoverStewardPluginDirectories(String rootPath) {
   final pluginsDir = Directory(p.join(rootPath, 'plugins'));
   if (!pluginsDir.existsSync()) return const [];
   return pluginsDir
       .listSync(followLinks: false)
       .whereType<Directory>()
-      .where((final dir) => !p.basename(dir.path).startsWith('.'))
+      .where((dir) => !p.basename(dir.path).startsWith('.'))
       .where(
-        (final dir) => dir
+        (dir) => dir
             .listSync(followLinks: false)
-            .any((final entry) => !p.basename(entry.path).startsWith('.')),
+            .any((entry) => !p.basename(entry.path).startsWith('.')),
       )
       .where(
-        (final dir) =>
+        (dir) =>
             FileSystemEntity.typeSync(
                   p.join(dir.path, 'plugin.yaml'),
                   followLinks: false,
@@ -34,11 +34,11 @@ List<Directory> discoverStewardPluginDirectories(final String rootPath) {
                 !File(p.join(dir.path, 'mcp.json')).existsSync()),
       )
       .toList()
-    ..sort((final a, final b) => a.path.compareTo(b.path));
+    ..sort((a, b) => a.path.compareTo(b.path));
 }
 
 /// Validates every discovered wiring bundle, including malformed manifests.
-Future<List<String>> validatePluginManifests(final String rootPath) async {
+Future<List<String>> validatePluginManifests(String rootPath) async {
   final diagnostics = <String>[];
   final entries = discoverStewardPluginDirectories(rootPath);
 
@@ -135,8 +135,8 @@ Future<List<String>> validatePluginManifests(final String rootPath) async {
 }
 
 Map<String, dynamic>? _loadManifest(
-  final File manifest,
-  final List<String> diagnostics,
+  File manifest,
+  List<String> diagnostics,
 ) {
   try {
     final parsed = loadYaml(manifest.readAsStringSync());
@@ -152,11 +152,11 @@ Map<String, dynamic>? _loadManifest(
 }
 
 String? _requireString(
-  final Map<String, dynamic> data,
-  final String key,
-  final File manifest,
-  final List<String> diagnostics, {
-  final String? expected,
+  Map<String, dynamic> data,
+  String key,
+  File manifest,
+  List<String> diagnostics, {
+  String? expected,
 }) {
   final value = data[key];
   if (value is! String || value.trim().isEmpty) {
@@ -170,10 +170,10 @@ String? _requireString(
 }
 
 List<String> _requireStringList(
-  final Map<String, dynamic> data,
-  final String key,
-  final File manifest,
-  final List<String> diagnostics,
+  Map<String, dynamic> data,
+  String key,
+  File manifest,
+  List<String> diagnostics,
 ) {
   final value = data[key];
   if (value is! YamlList && value is! List) {
@@ -196,11 +196,11 @@ List<String> _requireStringList(
 }
 
 void _validateTargets(
-  final String rootPath,
-  final File manifest,
-  final Map<String, dynamic> data,
-  final List<String> targetAgents,
-  final List<String> diagnostics,
+  String rootPath,
+  File manifest,
+  Map<String, dynamic> data,
+  List<String> targetAgents,
+  List<String> diagnostics,
 ) {
   final targets = data['targets'];
   if (targets == null) {
@@ -273,16 +273,16 @@ void _validateTargets(
 }
 
 void _validateHasWiring(
-  final String rootPath,
-  final File manifest,
-  final Map<String, dynamic> data,
-  final List<String> diagnostics,
+  String rootPath,
+  File manifest,
+  Map<String, dynamic> data,
+  List<String> diagnostics,
 ) {
   final targets = data['targets'];
   final artifacts = data['wiring_artifacts'];
   final generatedArtifacts = data['generated_artifacts'];
 
-  bool hasEntries(final Object? value) {
+  bool hasEntries(Object? value) {
     if (value is YamlMap) {
       return value.isNotEmpty;
     }
@@ -308,10 +308,10 @@ void _validateHasWiring(
 }
 
 void _validateWiringArtifacts(
-  final String rootPath,
-  final String pluginPath,
-  final Map<String, dynamic> data,
-  final List<String> diagnostics,
+  String rootPath,
+  String pluginPath,
+  Map<String, dynamic> data,
+  List<String> diagnostics,
 ) {
   final artifacts = data['wiring_artifacts'];
   if (artifacts == null) {
@@ -350,7 +350,7 @@ void _validateWiringArtifacts(
         artifactPath.contains('..') ||
         artifactPath
             .split(RegExp(r'[/\\]+'))
-            .any((final part) => part == '.')) {
+            .any((part) => part == '.')) {
       diagnostics.add(
         '${_rel(rootPath, p.join(pluginPath, 'plugin.yaml'))}: wiring artifact "$artifactPath" must stay inside the plugin directory.',
       );
@@ -388,7 +388,7 @@ void _validateWiringArtifacts(
   }
 }
 
-Set<String> _declaredWiringArtifactPaths(final Map<String, dynamic> data) {
+Set<String> _declaredWiringArtifactPaths(Map<String, dynamic> data) {
   final artifacts = data['wiring_artifacts'];
   if (artifacts is! YamlList && artifacts is! List) {
     return const {};
@@ -407,13 +407,13 @@ Set<String> _declaredWiringArtifactPaths(final Map<String, dynamic> data) {
 }
 
 void _validateTargetPathMetadata({
-  required final String rootPath,
-  required final String pluginPath,
-  required final File manifest,
-  required final String field,
-  required final Object? value,
-  required final Set<String> wiringArtifactPaths,
-  required final List<String> diagnostics,
+  required String rootPath,
+  required String pluginPath,
+  required File manifest,
+  required String field,
+  required Object? value,
+  required Set<String> wiringArtifactPaths,
+  required List<String> diagnostics,
 }) {
   final manifestPath = _rel(rootPath, manifest.path);
   if (value is! String || value.trim().isEmpty) {
@@ -454,10 +454,10 @@ void _validateTargetPathMetadata({
   }
 }
 
-String _normalizeMetadataPath(final String value) =>
+String _normalizeMetadataPath(String value) =>
     p.normalize(value).replaceAll(r'\', '/');
 
-bool _isSafePathSegment(final String value) =>
+bool _isSafePathSegment(String value) =>
     value.trim().isNotEmpty &&
     !p.isAbsolute(value) &&
     !value.contains('/') &&
@@ -466,10 +466,10 @@ bool _isSafePathSegment(final String value) =>
     value != '..';
 
 void _validateLifecycleAction(
-  final Map<String, dynamic> data,
-  final String key,
-  final File manifest,
-  final List<String> diagnostics,
+  Map<String, dynamic> data,
+  String key,
+  File manifest,
+  List<String> diagnostics,
 ) {
   final value = data[key];
   if (value is! YamlMap && value is! Map) {
@@ -483,12 +483,12 @@ void _validateLifecycleAction(
     return;
   }
   final hasAction = (actions as Iterable).any(
-    (final action) => action is String && action.trim().isNotEmpty,
+    (action) => action is String && action.trim().isNotEmpty,
   );
   if (!hasAction) {
     diagnostics.add('${manifest.path}: $key.actions must not be empty.');
   }
 }
 
-String _rel(final String rootPath, final String path) =>
+String _rel(String rootPath, String path) =>
     p.relative(path, from: rootPath).replaceAll(r'\', '/');

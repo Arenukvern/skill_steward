@@ -9,8 +9,8 @@ import '../validation/claim_validator.dart';
 
 class ClaimCommand extends Command<void> {
   ClaimCommand([
-    final StringSink? outputSink,
-    final Directory? startDirectory,
+    StringSink? outputSink,
+    Directory? startDirectory,
   ]) {
     addSubcommand(ClaimCheckCommand(outputSink, startDirectory));
   }
@@ -82,9 +82,9 @@ class ClaimCheckCommand extends Command<void> {
 }
 
 Future<Map<String, dynamic>> checkClaimPayload(
-  final String root, {
-  required final String claim,
-  required final String evidencePath,
+  String root, {
+  required String claim,
+  required String evidencePath,
 }) async {
   late final String resolved;
   try {

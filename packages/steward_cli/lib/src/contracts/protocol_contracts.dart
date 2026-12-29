@@ -48,7 +48,7 @@ class ModeEventContract {
     this.selfModelPointer,
   });
 
-  factory ModeEventContract.fromJson(final Map<String, dynamic> json) =>
+  factory ModeEventContract.fromJson(Map<String, dynamic> json) =>
       _$ModeEventContractFromJson(json);
 
   static const generatedSchema = _$ModeEventContractJsonSchema;
@@ -103,7 +103,7 @@ class SelfModelContract {
     this.validation,
   });
 
-  factory SelfModelContract.fromJson(final Map<String, dynamic> json) =>
+  factory SelfModelContract.fromJson(Map<String, dynamic> json) =>
       _$SelfModelContractFromJson(json);
 
   static const generatedSchema = _$SelfModelContractJsonSchema;
@@ -157,7 +157,7 @@ class SelfModelValidationContract {
   });
 
   factory SelfModelValidationContract.fromJson(
-    final Map<String, dynamic> json,
+    Map<String, dynamic> json,
   ) => _$SelfModelValidationContractFromJson(json);
 
   final List<SelfModelValidationTaskContract> tasks;
@@ -187,7 +187,7 @@ class SelfModelValidationTaskContract {
   });
 
   factory SelfModelValidationTaskContract.fromJson(
-    final Map<String, dynamic> json,
+    Map<String, dynamic> json,
   ) => _$SelfModelValidationTaskContractFromJson(json);
 
   final String id;
@@ -212,7 +212,7 @@ class SelfModelComparisonContract {
   });
 
   factory SelfModelComparisonContract.fromJson(
-    final Map<String, dynamic> json,
+    Map<String, dynamic> json,
   ) => _$SelfModelComparisonContractFromJson(json);
 
   @JsonKey(name: 'with_continuity_result')
@@ -238,7 +238,7 @@ class ProtocolValidatePayload {
     this.schemaVersion = 'steward.protocol.validate.v1',
   });
 
-  factory ProtocolValidatePayload.fromJson(final Map<String, dynamic> json) =>
+  factory ProtocolValidatePayload.fromJson(Map<String, dynamic> json) =>
       _$ProtocolValidatePayloadFromJson(json);
 
   static const generatedSchema = _$ProtocolValidatePayloadJsonSchema;

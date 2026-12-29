@@ -8,9 +8,9 @@ part 'blocked_contracts.g.dart';
 @freezed
 sealed class BlockedRouteDecision with _$BlockedRouteDecision {
   const factory BlockedRouteDecision({
-    required final String blockedBy,
-    required final String artifactRoute,
-    required final List<String> nextActions,
+    required String blockedBy,
+    required String artifactRoute,
+    required List<String> nextActions,
   }) = _BlockedRouteDecision;
 }
 
@@ -33,7 +33,7 @@ class BlockedExplanationPayload {
     this.schemaVersion = 'steward.blocked.explain.v1',
   });
 
-  factory BlockedExplanationPayload.fromJson(final Map<String, dynamic> json) =>
+  factory BlockedExplanationPayload.fromJson(Map<String, dynamic> json) =>
       _$BlockedExplanationPayloadFromJson(json);
 
   static const generatedSchema = _$BlockedExplanationPayloadJsonSchema;

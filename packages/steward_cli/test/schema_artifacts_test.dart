@@ -48,7 +48,7 @@ void main() {
     );
 
     final harnessConditional =
-        allOf.singleWhere((final item) => (item as Map).containsKey('if'))
+        allOf.singleWhere((item) => (item as Map).containsKey('if'))
             as Map;
     final then = harnessConditional['then'] as Map;
     final thenProperties = then['properties'] as Map;

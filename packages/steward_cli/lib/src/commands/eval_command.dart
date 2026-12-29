@@ -9,7 +9,7 @@ import '../output_guidance.dart';
 import '../repo_root.dart';
 import '../validation/steward_config.dart';
 
-void _write([final Object? object = '']) => stdout.writeln(object);
+void _write([Object? object = '']) => stdout.writeln(object);
 
 class EvalCommand extends Command<void> {
   EvalCommand() {
@@ -79,7 +79,7 @@ class EvalCommand extends Command<void> {
     await _runRegisteredEval(root, evalName);
   }
 
-  Future<void> _runAxEvals(final String root) async {
+  Future<void> _runAxEvals(String root) async {
     final useJson = argResults?['json'] as bool? ?? false;
     final writeBaseline = argResults?['write-baseline'] as String?;
     final runs = int.tryParse(argResults?['runs'] as String? ?? '3') ?? 3;
@@ -129,10 +129,10 @@ class EvalCommand extends Command<void> {
     exit(failed.isEmpty ? 0 : 1);
   }
 
-  Future<void> _runSkillEvals(final String root) async {
+  Future<void> _runSkillEvals(String root) async {
     final useJson = argResults?['json'] as bool? ?? false;
     final targets = argResults?.rest
-        .where((final value) => value.trim().isNotEmpty && value != '--')
+        .where((value) => value.trim().isNotEmpty && value != '--')
         .toList();
     final report = await evalAllSkills(
       p.join(root, 'skills'),
@@ -174,8 +174,8 @@ class EvalCommand extends Command<void> {
   }
 
   Future<void> _runRegisteredEval(
-    final String root,
-    final String evalName,
+    String root,
+    String evalName,
   ) async {
     final config = await StewardConfig.load(root);
 

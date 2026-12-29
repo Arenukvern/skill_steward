@@ -155,27 +155,27 @@ void main() {
       final laneCandidates = (payload['dispatch_lane_candidates'] as List)
           .cast<Map<String, dynamic>>();
       expect(
-        dispositions.map((final item) => item['disposition']),
+        dispositions.map((item) => item['disposition']),
         contains('orient'),
       );
       expect(
-        dispositions.map((final item) => item['disposition']),
+        dispositions.map((item) => item['disposition']),
         contains('validate'),
       );
       expect(
-        dispositions.map((final item) => item['disposition']),
+        dispositions.map((item) => item['disposition']),
         contains('leave_native'),
       );
       expect(
-        laneCandidates.map((final item) => item['source_disposition']),
+        laneCandidates.map((item) => item['source_disposition']),
         contains('orient'),
       );
       expect(
-        laneCandidates.map((final item) => item['source_disposition']),
+        laneCandidates.map((item) => item['source_disposition']),
         isNot(contains('leave_native')),
       );
       final compressCandidate = laneCandidates.firstWhere(
-        (final item) => item['source_disposition'] == 'orient',
+        (item) => item['source_disposition'] == 'orient',
       );
       expect(compressCandidate, containsPair('advisory', true));
       expect(compressCandidate, containsPair('ephemeral', true));
@@ -207,10 +207,10 @@ void main() {
 }
 
 void _git(
-  final Directory root,
-  final String command, [
-  final String? a,
-  final String? b,
+  Directory root,
+  String command, [
+  String? a,
+  String? b,
 ]) {
   final args = [command, ?a, ?b];
   final result = Process.runSync('git', args, workingDirectory: root.path);

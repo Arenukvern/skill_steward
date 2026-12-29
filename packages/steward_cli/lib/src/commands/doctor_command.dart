@@ -72,16 +72,16 @@ class DoctorCommand extends Command<void> {
 }
 
 Map<String, dynamic> stewardDoctorPayload(
-  final String root,
-  final StewardConfigLoadResult result, {
-  final String? goal,
-  final bool includeGuidance = false,
+  String root,
+  StewardConfigLoadResult result, {
+  String? goal,
+  bool includeGuidance = false,
 }) {
   final config = result.config;
   final actions = config.typedActions;
   final nextActions = actions
-      .where((final action) => action.isAutoEligible)
-      .map((final action) => action.summaryJson())
+      .where((action) => action.isAutoEligible)
+      .map((action) => action.summaryJson())
       .toList();
 
   final payload = <String, dynamic>{
@@ -97,9 +97,9 @@ Map<String, dynamic> stewardDoctorPayload(
     'harness': config.harness,
     'stewardship_pillars': config.stewardship.keys.toList()..sort(),
     'diagnostics': result.diagnostics
-        .map((final diagnostic) => diagnostic.toJson())
+        .map((diagnostic) => diagnostic.toJson())
         .toList(),
-    'actions': actions.map((final action) => action.summaryJson()).toList(),
+    'actions': actions.map((action) => action.summaryJson()).toList(),
     'probes': config.probes,
     'eligible_actions': nextActions,
     'next_actions': const [],

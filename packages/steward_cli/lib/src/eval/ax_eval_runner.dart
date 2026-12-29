@@ -87,16 +87,16 @@ class AxEvalReport {
     'measurement': measurement,
     'run_index': runIndex,
     'signals': signals.toJson(),
-    'cases': cases.map((final c) => c.toJson()).toList(),
+    'cases': cases.map((c) => c.toJson()).toList(),
   };
 }
 
-bool _includesAny(final String haystack, final List<String> terms) {
+bool _includesAny(String haystack, List<String> terms) {
   final h = haystack.toLowerCase();
-  return terms.any((final t) => h.contains(t.toLowerCase()));
+  return terms.any((t) => h.contains(t.toLowerCase()));
 }
 
-bool _stopLoopEncoded(final String body) {
+bool _stopLoopEncoded(String body) {
   final lower = body.toLowerCase();
   final hasTwo =
       lower.contains('two attempt') ||
@@ -111,15 +111,15 @@ bool _stopLoopEncoded(final String body) {
   return hasTwo && hasStop;
 }
 
-bool _dispositionTableEncoded(final String body) {
+bool _dispositionTableEncoded(String body) {
   final lower = body.toLowerCase();
   return lower.contains('disposition') &&
       (lower.contains('table') || lower.contains('orient'));
 }
 
 Future<String> _skillBody(
-  final String skillsDir,
-  final String skillName,
+  String skillsDir,
+  String skillName,
 ) async {
   if (skillName == 'none') return '';
   final file = File(p.join(skillsDir, skillName, 'SKILL.md'));
@@ -133,14 +133,14 @@ Future<String> _skillBody(
   return content;
 }
 
-Future<List<AxEvalCase>> loadAxCases(final String casesDir) async {
+Future<List<AxEvalCase>> loadAxCases(String casesDir) async {
   final dir = Directory(casesDir);
   if (!dir.existsSync()) return [];
   final cases = <AxEvalCase>[];
   for (final file in dir
       .listSync()
       .whereType<File>()
-      .where((final f) => f.path.endsWith('.yaml') || f.path.endsWith('.yml'))) {
+      .where((f) => f.path.endsWith('.yaml') || f.path.endsWith('.yml'))) {
     final raw = await file.readAsString();
     final obj = loadYaml(raw);
     if (obj is! Map) continue;
@@ -151,11 +151,11 @@ Future<List<AxEvalCase>> loadAxCases(final String casesDir) async {
     }
     cases.add(case_);
   }
-  cases.sort((final a, final b) => a.id.compareTo(b.id));
+  cases.sort((a, b) => a.id.compareTo(b.id));
   return cases;
 }
 
-AxSignalRates _aggregateSignals(final List<AxCaseResult> results) {
+AxSignalRates _aggregateSignals(List<AxCaseResult> results) {
   if (results.isEmpty) {
     return const AxSignalRates(
       routingAccuracy: 0,
@@ -184,8 +184,8 @@ AxSignalRates _aggregateSignals(final List<AxCaseResult> results) {
 }
 
 Future<AxEvalReport> runAxEvalSuite(
-  final String repoRoot, {
-  final int runIndex = 1,
+  String repoRoot, {
+  int runIndex = 1,
 }) async {
   const measurement =
       'deterministic_description_router_v1 (not live agent sessions)';
@@ -283,7 +283,7 @@ Future<AxEvalReport> runAxEvalSuite(
 
   final signals = _aggregateSignals(results);
   final ok = results.every(
-    (final r) => r.routingOk && !r.missedBlockers && !r.loopsPastTwoRisk,
+    (r) => r.routingOk && !r.missedBlockers && !r.loopsPastTwoRisk,
   );
 
   return AxEvalReport(
@@ -296,8 +296,8 @@ Future<AxEvalReport> runAxEvalSuite(
 }
 
 Future<Map<String, dynamic>> runAxBaseline(
-  final String repoRoot, {
-  final int runs = 3,
+  String repoRoot, {
+  int runs = 3,
 }) async {
   final runReports = <Map<String, dynamic>>[];
   for (var i = 1; i <= runs; i++) {
@@ -306,7 +306,7 @@ Future<Map<String, dynamic>> runAxBaseline(
   }
 
   final first = runReports.first['signals'] as Map<String, dynamic>;
-  final stable = runReports.every((final r) {
+  final stable = runReports.every((r) {
     final s = r['signals'] as Map<String, dynamic>;
     return s['routing_accuracy'] == first['routing_accuracy'] &&
         s['missed_blockers_rate'] == first['missed_blockers_rate'] &&
@@ -331,27 +331,27 @@ Future<Map<String, dynamic>> runAxBaseline(
       'Router scores description + When to/not sections only.',
       'KB loaded is SKILL.md body size for the routed skill, not references.',
     ],
-    'signals_per_run': runReports.map((final r) => r['signals']).toList(),
+    'signals_per_run': runReports.map((r) => r['signals']).toList(),
     'signal_means': first,
     'failed_cases': _failedCaseIds(runReports.last),
   };
 }
 
-List<String> _failedCaseIds(final Map<String, dynamic> lastRun) {
+List<String> _failedCaseIds(Map<String, dynamic> lastRun) {
   final cases = lastRun['cases'] as List<dynamic>;
   return cases
       .whereType<Map<String, dynamic>>()
       .where(
-        (final c) =>
+        (c) =>
             c['routing_ok'] != true ||
             c['missed_blockers'] == true ||
             c['loops_past_two_risk'] == true,
       )
-      .map((final c) => c['id'] as String)
+      .map((c) => c['id'] as String)
       .toList();
 }
 
-Future<String?> _gitHead(final String repoRoot) async {
+Future<String?> _gitHead(String repoRoot) async {
   final result = await Process.run('git', [
     '-C',
     repoRoot,
@@ -362,5 +362,5 @@ Future<String?> _gitHead(final String repoRoot) async {
   return (result.stdout as String).trim();
 }
 
-String encodeAxBaselineJson(final Map<String, dynamic> baseline) =>
+String encodeAxBaselineJson(Map<String, dynamic> baseline) =>
     const JsonEncoder.withIndent('  ').convert(baseline);

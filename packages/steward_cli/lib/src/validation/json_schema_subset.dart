@@ -9,8 +9,8 @@ class SchemaValidationResult {
 }
 
 SchemaValidationResult validateJsonSchemaSubset(
-  final Object? value,
-  final Map<String, dynamic> schema,
+  Object? value,
+  Map<String, dynamic> schema,
 ) {
   final diagnostics = <String>[];
   _validateValue(value, schema, r'$', schema, diagnostics);
@@ -21,11 +21,11 @@ SchemaValidationResult validateJsonSchemaSubset(
 }
 
 void _validateObject(
-  final Map<String, dynamic> value,
-  final Map<String, dynamic> schema,
-  final String path,
-  final Map<String, dynamic> rootSchema,
-  final List<String> diagnostics,
+  Map<String, dynamic> value,
+  Map<String, dynamic> schema,
+  String path,
+  Map<String, dynamic> rootSchema,
+  List<String> diagnostics,
 ) {
   final required = ((schema['required'] as List?) ?? const <Object?>[])
       .cast<String>();
@@ -60,11 +60,11 @@ void _validateObject(
 }
 
 void _validateValue(
-  final Object? value,
-  final Map<String, dynamic> schema,
-  final String path,
-  final Map<String, dynamic> rootSchema,
-  final List<String> diagnostics,
+  Object? value,
+  Map<String, dynamic> schema,
+  String path,
+  Map<String, dynamic> rootSchema,
+  List<String> diagnostics,
 ) {
   final ref = schema[r'$ref'];
   if (ref is String) {
@@ -89,7 +89,7 @@ void _validateValue(
 
   final types = _schemaTypes(schema['type']);
   if (types.isNotEmpty &&
-      !types.any((final type) => _matchesSimpleType(value, type))) {
+      !types.any((type) => _matchesSimpleType(value, type))) {
     diagnostics.add('$path must be ${types.join(' or ')}.');
     return;
   }
@@ -160,7 +160,7 @@ void _validateValue(
   }
 }
 
-List<String> _schemaTypes(final Object? rawType) {
+List<String> _schemaTypes(Object? rawType) {
   if (rawType is String) return [rawType];
   if (rawType is List) {
     return rawType.whereType<String>().toList(growable: false);
@@ -168,7 +168,7 @@ List<String> _schemaTypes(final Object? rawType) {
   return const [];
 }
 
-bool _matchesSimpleType(final Object? value, final String type) =>
+bool _matchesSimpleType(Object? value, String type) =>
     switch (type) {
       'array' => value is List,
       'object' => value is Map,
@@ -181,8 +181,8 @@ bool _matchesSimpleType(final Object? value, final String type) =>
     };
 
 bool _matchesSchemaPredicate(
-  final Object? value,
-  final Map<String, dynamic> schema,
+  Object? value,
+  Map<String, dynamic> schema,
 ) {
   if (schema['properties'] case final Map properties when value is Map) {
     for (final entry in properties.entries) {
@@ -198,8 +198,8 @@ bool _matchesSchemaPredicate(
 }
 
 Map<String, dynamic> _resolveRef(
-  final String ref,
-  final Map<String, dynamic> rootSchema,
+  String ref,
+  Map<String, dynamic> rootSchema,
 ) {
   if (!ref.startsWith('#/')) {
     throw UnsupportedError('Only local schema refs are supported: $ref');

@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 
 /// Resolves [childPath] under [root] and rejects lexical or symlink escapes.
-String resolveUnderRoot(final String root, final String childPath) {
+String resolveUnderRoot(String root, String childPath) {
   final rootPath = Directory(root).resolveSymbolicLinksSync();
   final candidate = p.normalize(
     p.isAbsolute(childPath) ? childPath : p.join(rootPath, childPath),
@@ -33,7 +33,7 @@ String resolveUnderRoot(final String root, final String childPath) {
   return resolved;
 }
 
-String? resolveExistingPath(final String path) {
+String? resolveExistingPath(String path) {
   if (Directory(path).existsSync()) {
     return Directory(path).resolveSymbolicLinksSync();
   }
@@ -46,18 +46,18 @@ String? resolveExistingPath(final String path) {
   return null;
 }
 
-String repoRelativePath(final String root, final String path) => p
+String repoRelativePath(String root, String path) => p
     .relative(path, from: Directory(root).resolveSymbolicLinksSync())
     .replaceAll(r'\', '/');
 
-bool isInsideRoot(final String root, final String path) {
+bool isInsideRoot(String root, String path) {
   final normalizedRoot = p.normalize(root);
   final normalizedPath = p.normalize(path);
   return normalizedPath == normalizedRoot ||
       p.isWithin(normalizedRoot, normalizedPath);
 }
 
-String nearestExistingAncestor(final String path) {
+String nearestExistingAncestor(String path) {
   var current = p.normalize(path);
   while (!FileSystemEntity.isDirectorySync(current)) {
     final parent = p.dirname(current);

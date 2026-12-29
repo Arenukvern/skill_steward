@@ -15,7 +15,7 @@ metadata:
 
 Evolve a proven repo-local contract into a generalized harness, then dogfood it across a producer-consumer boundary. Ordinary work: [work discipline](references/work-discipline.md).
 
-The former `mcp-harness-repo-maintainer` skill was removed in 0.6.0. Cold start and cross-repo generalization are one lifecycle: do not add typed actions, probes, or benchmarks until a local contract exists and the native gate is the thing you rerun. Green Steward artifacts are not a product use-path.
+The former `mcp-harness-repo-maintainer` skill was removed in 0.6.0; its MCP production practices live in [references/mcp-production-practices.md](references/mcp-production-practices.md). Cold start and cross-repo generalization are one lifecycle: do not add typed actions, probes, or benchmarks until a local contract exists and the native gate is the thing you rerun. Green Steward artifacts are not a product use-path.
 
 ## When to use
 
@@ -88,6 +88,7 @@ skill directory, so it works in any repo without a Skill Steward checkout.
 | Portable invocation, setup channels, provenance rule | [portable-invocation.md](references/portable-invocation.md) |
 | Cap as invariant, moves as strategy, large rewrite lanes | [verification-budget.md](references/verification-budget.md) |
 | Advisory result guidance and its measured limits | [output-guidance.md](references/output-guidance.md) |
+| MCP production practices: design, transport, operations, gateway, legibility | [mcp-production-practices.md](references/mcp-production-practices.md) |
 | Work discipline, compression credited, rewrite lane | [work-discipline.md](references/work-discipline.md) |
 | T1 routing cases | [evals.md](references/evals.md) |
 

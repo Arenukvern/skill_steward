@@ -9,8 +9,8 @@ import '../validation/steward_config.dart';
 /// Groups read-only action discovery commands.
 class ActionsCommand extends Command<void> {
   ActionsCommand([
-    final StringSink? outputSink,
-    final Directory? startDirectory,
+    StringSink? outputSink,
+    Directory? startDirectory,
   ]) {
     addSubcommand(ActionsListCommand(outputSink, startDirectory));
   }
@@ -50,9 +50,9 @@ class ActionsListCommand extends Command<void> {
       'root': root,
       'config_valid': result.ok,
       'diagnostics': result.diagnostics
-          .map((final diagnostic) => diagnostic.toJson())
+          .map((diagnostic) => diagnostic.toJson())
           .toList(),
-      'actions': actions.map((final action) => action.summaryJson()).toList(),
+      'actions': actions.map((action) => action.summaryJson()).toList(),
     };
 
     final sink = outputSink ?? stdout;

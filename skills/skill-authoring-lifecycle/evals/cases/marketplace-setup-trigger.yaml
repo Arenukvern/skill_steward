@@ -1,0 +1,17 @@
+id: skill-authoring-marketplace-setup-trigger
+skill: skill-authoring-lifecycle
+routing: should_trigger
+input: "Set up a private marketplace for Cursor and Codex with host manifests and a repo-local copy script for our skills."
+rules:
+  - kind: file_exists
+    path: references/evals.md
+  - kind: file_exists
+    path: references/marketplace-setup.md
+  - kind: description_includes_any
+    terms: ["marketplace", "registry readiness", "skills"]
+  - kind: body_includes_any
+    path: SKILL.md
+    terms: ["marketplace-setup.md", "Distribution Readiness"]
+  - kind: body_includes_any
+    path: references/marketplace-setup.md
+    terms: ["Three layers", "Private marketplace checklist", "Cross-agent install matrix", "Repo-local copy/init pattern"]

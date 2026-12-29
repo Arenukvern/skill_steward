@@ -39,7 +39,7 @@ void main() {
   });
   tearDown(() => root.deleteSync(recursive: true));
 
-  Future<ProcessResult> cli(final List<String> args) =>
+  Future<ProcessResult> cli(List<String> args) =>
       Process.run(nativeCli, args, workingDirectory: root.path);
 
   for (final json in [false, true]) {
@@ -179,7 +179,7 @@ rules:
 ''');
     final report = await evalAllSkills(p.join(root.path, 'skills'));
     final optional = report.results.singleWhere(
-      (final r) => r.skillName == 'optional-skill',
+      (r) => r.skillName == 'optional-skill',
     );
     expect(optional.total, 1);
     expect(optional.isOk, true);

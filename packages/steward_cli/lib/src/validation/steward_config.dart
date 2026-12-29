@@ -5,7 +5,7 @@ import 'package:yaml/yaml.dart';
 import '../yaml_utils.dart';
 
 /// Glob-to-RegExp translation utility to avoid external package dependencies.
-RegExp globToRegex(final String pattern) {
+RegExp globToRegex(String pattern) {
   var escaped = pattern
       .replaceAll(r'\', r'\\')
       .replaceAll('.', r'\.')
@@ -48,7 +48,7 @@ class CustomValidator {
   final List<String> substrings;
   final String message;
 
-  static CustomValidator? fromMap(final Map<String, dynamic> map) {
+  static CustomValidator? fromMap(Map<String, dynamic> map) {
     final type = map['type'] as String?;
     final filesList = map['files'] as List?;
     final excludeList = map['exclude'] as List?;
@@ -67,7 +67,7 @@ class CustomValidator {
   }
 
   /// Runs this validator over the workspace root.
-  Future<List<String>> validate(final String rootPath) async {
+  Future<List<String>> validate(String rootPath) async {
     final errors = <String>[];
     if (type != 'disallowed-substrings') return errors;
 
@@ -102,12 +102,12 @@ class CustomValidator {
           .replaceAll(r'\', '/');
 
       // Check if file matches file patterns
-      final matchesFile = filePatterns.any((final p) => p.hasMatch(relPath));
+      final matchesFile = filePatterns.any((p) => p.hasMatch(relPath));
       if (!matchesFile) continue;
 
       // Check if file matches exclude patterns
       final matchesExclude = excludePatterns.any(
-        (final p) => p.hasMatch(relPath),
+        (p) => p.hasMatch(relPath),
       );
       if (matchesExclude) continue;
 
@@ -136,11 +136,11 @@ class CustomValidator {
   }
 
   Future<void> _findFilesRecursive(
-    final Directory dir,
-    final String rootPath,
-    final List<File> filesList,
-    final Set<String> ignoreDirNames,
-    final List<RegExp> excludePatterns,
+    Directory dir,
+    String rootPath,
+    List<File> filesList,
+    Set<String> ignoreDirNames,
+    List<RegExp> excludePatterns,
   ) async {
     try {
       final entities = await dir.list(followLinks: false).toList();
@@ -154,7 +154,7 @@ class CustomValidator {
               .relative(entity.path, from: rootPath)
               .replaceAll(r'\', '/');
           final matchesExclude = excludePatterns.any(
-            (final p) => p.hasMatch(relPath) || p.hasMatch('$relPath/'),
+            (p) => p.hasMatch(relPath) || p.hasMatch('$relPath/'),
           );
           if (matchesExclude) {
             continue;
@@ -228,22 +228,22 @@ class StewardConfig {
   bool get isV1 => schema == 'steward/v1';
 
   List<StewardAction> get typedActions => actions.entries
-      .where((final entry) => entry.value is Map)
+      .where((entry) => entry.value is Map)
       .map(
-        (final entry) => StewardAction.fromMap(
+        (entry) => StewardAction.fromMap(
           entry.key,
           Map<String, dynamic>.from(entry.value as Map),
         ),
       )
       .toList();
 
-  static Future<StewardConfig> load(final String rootPath) async {
+  static Future<StewardConfig> load(String rootPath) async {
     final result = await loadChecked(rootPath);
     return result.config;
   }
 
   static Future<StewardConfigLoadResult> loadChecked(
-    final String rootPath,
+    String rootPath,
   ) async {
     var file = File(p.join(rootPath, 'steward.yaml'));
     if (!file.existsSync()) {
@@ -311,7 +311,7 @@ class StewardConfig {
       final harnessDescription = harnessMap?['description'] as String?;
       final docsMap = _stringMap(rootMap['docs']);
       final docs = <String, String>{};
-      docsMap?.forEach((final key, final value) => docs[key] = '$value');
+      docsMap?.forEach((key, value) => docs[key] = '$value');
 
       final governanceMap = _stringMap(rootMap['governance']) ?? const {};
       final brandingMap = _stringMap(rootMap['branding']) ?? const {};
@@ -327,7 +327,7 @@ class StewardConfig {
             exclude:
                 (brandingMap['ignored_paths'] as List?)?.cast<String>() ??
                 const [],
-            substrings: bannedWords.map((final e) => e.toString()).toList(),
+            substrings: bannedWords.map((e) => e.toString()).toList(),
             message: 'Brand identity violation (banned jargon)',
           ),
         );
@@ -396,7 +396,7 @@ class StewardConfigLoadResult {
   final StewardConfig config;
   final List<ConfigDiagnostic> diagnostics;
 
-  bool get ok => diagnostics.every((final diagnostic) => !diagnostic.isError);
+  bool get ok => diagnostics.every((diagnostic) => !diagnostic.isError);
 }
 
 class ConfigDiagnostic {
@@ -440,8 +440,8 @@ class StewardAction {
   });
 
   factory StewardAction.fromMap(
-    final String id,
-    final Map<String, dynamic> raw,
+    String id,
+    Map<String, dynamic> raw,
   ) => StewardAction(
     id: id,
     raw: raw,
@@ -546,8 +546,8 @@ class StewardAction {
 }
 
 List<ConfigDiagnostic> _validateContract(
-  final StewardConfig config,
-  final String rootPath,
+  StewardConfig config,
+  String rootPath,
 ) {
   final diagnostics = <ConfigDiagnostic>[];
 
@@ -555,7 +555,7 @@ List<ConfigDiagnostic> _validateContract(
     return diagnostics;
   }
 
-  void requireMap(final String key, final Map<String, dynamic> value) {
+  void requireMap(String key, Map<String, dynamic> value) {
     if (value.isEmpty) {
       diagnostics.add(
         ConfigDiagnostic.error(
@@ -653,8 +653,8 @@ List<ConfigDiagnostic> _validateContract(
 }
 
 void _validateStewardshipPillars(
-  final Map<String, dynamic> stewardship,
-  final List<ConfigDiagnostic> diagnostics,
+  Map<String, dynamic> stewardship,
+  List<ConfigDiagnostic> diagnostics,
 ) {
   const requiredPillars = {
     'governance',
@@ -685,8 +685,8 @@ void _validateStewardshipPillars(
 }
 
 void _validateActions(
-  final StewardConfig config,
-  final List<ConfigDiagnostic> diagnostics,
+  StewardConfig config,
+  List<ConfigDiagnostic> diagnostics,
 ) {
   final idPattern = RegExp(r'^[a-z][a-z0-9._-]*$');
   const allowedSafetyClasses = {
@@ -740,7 +740,7 @@ void _validateActions(
     final argv = action.command['argv'];
     if (argv is! List ||
         argv.isEmpty ||
-        argv.any((final item) => item is! String)) {
+        argv.any((item) => item is! String)) {
       diagnostics.add(
         ConfigDiagnostic.error(
           path: 'actions.$id.command.argv',
@@ -801,8 +801,8 @@ void _validateActions(
 }
 
 void _validateActionEffects(
-  final StewardAction action,
-  final List<ConfigDiagnostic> diagnostics,
+  StewardAction action,
+  List<ConfigDiagnostic> diagnostics,
 ) {
   final id = action.id;
   if (action.effects.containsKey('filesystem')) {
@@ -829,8 +829,8 @@ void _validateActionEffects(
 }
 
 void _validateActionOutputs(
-  final StewardAction action,
-  final List<ConfigDiagnostic> diagnostics,
+  StewardAction action,
+  List<ConfigDiagnostic> diagnostics,
 ) {
   final id = action.id;
   final outputs = action.raw['outputs'];
@@ -884,8 +884,8 @@ void _validateActionOutputs(
 }
 
 void _validateProbes(
-  final StewardConfig config,
-  final List<ConfigDiagnostic> diagnostics,
+  StewardConfig config,
+  List<ConfigDiagnostic> diagnostics,
 ) {
   for (final entry in config.probes.entries) {
     final id = entry.key;
@@ -903,7 +903,7 @@ void _validateProbes(
     _requireString(probe, 'probes.$id', 'profile', diagnostics);
     final actions = probe['actions'];
     if (actions is! List ||
-        actions.any((final actionId) => actionId is! String)) {
+        actions.any((actionId) => actionId is! String)) {
       diagnostics.add(
         ConfigDiagnostic.error(
           path: 'probes.$id.actions',
@@ -944,9 +944,9 @@ void _validateProbes(
 }
 
 void _validateBenchmarkManifests(
-  final StewardConfig config,
-  final String rootPath,
-  final List<ConfigDiagnostic> diagnostics,
+  StewardConfig config,
+  String rootPath,
+  List<ConfigDiagnostic> diagnostics,
 ) {
   final benchmarks = config.provenance['benchmarks'];
   if (benchmarks is! List) {
@@ -1036,11 +1036,11 @@ void _validateBenchmarkManifests(
 }
 
 void _validateScenarioManifest(
-  final Map<String, dynamic> scenario,
-  final String path,
-  final StewardConfig config,
-  final List<ConfigDiagnostic> diagnostics, {
-  final String? manifestPath,
+  Map<String, dynamic> scenario,
+  String path,
+  StewardConfig config,
+  List<ConfigDiagnostic> diagnostics, {
+  String? manifestPath,
 }) {
   if (scenario['schema'] != 'steward/scenario-manifest/v1') {
     diagnostics.add(
@@ -1113,9 +1113,9 @@ void _validateScenarioManifest(
 }
 
 void _validateScenarioSource(
-  final Object? source,
-  final String path,
-  final List<ConfigDiagnostic> diagnostics,
+  Object? source,
+  String path,
+  List<ConfigDiagnostic> diagnostics,
 ) {
   if (source is! Map) {
     diagnostics.add(
@@ -1165,10 +1165,10 @@ void _validateScenarioSource(
 }
 
 void _validateScenarioActions(
-  final Object? requiredActions,
-  final String path,
-  final StewardConfig config,
-  final List<ConfigDiagnostic> diagnostics,
+  Object? requiredActions,
+  String path,
+  StewardConfig config,
+  List<ConfigDiagnostic> diagnostics,
 ) {
   if (requiredActions is! List || requiredActions.isEmpty) {
     diagnostics.add(
@@ -1201,9 +1201,9 @@ void _validateScenarioActions(
 }
 
 void _validateScenarioArtifacts(
-  final Object? artifacts,
-  final String path,
-  final List<ConfigDiagnostic> diagnostics,
+  Object? artifacts,
+  String path,
+  List<ConfigDiagnostic> diagnostics,
 ) {
   if (artifacts is! List || artifacts.isEmpty) {
     diagnostics.add(
@@ -1253,10 +1253,10 @@ void _validateScenarioArtifacts(
 }
 
 void _requireString(
-  final Map<String, dynamic> map,
-  final String path,
-  final String key,
-  final List<ConfigDiagnostic> diagnostics,
+  Map<String, dynamic> map,
+  String path,
+  String key,
+  List<ConfigDiagnostic> diagnostics,
 ) {
   final value = map[key];
   if (value is! String || value.trim().isEmpty) {
@@ -1270,10 +1270,10 @@ void _requireString(
 }
 
 void _requireMap(
-  final Map<String, dynamic> map,
-  final String path,
-  final String key,
-  final List<ConfigDiagnostic> diagnostics,
+  Map<String, dynamic> map,
+  String path,
+  String key,
+  List<ConfigDiagnostic> diagnostics,
 ) {
   if (map[key] is! Map) {
     diagnostics.add(
@@ -1286,10 +1286,10 @@ void _requireMap(
 }
 
 void _requireList(
-  final Map<String, dynamic> map,
-  final String path,
-  final String key,
-  final List<ConfigDiagnostic> diagnostics,
+  Map<String, dynamic> map,
+  String path,
+  String key,
+  List<ConfigDiagnostic> diagnostics,
 ) {
   if (map[key] is! List) {
     diagnostics.add(
@@ -1302,13 +1302,13 @@ void _requireList(
 }
 
 void _requireStringList(
-  final Map<String, dynamic> map,
-  final String path,
-  final String key,
-  final List<ConfigDiagnostic> diagnostics,
+  Map<String, dynamic> map,
+  String path,
+  String key,
+  List<ConfigDiagnostic> diagnostics,
 ) {
   final value = map[key];
-  if (value is! List || value.any((final item) => item is! String)) {
+  if (value is! List || value.any((item) => item is! String)) {
     diagnostics.add(
       ConfigDiagnostic.error(
         path: '$path.$key',
@@ -1318,14 +1318,14 @@ void _requireStringList(
   }
 }
 
-Map<String, dynamic>? _stringMap(final Object? value) {
+Map<String, dynamic>? _stringMap(Object? value) {
   if (value is! Map) return null;
   return Map<String, dynamic>.from(value);
 }
 
-bool _truthyEffect(final Object? value) => value == true;
+bool _truthyEffect(Object? value) => value == true;
 
-bool _mutationEffect(final Object? value) {
+bool _mutationEffect(Object? value) {
   if (value == true) return true;
   if (value is String) {
     final lowered = value.toLowerCase();
@@ -1341,14 +1341,14 @@ bool _mutationEffect(final Object? value) {
   return false;
 }
 
-bool _nonEmptyEffect(final Object? value) {
+bool _nonEmptyEffect(Object? value) {
   if (value is List) return value.isNotEmpty;
   if (value is Map) return value.isNotEmpty;
   if (value is String) return value.trim().isNotEmpty;
   return value == true;
 }
 
-bool _isSafeRelativePath(final String value) {
+bool _isSafeRelativePath(String value) {
   final trimmed = value.trim();
   if (trimmed.isEmpty) return false;
   if (p.isAbsolute(trimmed)) return false;
@@ -1356,7 +1356,7 @@ bool _isSafeRelativePath(final String value) {
   return !parts.contains('..') && (parts.isEmpty || parts.first != '~');
 }
 
-bool _isDurableGitSource(final String value) {
+bool _isDurableGitSource(String value) {
   final trimmed = value.trim();
   return trimmed.startsWith('https://') ||
       trimmed.startsWith('http://') ||

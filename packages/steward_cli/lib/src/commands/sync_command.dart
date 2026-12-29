@@ -10,13 +10,22 @@ import '../repo_root.dart';
 /// prune candidates even when their SKILL.md frontmatter lacks steward
 /// metadata, because older generations shipped without an author field.
 const List<String> retiredSkillNames = [
+  'adr-records',
+  'concept-doc-store',
+  'create-skill',
   'docs-refresh',
   'docs-refresh-lifecycle',
+  'ethical-stewardship',
+  'faq-driven-docs',
+  'harness-engineering-culture',
   'mcp-harness-repo-maintainer',
   'mixture-of-experts',
+  'north-star-governance',
   'plugin-marketplace-setup',
+  'repo-brand-identity',
   'skill-eval-improve',
   'skill-source-citations',
+  'skill-spec-review',
   'steward-continuity-boundary-lifecycle',
   'storytelling-ethics-lifecycle',
   'vision-alignment-foresight',
@@ -40,7 +49,10 @@ class _StaleEntry {
 }
 
 class _ScopeReport {
-  _ScopeReport(this.path, this.kind) : stale = [], unrecognized = [], missing = [];
+  _ScopeReport(this.path, this.kind)
+    : stale = [],
+      unrecognized = [],
+      missing = [];
 
   final String path;
   final String kind;
@@ -74,9 +86,9 @@ class _ScopeReport {
 /// was not requested.
 class SyncCommand extends Command<void> {
   SyncCommand([
-    final StringSink? outputSink,
-    final Directory? startDirectory,
-    final Directory? globalBaseDirectory,
+    StringSink? outputSink,
+    Directory? startDirectory,
+    Directory? globalBaseDirectory,
   ]) : _outputSink = outputSink,
        _startDirectory = startDirectory,
        _globalBase = globalBaseDirectory {
@@ -134,24 +146,48 @@ class SyncCommand extends Command<void> {
     }
 
     final List<String> manifest;
+    final Set<String> declaredRetired;
     try {
       final data =
           jsonDecode(manifestFile.readAsStringSync()) as Map<String, dynamic>;
-      manifest = [
-        for (final entry in (data['skills'] as List? ?? <dynamic>[]))
-          entry as String,
-      ];
+      final names = <String>[];
+      // Support both the legacy flat list and the skills.sh groupings schema.
+      final flatSkills = data['skills'];
+      if (flatSkills is List) {
+        names.addAll(flatSkills.whereType<String>());
+      }
+      final groupings = data['groupings'];
+      if (groupings is List) {
+        for (final grouping in groupings) {
+          if (grouping is Map) {
+            final groupSkills = grouping['skills'];
+            if (groupSkills is List) {
+              names.addAll(groupSkills.whereType<String>());
+            }
+          }
+        }
+      }
+      manifest = names.toSet().toList();
+      final redirects = data['redirects'];
+      final hidden = data['hidden'];
+      declaredRetired = {
+        ...retiredSkillNames,
+        if (redirects is Map)
+          for (final key in redirects.keys) key.toString(),
+        if (hidden is List)
+          for (final item in hidden.whereType<String>()) item,
+      };
     } on Object catch (e) {
       stderr.writeln('Error: failed to parse skills.sh.json: $e');
       exitCode = 64;
       return;
     }
     final canonical = manifest.toSet();
-    final ownedNames = canonical.union(retiredSkillNames.toSet());
+    final ownedNames = canonical.union(declaredRetired);
 
     final reports = <_ScopeReport>[];
     final seen = <String>{};
-    void addScope(final String dirPath, final String kind) {
+    void addScope(String dirPath, String kind) {
       final normalized = p.normalize(dirPath);
       if (!seen.add(normalized)) {
         return;
@@ -192,7 +228,7 @@ class SyncCommand extends Command<void> {
 
     final staleTotal = reports.fold<int>(
       0,
-      (final total, final scope) => total + scope.stale.length,
+      (total, scope) => total + scope.stale.length,
     );
     final failures = <String>[];
     if (pruneRequested) {
@@ -265,10 +301,10 @@ class SyncCommand extends Command<void> {
   }
 
   void _scanScope(
-    final Directory dir,
-    final Set<String> canonical,
-    final Set<String> ownedNames,
-    final _ScopeReport report,
+    Directory dir,
+    Set<String> canonical,
+    Set<String> ownedNames,
+    _ScopeReport report,
   ) {
     for (final entity in dir.listSync(followLinks: false)) {
       final name = p.basename(entity.path);
@@ -298,7 +334,7 @@ class SyncCommand extends Command<void> {
   /// True when the entry resolves to a directory whose SKILL.md frontmatter
   /// carries the steward author marker. Dangling symlinks return false; the
   /// retired-name rule already covers the ones worth pruning.
-  bool _hasStewardAuthor(final FileSystemEntity entity) {
+  bool _hasStewardAuthor(FileSystemEntity entity) {
     String? dirPath;
     if (entity is Link) {
       try {
@@ -329,7 +365,7 @@ class SyncCommand extends Command<void> {
     ).hasMatch(_frontmatterBlock(skillFile));
   }
 
-  String _frontmatterBlock(final File skillFile) {
+  String _frontmatterBlock(File skillFile) {
     final lines = skillFile.readAsStringSync().split('\n');
     final buffer = StringBuffer();
     var inside = false;

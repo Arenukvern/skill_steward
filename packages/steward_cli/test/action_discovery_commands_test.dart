@@ -203,7 +203,7 @@ provenance:
   benchmarks: []
 ''';
 
-String writableActionStewardV1(final String markerPath) =>
+String writableActionStewardV1(String markerPath) =>
     '''
 schema: steward/v1
 repo:

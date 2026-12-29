@@ -34,13 +34,13 @@ class ListCommand extends Command<void> {
               .listSync()
               .whereType<Directory>()
               .where(
-                (final d) =>
+                (d) =>
                     !p.basename(d.path).startsWith('_') &&
                     !p.basename(d.path).startsWith('.'),
               )
               .toList()
             ..sort(
-              (final a, final b) =>
+              (a, b) =>
                   p.basename(a.path).compareTo(p.basename(b.path)),
             );
 
@@ -72,10 +72,10 @@ class ListCommand extends Command<void> {
           localSkillsDir
               .listSync()
               .whereType<Directory>()
-              .where((final d) => !p.basename(d.path).startsWith('.'))
+              .where((d) => !p.basename(d.path).startsWith('.'))
               .toList()
             ..sort(
-              (final a, final b) =>
+              (a, b) =>
                   p.basename(a.path).compareTo(p.basename(b.path)),
             );
 

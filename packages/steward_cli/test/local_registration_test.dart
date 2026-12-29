@@ -40,7 +40,7 @@ void main() {
     }
   });
 
-  Future<void> runGit(final List<String> arguments) async {
+  Future<void> runGit(List<String> arguments) async {
     await _runGitAt(tempDir, arguments);
   }
 
@@ -616,7 +616,7 @@ Local version.
       expect(report.ok, isFalse);
       expect(
         report.registryWarnings.any(
-          (final w) => w.contains('Stale/active plan file found: task.md'),
+          (w) => w.contains('Stale/active plan file found: task.md'),
         ),
         isTrue,
       );
@@ -630,7 +630,7 @@ Local version.
       expect(report.ok, isFalse);
       expect(
         report.registryWarnings.any(
-          (final w) => w.contains(
+          (w) => w.contains(
             'Stale/active plan file found: implementation_plan.md',
           ),
         ),
@@ -651,7 +651,7 @@ Local version.
       expect(report.ok, isFalse);
       expect(
         report.registryWarnings.any(
-          (final w) => w.contains(
+          (w) => w.contains(
             'Stale/active plan file found: docs/exec-plans/active/2026-06-02-test-plan.md',
           ),
         ),
@@ -770,13 +770,13 @@ Local version.
 
     test('steward adopt detects common native validation gates', () async {
       final fixtures = <String, Future<void> Function(Directory)>{
-        "validate: 'just check'": (final dir) async {
+        "validate: 'just check'": (dir) async {
           await File(p.join(dir.path, 'Justfile')).writeAsString('check:\n');
         },
-        "validate: 'make test'": (final dir) async {
+        "validate: 'make test'": (dir) async {
           await File(p.join(dir.path, 'Makefile')).writeAsString('test:\n');
         },
-        "validate: 'dart test'": (final dir) async {
+        "validate: 'dart test'": (dir) async {
           await File(
             p.join(dir.path, 'pubspec.yaml'),
           ).writeAsString('name: fixture\n');
@@ -1024,7 +1024,7 @@ validators:
       expect(report.ok, isFalse);
       expect(
         report.registryWarnings.any(
-          (final w) => w.contains('FAIL: No forbidden overrides allowed!'),
+          (w) => w.contains('FAIL: No forbidden overrides allowed!'),
         ),
         isTrue,
         reason: 'Report warnings should contain custom linter failure message',
@@ -1104,7 +1104,7 @@ validators:
           expect(report.ok, isFalse);
           expect(
             report.registryWarnings.any(
-              (final w) => w.contains('FAIL: No forbidden words!'),
+              (w) => w.contains('FAIL: No forbidden words!'),
             ),
             isTrue,
           );
@@ -1143,8 +1143,8 @@ validators:
 }
 
 Future<String> _runGitAt(
-  final Directory directory,
-  final List<String> arguments,
+  Directory directory,
+  List<String> arguments,
 ) async {
   final result = await Process.run(
     'git',

@@ -36,7 +36,7 @@ Map<String, dynamic> sample() => {
   ],
 };
 
-Map<String, dynamic> candidate(final Map<String, dynamic> data) =>
+Map<String, dynamic> candidate(Map<String, dynamic> data) =>
     ((data['pairs'] as List).single as Map)['candidate']
         as Map<String, dynamic>;
 

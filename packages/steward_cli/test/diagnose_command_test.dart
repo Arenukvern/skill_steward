@@ -38,7 +38,7 @@ void main() {
     final observation = await createObservation();
     final beforeEntries = Directory(
       p.join(tempDir.path, '.steward'),
-    ).listSync(recursive: true).map((final entity) => entity.path).toSet();
+    ).listSync(recursive: true).map((entity) => entity.path).toSet();
     final buffer = StringBuffer();
     final runner = CommandRunner<void>('steward', 'test')
       ..addCommand(DiagnoseCommand(buffer, tempDir));
@@ -53,7 +53,7 @@ void main() {
     final payload = jsonDecode(buffer.toString()) as Map<String, dynamic>;
     final afterEntries = Directory(
       p.join(tempDir.path, '.steward'),
-    ).listSync(recursive: true).map((final entity) => entity.path).toSet();
+    ).listSync(recursive: true).map((entity) => entity.path).toSet();
     expect(payload['schema_version'], 'steward.diagnose.v1');
     expect(payload['status'], 'unknown_case');
     expect(payload['diagnosis'], isNull);
@@ -186,10 +186,10 @@ void main() {
 }
 
 String validStewardV1({
-  final bool promotedDiagnostic = false,
-  final bool candidateDiagnostic = false,
-  final bool ambiguous = false,
-  final bool missingReview = false,
+  bool promotedDiagnostic = false,
+  bool candidateDiagnostic = false,
+  bool ambiguous = false,
+  bool missingReview = false,
 }) {
   final diagnosticStatus = promotedDiagnostic
       ? 'promoted_diagnostic'
@@ -256,7 +256,7 @@ ${ambiguous ? '''
 ''';
   final indentedDiagnosticYaml = diagnosticYaml
       ?.split('\n')
-      .map((final line) => line.isEmpty ? line : '  $line')
+      .map((line) => line.isEmpty ? line : '  $line')
       .join('\n');
   final casesYaml = indentedDiagnosticYaml == null
       ? '  cases: {}'

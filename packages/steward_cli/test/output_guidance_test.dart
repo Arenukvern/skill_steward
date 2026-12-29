@@ -83,7 +83,7 @@ void main() {
     () {
       final result = {
         'status': 'failed',
-        'diagnostics': List.generate(20, (final i) => {'path': 'x' * 1000}),
+        'diagnostics': List.generate(20, (i) => {'path': 'x' * 1000}),
       };
       final before = jsonEncode(result);
       final g = outputGuidance(root.path, result);

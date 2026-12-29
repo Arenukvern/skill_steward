@@ -81,14 +81,14 @@ class ProbeCommand extends Command<void> {
 }
 
 Future<Map<String, dynamic>> stewardProbePayload(
-  final String root,
-  final StewardConfigLoadResult result,
-  final String profile,
+  String root,
+  StewardConfigLoadResult result,
+  String profile,
 ) async {
   final config = result.config;
   final probeEntry = _findProbe(config, profile);
   final diagnostics = result.diagnostics
-      .map((final diagnostic) => diagnostic.toJson())
+      .map((diagnostic) => diagnostic.toJson())
       .toList();
 
   if (probeEntry == null) {
@@ -199,7 +199,7 @@ Future<Map<String, dynamic>> stewardProbePayload(
     'status': status,
     'actions': actionDecisions,
     'selected_actions': selected
-        .map((final action) => action.summaryJson())
+        .map((action) => action.summaryJson())
         .toList(),
     'rejected_actions': rejected,
     'rejections': rejected,
@@ -225,8 +225,8 @@ Map<String, dynamic> _quickPolicyJson() => {
 };
 
 MapEntry<String, Map<String, dynamic>>? _findProbe(
-  final StewardConfig config,
-  final String profile,
+  StewardConfig config,
+  String profile,
 ) {
   for (final entry in config.probes.entries) {
     final value = entry.value;
@@ -239,22 +239,22 @@ MapEntry<String, Map<String, dynamic>>? _findProbe(
   return null;
 }
 
-List<String> _probeActionIds(final Map<String, dynamic> probe) {
+List<String> _probeActionIds(Map<String, dynamic> probe) {
   final actions = probe['actions'];
   if (actions is! List) return const [];
   return actions.whereType<String>().toList();
 }
 
 String _probeStatus({
-  required final bool configValid,
-  required final List<String> actionIds,
-  required final List<Map<String, dynamic>> rejected,
-  required final List<Map<String, dynamic>> executions,
+  required bool configValid,
+  required List<String> actionIds,
+  required List<Map<String, dynamic>> rejected,
+  required List<Map<String, dynamic>> executions,
 }) {
   if (!configValid) return 'blocked_invalid_config';
   if (actionIds.isEmpty) return 'no_actions';
   if (rejected.isNotEmpty) return 'rejected';
-  if (executions.any((final execution) => execution['status'] != 'passed')) {
+  if (executions.any((execution) => execution['status'] != 'passed')) {
     return 'failed';
   }
   return 'passed';

@@ -73,7 +73,7 @@ full format spec. Check only what a machine cannot:
 
 - [ ] Skill can run from a **copied directory** without relying on **agent-specific assumptions** or repo-relative paths outside its package, unless documented.
 - [ ] If bundled in a product plugin, the product repo owns the copy/init script and **host manifests**; the skill stays canonical in `skills/{name}/`.
-- [ ] Marketplace language distinguishes skills-only install, local copy/init, host manifests and public submission proof; vendor-specific claims cite current sources.
+- [ ] Marketplace language distinguishes skills-only install, local copy/init, host manifests and public submission proof; vendor-specific claims cite current sources. See [plugin and marketplace setup](references/marketplace-setup.md) for the decision matrix, manifest boundaries, scaffold patterns, and private-marketplace checklist.
 - [ ] Skill id in `skills.sh.json`, row in `README.md`, `pnpm run validate` green; T1: `evals/cases/*.yaml` + `pnpm run eval`.
 
 ## Phase 3: Deprecation & Renaming (Changesets)
@@ -92,6 +92,7 @@ skill directory, so it works in any repo without a Skill Steward checkout.
 | Need | Load |
 | --- | --- |
 | Eval case schema and T1 case digest | [eval-case-schema.md](references/eval-case-schema.md) · [evals.md](references/evals.md) |
+| Plugin / marketplace setup, install matrix, copy/init pattern | [marketplace-setup.md](references/marketplace-setup.md) |
 | Benchmark adoption / scoreboards | [benchmark-adoption.md](references/benchmark-adoption.md) |
 | Paired dogfood loop | [paired-dogfood.md](references/paired-dogfood.md) |
 | October 2026 evaluation research | [evaluation-research-2026-10.md](references/evaluation-research-2026-10.md) |

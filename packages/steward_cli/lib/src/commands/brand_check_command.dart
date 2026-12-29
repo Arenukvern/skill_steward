@@ -41,7 +41,7 @@ class BrandCheckCommand extends Command {
     final bannedWordsDynamic =
         config.branding['banned_words'] as List<dynamic>? ?? [];
     final bannedWords = bannedWordsDynamic
-        .map((final e) => e.toString())
+        .map((e) => e.toString())
         .toList();
 
     if (bannedWords.isEmpty) {
@@ -63,7 +63,7 @@ class BrandCheckCommand extends Command {
       final ignoredPaths =
           config.branding['ignored_paths'] as List<dynamic>? ?? [];
       final isIgnored = ignoredPaths.any(
-        (final p) => fileArg.contains(p.toString()),
+        (p) => fileArg.contains(p.toString()),
       );
       if (isIgnored) {
         stdout.writeln('✓ Brand identity check passed (ignored path).');

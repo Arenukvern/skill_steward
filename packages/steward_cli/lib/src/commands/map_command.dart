@@ -25,7 +25,7 @@ class MapCommand extends Command<void> {
     final root = findRepoRoot(Directory.current);
     final config = await StewardConfig.load(root);
     final buffer = StringBuffer();
-    void write([final Object? object = '']) => buffer.writeln(object);
+    void write([Object? object = '']) => buffer.writeln(object);
 
     final harnessName = config.harnessName ?? 'Skill Steward';
     write('# 🧭 $harnessName Agent Map');
@@ -92,7 +92,7 @@ class MapCommand extends Command<void> {
             if (probe is Map) {
               final actions = probe['actions'] as List? ?? const [];
               write(
-                '  - `${entry.key}` : ${actions.map((final e) => '`$e`').join(", ")}',
+                '  - `${entry.key}` : ${actions.map((e) => '`$e`').join(", ")}',
               );
             }
           }
@@ -224,7 +224,7 @@ class MapCommand extends Command<void> {
 
     if (localSkills.isNotEmpty) {
       localSkills.sort(
-        (final a, final b) => p.basename(a.path).compareTo(p.basename(b.path)),
+        (a, b) => p.basename(a.path).compareTo(p.basename(b.path)),
       );
       write('| Skill | Type | Description | Path |');
       write('|---|---|---|---|');
@@ -259,7 +259,7 @@ class MapCommand extends Command<void> {
     write();
 
     final installedNames = localSkills
-        .map((final d) => p.basename(d.path))
+        .map((d) => p.basename(d.path))
         .toSet();
     final skillLifecycle = config.stewardship['skill_lifecycle'];
     final installableSkills =
@@ -332,7 +332,7 @@ class MapCommand extends Command<void> {
       );
       write();
       exportedSkills.sort(
-        (final a, final b) => p.basename(a.path).compareTo(p.basename(b.path)),
+        (a, b) => p.basename(a.path).compareTo(p.basename(b.path)),
       );
       write('| Skill | Type | Description | Path |');
       write('|---|---|---|---|');
@@ -381,7 +381,7 @@ class MapCommand extends Command<void> {
     }
 
     if (config.docs.isNotEmpty) {
-      config.docs.forEach((final name, final relPath) {
+      config.docs.forEach((name, relPath) {
         if (File(p.join(root, relPath)).existsSync() ||
             Directory(p.join(root, relPath)).existsSync()) {
           docFiles[name] = relPath;
@@ -390,7 +390,7 @@ class MapCommand extends Command<void> {
     }
 
     if (docFiles.isNotEmpty) {
-      docFiles.forEach((final name, final path) {
+      docFiles.forEach((name, path) {
         write('- **$name**: [`$path`]($path)');
       });
     } else {
@@ -491,7 +491,7 @@ class MapCommand extends Command<void> {
   }
 }
 
-String? _configuredEvidencePath(final StewardConfig config) {
+String? _configuredEvidencePath(StewardConfig config) {
   final quality = config.stewardship['quality'];
   if (quality is Map && quality['evidence'] is String) {
     return quality['evidence'] as String;

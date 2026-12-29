@@ -100,14 +100,14 @@ class InstallCommand extends Command<void> {
   }
 
   Future<void> _installFromConfig(
-    final File configFile,
-    final String root,
-    final bool isLocal,
-    final String target,
-    final String? typeFilter,
-    final bool lock,
-    final bool force,
-    final bool allowLocalSource,
+    File configFile,
+    String root,
+    bool isLocal,
+    String target,
+    String? typeFilter,
+    bool lock,
+    bool force,
+    bool allowLocalSource,
   ) async {
     final raw = await configFile.readAsString();
     final data = jsonDecode(raw) as Map<String, dynamic>;
@@ -153,14 +153,14 @@ class InstallCommand extends Command<void> {
   }
 
   Future<void> _installSpecific(
-    final String arg,
-    final String root,
-    final bool isLocal,
-    final String target,
-    final String? typeFilter,
-    final bool lock,
-    final bool force,
-    final bool allowLocalSource,
+    String arg,
+    String root,
+    bool isLocal,
+    String target,
+    String? typeFilter,
+    bool lock,
+    bool force,
+    bool allowLocalSource,
   ) async {
     // Expected formats:
     // - local path: e.g. "skills/repository-governance-lifecycle"
@@ -231,7 +231,7 @@ class InstallCommand extends Command<void> {
     }
   }
 
-  bool _isExplicitSource(final String arg) =>
+  bool _isExplicitSource(String arg) =>
       arg.startsWith('http://') ||
       arg.startsWith('https://') ||
       arg.startsWith('ssh://') ||
@@ -239,16 +239,16 @@ class InstallCommand extends Command<void> {
       arg.startsWith('file://');
 
   Future<void> _installFromSource(
-    final String source,
-    final List<String> skillNames,
-    final String? pin,
-    final String root,
-    final bool isLocal,
-    final String target,
-    final String? typeFilter,
-    final bool lock,
-    final bool force,
-    final bool allowLocalSource,
+    String source,
+    List<String> skillNames,
+    String? pin,
+    String root,
+    bool isLocal,
+    String target,
+    String? typeFilter,
+    bool lock,
+    bool force,
+    bool allowLocalSource,
   ) async {
     validateSkillNames(skillNames);
     final skillSource = resolveSkillSource(
@@ -385,9 +385,9 @@ class InstallCommand extends Command<void> {
   }
 
   Directory _getDestDir(
-    final String root,
-    final bool isLocal,
-    final String skillName,
+    String root,
+    bool isLocal,
+    String skillName,
   ) {
     validateSkillName(skillName);
     if (isLocal) {
@@ -399,11 +399,11 @@ class InstallCommand extends Command<void> {
   }
 
   Future<bool> _copySkillDirectory(
-    final Directory src,
-    final Directory dest,
-    final String target,
-    final String? typeFilter,
-    final bool force,
+    Directory src,
+    Directory dest,
+    String target,
+    String? typeFilter,
+    bool force,
   ) async {
     final skillMdFile = File(p.join(src.path, 'SKILL.md'));
     if (skillMdFile.existsSync() && typeFilter != null) {
@@ -444,7 +444,7 @@ class InstallCommand extends Command<void> {
     return true;
   }
 
-  Future<void> _copyDirectory(final Directory src, final Directory dest) async {
+  Future<void> _copyDirectory(Directory src, Directory dest) async {
     final entries = await src.list().toList();
     for (final entry in entries) {
       final name = p.basename(entry.path);
@@ -462,8 +462,8 @@ class InstallCommand extends Command<void> {
   }
 
   static String translateFrontmatter(
-    final String content,
-    final String target,
+    String content,
+    String target,
   ) {
     if (target == 'generic') return content;
 
@@ -490,9 +490,9 @@ class InstallCommand extends Command<void> {
           // Re-indent paths to top-level
           final topLevelPaths = pathsLines
               .split(RegExp(r'\r?\n'))
-              .map((final line) => line.trim())
-              .where((final line) => line.isNotEmpty)
-              .map((final line) => '  $line')
+              .map((line) => line.trim())
+              .where((line) => line.isNotEmpty)
+              .map((line) => '  $line')
               .join('\n');
 
           final newFrontmatter = 'paths:\n$topLevelPaths\n$rawYaml';
@@ -505,10 +505,10 @@ class InstallCommand extends Command<void> {
   }
 
   Future<void> _updateSkillsJsonLock(
-    final String root,
-    final String source,
-    final String commitSha,
-    final List<String> installedSkills,
+    String root,
+    String source,
+    String commitSha,
+    List<String> installedSkills,
   ) async {
     final file = File(p.join(root, 'skills.json'));
     Map<String, dynamic> data = {'skills': []};

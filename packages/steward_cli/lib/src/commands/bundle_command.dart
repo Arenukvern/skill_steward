@@ -14,7 +14,7 @@ import '../yaml_utils.dart';
 
 /// Compiles local Skill Steward distribution manifests.
 class BundleCommand extends Command<void> {
-  BundleCommand([final StringBuffer? output, final Directory? rootDir])
+  BundleCommand([StringBuffer? output, Directory? rootDir])
     : _output = output,
       _rootDir = rootDir {
     argParser
@@ -54,7 +54,7 @@ class BundleCommand extends Command<void> {
     await _runV1(root);
   }
 
-  Future<void> _runV1(final String root) async {
+  Future<void> _runV1(String root) async {
     final diagnostics = await validatePluginManifests(root);
     if (diagnostics.isNotEmpty) {
       throw UsageException(
@@ -117,7 +117,7 @@ class BundleCommand extends Command<void> {
     _writeln('Generated ${bundles.length} plugin bundle(s) in $outputDirName.');
   }
 
-  String _normalizeOutputDir(final String value) {
+  String _normalizeOutputDir(String value) {
     if (p.isAbsolute(value)) {
       throw UsageException(
         '--output-dir must be a repository-relative path.',
@@ -137,7 +137,7 @@ class BundleCommand extends Command<void> {
   }
 
   Future<List<Map<String, dynamic>>> _compilePluginBundles(
-    final String root,
+    String root,
   ) async {
     final pluginDirs = discoverStewardPluginDirectories(root);
 
@@ -177,8 +177,8 @@ class BundleCommand extends Command<void> {
   }
 
   Future<List<Map<String, dynamic>>> _referencedSkills(
-    final String root,
-    final Map<String, dynamic> data,
+    String root,
+    Map<String, dynamic> data,
   ) async {
     final skills = List<String>.from(data['referenced_skills'] as List)..sort();
     final entries = <Map<String, dynamic>>[];
@@ -195,9 +195,9 @@ class BundleCommand extends Command<void> {
   }
 
   Future<List<Map<String, dynamic>>> _wiringArtifacts(
-    final String root,
-    final Directory pluginDir,
-    final Map<String, dynamic> data,
+    String root,
+    Directory pluginDir,
+    Map<String, dynamic> data,
   ) async {
     final raw = data['wiring_artifacts'];
     if (raw is! List) {
@@ -219,18 +219,18 @@ class BundleCommand extends Command<void> {
       });
     }
     entries.sort(
-      (final a, final b) =>
+      (a, b) =>
           (a['path'] as String).compareTo(b['path'] as String),
     );
     return entries;
   }
 
-  List<String> _actions(final Map<String, dynamic> data, final String key) {
+  List<String> _actions(Map<String, dynamic> data, String key) {
     final lifecycle = Map<String, dynamic>.from(data[key] as Map);
     return List<String>.from(lifecycle['actions'] as List);
   }
 
-  Map<String, dynamic> _yamlMapToDart(final Object? value) {
+  Map<String, dynamic> _yamlMapToDart(Object? value) {
     final converted = yamlToDart(value);
     if (converted is Map<String, dynamic>) {
       return converted;
@@ -238,16 +238,16 @@ class BundleCommand extends Command<void> {
     throw UsageException('plugin.yaml must contain a YAML map.', usage);
   }
 
-  Future<String> _fileSha256(final File file) async =>
+  Future<String> _fileSha256(File file) async =>
       sha256.convert(await file.readAsBytes()).toString();
 
-  String _rel(final String root, final String path) {
+  String _rel(String root, String path) {
     final rootPath = Directory(root).resolveSymbolicLinksSync();
     final resolvedPath = resolveExistingPath(path) ?? p.normalize(path);
     return p.relative(resolvedPath, from: rootPath).replaceAll(r'\', '/');
   }
 
-  void _writeln(final Object? value) {
+  void _writeln(Object? value) {
     final output = _output;
     if (output == null) {
       stdout.writeln(value);

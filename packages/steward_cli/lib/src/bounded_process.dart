@@ -4,11 +4,11 @@ import 'dart:io';
 
 /// Runs a child process and ensures timeout means the child is stopped.
 Future<ProcessResult> runBoundedProcess(
-  final String executable,
-  final List<String> arguments, {
-  required final String workingDirectory,
-  required final Duration timeout,
-  final String? timeoutMessage,
+  String executable,
+  List<String> arguments, {
+  required String workingDirectory,
+  required Duration timeout,
+  String? timeoutMessage,
 }) async {
   final process = await Process.start(
     executable,

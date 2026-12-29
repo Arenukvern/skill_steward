@@ -46,7 +46,7 @@ class RoutingDecision {
 
 /// Loads routing profiles for all installable guild skills under [skillsDir].
 Future<List<SkillRoutingProfile>> loadSkillRoutingProfiles(
-  final String skillsDir,
+  String skillsDir,
 ) async {
   final dir = Directory(skillsDir);
   if (!dir.existsSync()) return [];
@@ -70,11 +70,11 @@ Future<List<SkillRoutingProfile>> loadSkillRoutingProfiles(
       ),
     );
   }
-  profiles.sort((final a, final b) => a.name.compareTo(b.name));
+  profiles.sort((a, b) => a.name.compareTo(b.name));
   return profiles;
 }
 
-String _extractSection(final String body, final String heading) {
+String _extractSection(String body, String heading) {
   final pattern = RegExp(
     r'##\s+' + RegExp.escape(heading) + r'\s*\n(.*?)(?=\n##\s+|\Z)',
     dotAll: true,
@@ -100,14 +100,14 @@ const _routingStopWords = {
   'using',
 };
 
-List<String> _tokens(final String text) => text
+List<String> _tokens(String text) => text
     .toLowerCase()
     .split(RegExp(r'\W+'))
-    .where((final w) => w.length > 3 && !_routingStopWords.contains(w))
+    .where((w) => w.length > 3 && !_routingStopWords.contains(w))
     .toSet()
     .toList();
 
-double _overlapScore(final List<String> promptTokens, final String corpus) {
+double _overlapScore(List<String> promptTokens, String corpus) {
   if (promptTokens.isEmpty || corpus.isEmpty) return 0;
   final corpusTokens = _tokens(corpus).toSet();
   final hits = promptTokens.where(corpusTokens.contains).length;
@@ -116,9 +116,9 @@ double _overlapScore(final List<String> promptTokens, final String corpus) {
 
 /// Routes [input] to one skill name or `none`.
 RoutingDecision routePrompt(
-  final String input,
-  final List<SkillRoutingProfile> profiles, {
-  final double noneThreshold = 0.12,
+  String input,
+  List<SkillRoutingProfile> profiles, {
+  double noneThreshold = 0.12,
 }) {
   final promptTokens = _tokens(input);
   final inputLower = input.toLowerCase();
@@ -187,11 +187,11 @@ RoutingDecision routePrompt(
 }
 
 int skillKbForProfile(
-  final List<SkillRoutingProfile> profiles,
-  final String skillName,
+  List<SkillRoutingProfile> profiles,
+  String skillName,
 ) {
   if (skillName == 'none') return 0;
-  final match = profiles.where((final p) => p.name == skillName);
+  final match = profiles.where((p) => p.name == skillName);
   if (match.isEmpty) return 0;
   return (match.first.skillBodyBytes / 1024).ceil();
 }

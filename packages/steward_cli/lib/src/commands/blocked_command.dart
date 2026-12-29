@@ -13,9 +13,9 @@ import '../validation/steward_config.dart';
 
 class BlockedCommand extends Command<void> {
   BlockedCommand([
-    final StringSink? outputSink,
-    final Directory? startDirectory,
-    final Stream<List<int>>? inputStream,
+    StringSink? outputSink,
+    Directory? startDirectory,
+    Stream<List<int>>? inputStream,
   ]) {
     addSubcommand(
       BlockedExplainCommand(outputSink, startDirectory, inputStream),
@@ -103,12 +103,12 @@ class BlockedExplainCommand extends Command<void> {
 }
 
 Future<Map<String, dynamic>> explainBlockedPayload(
-  final String root, {
-  final String? inputPath,
-  final String? inputJson,
-  final String? inputLabel,
-  final bool sourceConflict = false,
-  final String? goal,
+  String root, {
+  String? inputPath,
+  String? inputJson,
+  String? inputLabel,
+  bool sourceConflict = false,
+  String? goal,
 }) async {
   if (sourceConflict) {
     return _payload(
@@ -201,10 +201,10 @@ Future<Map<String, dynamic>> explainBlockedPayload(
 }
 
 Future<Map<String, dynamic>> _explainBlockedJson(
-  final String root, {
-  required final String inputLabel,
-  required final String inputJson,
-  final String? goal,
+  String root, {
+  required String inputLabel,
+  required String inputJson,
+  String? goal,
 }) async {
   final Object? decoded;
   try {
@@ -251,7 +251,7 @@ Future<Map<String, dynamic>> _explainBlockedJson(
     if (checked.ok &&
         declared is List &&
         declared.whereType<Map>().any(
-          (final entry) => entry['id'] == scenario,
+          (entry) => entry['id'] == scenario,
         )) {
       verifiedScenario = scenario;
     }
@@ -267,9 +267,9 @@ Future<Map<String, dynamic>> _explainBlockedJson(
 }
 
 BlockedRouteDecision _routeBlockedPayload(
-  final String blockedBy,
-  final List<String> blockingPaths, {
-  final String? scenario,
+  String blockedBy,
+  List<String> blockingPaths, {
+  String? scenario,
 }) => switch (blockedBy) {
   'durability_blocked' => BlockedRouteDecision(
     blockedBy: blockedBy,
@@ -278,7 +278,7 @@ BlockedRouteDecision _routeBlockedPayload(
       if (blockingPaths.isEmpty)
         'Inspect the blocking input paths and their owners before tracking changes; keep protected state and unrelated work untouched.'
       else if (blockingPaths.every(
-        (final path) => RegExp(r'^[a-zA-Z0-9_./-]+$').hasMatch(path),
+        (path) => RegExp(r'^[a-zA-Z0-9_./-]+$').hasMatch(path),
       ))
         'Inspect blocking inputs: git status --short -- ${blockingPaths.join(' ')}.'
       else
@@ -295,7 +295,7 @@ BlockedRouteDecision _routeBlockedPayload(
       if (blockingPaths.isEmpty)
         'Inspect proof.blocking_paths and broad_read_actions, then narrow or track strict proof inputs.'
       else if (blockingPaths.every(
-        (final path) => RegExp(r'^[a-zA-Z0-9_./-]+$').hasMatch(path),
+        (path) => RegExp(r'^[a-zA-Z0-9_./-]+$').hasMatch(path),
       ))
         'Inspect strict proof inputs: git status --short -- ${blockingPaths.join(' ')}.'
       else
@@ -332,7 +332,7 @@ BlockedRouteDecision _routeBlockedPayload(
   ),
 };
 
-String _detectBlockedBy(final Map<String, dynamic> input) {
+String _detectBlockedBy(Map<String, dynamic> input) {
   final blockedBy = input['blocked_by'];
   if (blockedBy is String && blockedBy.trim().isNotEmpty) {
     final normalized = blockedBy.trim();
@@ -361,9 +361,9 @@ String _detectBlockedBy(final Map<String, dynamic> input) {
   return 'unknown_block';
 }
 
-List<String> _blockingPaths(final Map<String, dynamic> input) {
+List<String> _blockingPaths(Map<String, dynamic> input) {
   final paths = <String>[];
-  void collect(final Object? section) {
+  void collect(Object? section) {
     if (section is! Map || section['blocking_paths'] is! List) return;
     for (final path
         in (section['blocking_paths'] as List).whereType<String>()) {
@@ -378,7 +378,7 @@ List<String> _blockingPaths(final Map<String, dynamic> input) {
   return paths;
 }
 
-String? _scenarioId(final Map<String, dynamic> input) {
+String? _scenarioId(Map<String, dynamic> input) {
   final scenario = input['scenario'];
   if (scenario is String && RegExp(r'^[a-zA-Z0-9_.-]+$').hasMatch(scenario)) {
     return scenario.trim();
@@ -386,7 +386,7 @@ String? _scenarioId(final Map<String, dynamic> input) {
   return null;
 }
 
-String _rerunBenchmarkAdvice(final String? scenario) {
+String _rerunBenchmarkAdvice(String? scenario) {
   if (scenario == null) {
     return 'Rerun the identical benchmark with --strict --json, piping fresh output to steward blocked explain --stdin --json.';
   }
@@ -394,12 +394,12 @@ String _rerunBenchmarkAdvice(final String? scenario) {
 }
 
 Map<String, dynamic> _payload({
-  required final String root,
-  required final String input,
-  required final BlockedRouteDecision decision,
-  final String? goal,
-  final Map<String, dynamic>? evidence,
-  final String? verifiedScenario,
+  required String root,
+  required String input,
+  required BlockedRouteDecision decision,
+  String? goal,
+  Map<String, dynamic>? evidence,
+  String? verifiedScenario,
 }) => BlockedExplanationPayload(
   root: root,
   input: input,

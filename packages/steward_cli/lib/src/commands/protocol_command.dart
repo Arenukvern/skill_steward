@@ -10,8 +10,8 @@ import '../validation/protocol_validator.dart';
 
 class ProtocolCommand extends Command<void> {
   ProtocolCommand([
-    final StringSink? outputSink,
-    final Directory? startDirectory,
+    StringSink? outputSink,
+    Directory? startDirectory,
   ]) {
     addSubcommand(ProtocolValidateCommand(outputSink, startDirectory));
   }
@@ -77,9 +77,9 @@ class ProtocolValidateCommand extends Command<void> {
 }
 
 Future<Map<String, dynamic>> validateProtocolPayload(
-  final String root, {
-  required final String modeEventsPath,
-  required final String selfModelPath,
+  String root, {
+  required String modeEventsPath,
+  required String selfModelPath,
 }) async {
   const validator = ProtocolValidator();
   final diagnostics = <String>[];
@@ -109,11 +109,11 @@ Future<Map<String, dynamic>> validateProtocolPayload(
 }
 
 Future<void> _validateModeEventsFile(
-  final String root,
-  final String path,
-  final ProtocolValidator validator,
-  final List<String> diagnostics,
-  final Map<String, dynamic> files,
+  String root,
+  String path,
+  ProtocolValidator validator,
+  List<String> diagnostics,
+  Map<String, dynamic> files,
 ) async {
   final input = await _readRootedFile(root, path);
   files['mode_events'] = {
@@ -130,7 +130,7 @@ Future<void> _validateModeEventsFile(
   diagnostics.addAll(
     validator
         .validateNoRawPrivateMaterial(text)
-        .map((final diagnostic) => '${input.relativePath}: $diagnostic'),
+        .map((diagnostic) => '${input.relativePath}: $diagnostic'),
   );
 
   var eventCount = 0;
@@ -161,7 +161,7 @@ Future<void> _validateModeEventsFile(
     diagnostics.addAll(
       validator
           .validateModeEvent(event.toJson())
-          .map((final diagnostic) => '$label: $diagnostic'),
+          .map((diagnostic) => '$label: $diagnostic'),
     );
   }
 
@@ -169,11 +169,11 @@ Future<void> _validateModeEventsFile(
 }
 
 Future<void> _validateSelfModelFile(
-  final String root,
-  final String path,
-  final ProtocolValidator validator,
-  final List<String> diagnostics,
-  final Map<String, dynamic> files,
+  String root,
+  String path,
+  ProtocolValidator validator,
+  List<String> diagnostics,
+  Map<String, dynamic> files,
 ) async {
   final input = await _readRootedFile(root, path);
   files['self_model'] = {
@@ -189,7 +189,7 @@ Future<void> _validateSelfModelFile(
   diagnostics.addAll(
     validator
         .validateNoRawPrivateMaterial(text)
-        .map((final diagnostic) => '${input.relativePath}: $diagnostic'),
+        .map((diagnostic) => '${input.relativePath}: $diagnostic'),
   );
 
   Object? decoded;
@@ -213,13 +213,13 @@ Future<void> _validateSelfModelFile(
   diagnostics.addAll(
     validator
         .validateSelfModel(selfModel.toJson())
-        .map((final diagnostic) => '${input.relativePath}: $diagnostic'),
+        .map((diagnostic) => '${input.relativePath}: $diagnostic'),
   );
 }
 
 Future<_ProtocolFileInput> _readRootedFile(
-  final String root,
-  final String path,
+  String root,
+  String path,
 ) async {
   late final String resolved;
   try {

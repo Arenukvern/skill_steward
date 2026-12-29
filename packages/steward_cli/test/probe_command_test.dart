@@ -129,10 +129,10 @@ void main() {
 }
 
 String validStewardV1({
-  final List<String> quickActions = const ['repo.pwd'],
-  final String commandArgv = '[/bin/pwd]',
-  final String cwd = '.',
-  final int timeoutMs = 10000,
+  List<String> quickActions = const ['repo.pwd'],
+  String commandArgv = '[/bin/pwd]',
+  String cwd = '.',
+  int timeoutMs = 10000,
 }) {
   final actionList = quickActions.join(', ');
   return '''

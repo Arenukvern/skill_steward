@@ -34,19 +34,19 @@ class McpCommand extends Command<void> {
       StreamChannel.withGuarantees(
         stdin.transform(utf8.decoder).transform(const LineSplitter()),
         StreamController<String>(sync: true, onListen: () {})
-          ..stream.listen((final msg) {
+          ..stream.listen((msg) {
             stdout.writeln(msg);
           }),
       ),
     );
-    void registerRpc(final String method, final Function callback) {
+    void registerRpc(String method, Function callback) {
       server.registerMethod(method, callback);
     }
 
     // Register Initialize
     registerRpc(
       'initialize',
-      (final json_rpc.Parameters params) => {
+      (json_rpc.Parameters params) => {
         'protocolVersion': '2024-11-05',
         'capabilities': {'tools': {}, 'resources': {}, 'prompts': {}},
         'serverInfo': {
@@ -63,13 +63,13 @@ class McpCommand extends Command<void> {
     );
 
     registerRpc('notifications/initialized', (
-      final json_rpc.Parameters params,
+      json_rpc.Parameters params,
     ) {
       // Just ack
     });
 
     // Register Tools List
-    registerRpc('tools/list', (final json_rpc.Parameters params) {
+    registerRpc('tools/list', (json_rpc.Parameters params) {
       final tools = <Map<String, dynamic>>[
         {
           'name': 'steward_list_actions',
@@ -132,7 +132,7 @@ class McpCommand extends Command<void> {
     });
 
     // Register Tools Call
-    registerRpc('tools/call', (final json_rpc.Parameters params) async {
+    registerRpc('tools/call', (json_rpc.Parameters params) async {
       final name = params['name'].asString;
 
       if (name == 'steward_explain_result' || name == 'steward_doctor') {
@@ -188,8 +188,8 @@ class McpCommand extends Command<void> {
           : '.steward_trace.json';
 
       void logTelemetry({
-        required final bool isError,
-        required final String resultOrError,
+        required bool isError,
+        required String resultOrError,
       }) {
         if (!telemetryEnabled) return;
         try {
@@ -228,7 +228,7 @@ class McpCommand extends Command<void> {
         final payload = {
           'schema_version': 'steward.actions.v1',
           'actions': config.typedActions
-              .map((final action) => action.summaryJson())
+              .map((action) => action.summaryJson())
               .toList(),
         };
         final out = const JsonEncoder.withIndent('  ').convert(payload);
@@ -291,7 +291,7 @@ class McpCommand extends Command<void> {
 
     registerRpc(
       'prompts/list',
-      (final json_rpc.Parameters params) => {
+      (json_rpc.Parameters params) => {
         'prompts': [
           {
             'name': 'explain-result',
@@ -325,7 +325,7 @@ class McpCommand extends Command<void> {
         ],
       },
     );
-    registerRpc('prompts/get', (final json_rpc.Parameters params) {
+    registerRpc('prompts/get', (json_rpc.Parameters params) {
       final arguments = params['arguments']
           .asMapOr(<String, dynamic>{})
           .cast<String, dynamic>();
@@ -337,7 +337,7 @@ class McpCommand extends Command<void> {
     });
 
     // Register Resources List
-    registerRpc('resources/list', (final json_rpc.Parameters params) {
+    registerRpc('resources/list', (json_rpc.Parameters params) {
       final resources = <Map<String, dynamic>>[
         {
           'uri': 'steward://guidance/method',
@@ -362,7 +362,7 @@ class McpCommand extends Command<void> {
     });
 
     // Register Resources Read
-    registerRpc('resources/read', (final json_rpc.Parameters params) async {
+    registerRpc('resources/read', (json_rpc.Parameters params) async {
       final uri = params['uri'].asString;
       if (uri == 'steward://guidance/method') {
         return {
@@ -420,7 +420,7 @@ class McpCommand extends Command<void> {
   }
 }
 
-File? mcpTelemetryTraceFile(final String root, final String traceFile) {
+File? mcpTelemetryTraceFile(String root, String traceFile) {
   try {
     return File(resolveUnderRoot(root, traceFile));
   } on Object {
@@ -428,7 +428,7 @@ File? mcpTelemetryTraceFile(final String root, final String traceFile) {
   }
 }
 
-String? mcpDocumentPath(final String root, final String docPath) {
+String? mcpDocumentPath(String root, String docPath) {
   try {
     return resolveUnderRoot(root, docPath);
   } on Object {

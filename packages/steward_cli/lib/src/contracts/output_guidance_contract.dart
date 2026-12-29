@@ -26,7 +26,7 @@ class OutputGuidancePayload {
     this.schemaVersion = 'steward.output-guidance.v1',
     this.advisory = true,
   });
-  factory OutputGuidancePayload.fromJson(final Map<String, dynamic> json) =>
+  factory OutputGuidancePayload.fromJson(Map<String, dynamic> json) =>
       _$OutputGuidancePayloadFromJson(json);
   static const generatedSchema = _$OutputGuidancePayloadJsonSchema;
   final String schemaVersion;

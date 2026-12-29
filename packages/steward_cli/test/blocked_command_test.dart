@@ -227,5 +227,5 @@ void main() {
   );
 }
 
-Stream<List<int>> _jsonStream(final Map<String, dynamic> payload) =>
+Stream<List<int>> _jsonStream(Map<String, dynamic> payload) =>
     Stream<List<int>>.value(utf8.encode(jsonEncode(payload)));

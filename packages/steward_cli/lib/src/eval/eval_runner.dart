@@ -25,14 +25,14 @@ import 'eval_tiers.dart';
 
 // ─── String helpers (match Node behavior) ────────────────────────────────────
 
-bool _includesAny(final String haystack, final List<String> terms) {
+bool _includesAny(String haystack, List<String> terms) {
   final h = haystack.toLowerCase();
-  return terms.any((final t) => h.contains(t.toLowerCase()));
+  return terms.any((t) => h.contains(t.toLowerCase()));
 }
 
-bool _excludesAll(final String haystack, final List<String> terms) {
+bool _excludesAll(String haystack, List<String> terms) {
   final h = haystack.toLowerCase();
-  return !terms.any((final t) => h.contains(t.toLowerCase()));
+  return !terms.any((t) => h.contains(t.toLowerCase()));
 }
 
 // ─── Rule runner ─────────────────────────────────────────────────────────────
@@ -42,9 +42,9 @@ bool _excludesAll(final String haystack, final List<String> terms) {
 /// Reads SKILL.md once (via [parseFrontmatter]) and reads additional
 /// files on demand for body_* rules.  Mirrors [runCaseRules] in Node.
 Future<List<String>> _runCaseRules(
-  final String skillPath,
-  final EvalCase evalCase, {
-  final ParsedFrontmatter? preParsedSkill,
+  String skillPath,
+  EvalCase evalCase, {
+  ParsedFrontmatter? preParsedSkill,
 }) async {
   final errors = <String>[];
 
@@ -144,7 +144,7 @@ Future<List<String>> _runCaseRules(
   final inputLower = evalCase.input.toLowerCase();
   final inputTokens = inputLower
       .split(RegExp(r'\W+'))
-      .where((final w) => w.length > 4)
+      .where((w) => w.length > 4)
       .take(8)
       .toList();
   final descLower = description.toLowerCase();
@@ -175,8 +175,8 @@ Future<List<String>> _runCaseRules(
 /// [skillsDir] is the `skills/` directory path.
 /// Executes declared cases; T1 skills additionally require minimum coverage.
 Future<EvalSkillResult> evalSkill(
-  final String skillsDir,
-  final String skillName,
+  String skillsDir,
+  String skillName,
 ) async {
   final skillPath = p.join(skillsDir, skillName);
   final errors = <String>[];
@@ -221,7 +221,7 @@ Future<EvalSkillResult> evalSkill(
   final caseFiles = casesDir
       .listSync()
       .whereType<File>()
-      .where((final f) => f.path.endsWith('.yaml') || f.path.endsWith('.yml'))
+      .where((f) => f.path.endsWith('.yaml') || f.path.endsWith('.yml'))
       .toList();
 
   if (requiredCases && caseFiles.length < t1BehaviorCriticalMinCases) {
@@ -300,8 +300,8 @@ Future<EvalSkillResult> evalSkill(
 ///
 /// [skillsDir] must be the absolute path to the repo `skills/` directory.
 Future<EvalReport> evalAllSkills(
-  final String skillsDir, {
-  final List<String>? targets,
+  String skillsDir, {
+  List<String>? targets,
 }) async {
   final names =
       targets?.toList() ??
@@ -312,11 +312,11 @@ Future<EvalReport> evalAllSkills(
                     .listSync()
                     .whereType<Directory>()
                     .where(
-                      (final dir) => Directory(
+                      (dir) => Directory(
                         p.join(dir.path, 'evals', 'cases'),
                       ).existsSync(),
                     )
-                    .map((final dir) => p.basename(dir.path)),
+                    .map((dir) => p.basename(dir.path)),
             }.toList()
         ..sort();
   final results = <EvalSkillResult>[];
@@ -325,6 +325,6 @@ Future<EvalReport> evalAllSkills(
     results.add(await evalSkill(skillsDir, name));
   }
 
-  final ok = results.isNotEmpty && results.every((final r) => r.isOk);
+  final ok = results.isNotEmpty && results.every((r) => r.isOk);
   return EvalReport(results: results, ok: ok);
 }

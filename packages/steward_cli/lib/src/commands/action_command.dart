@@ -11,8 +11,8 @@ import '../validation/steward_config.dart';
 /// Groups single-action inspection and execution commands.
 class ActionCommand extends Command<void> {
   ActionCommand([
-    final StringSink? outputSink,
-    final Directory? startDirectory,
+    StringSink? outputSink,
+    Directory? startDirectory,
   ]) {
     addSubcommand(ActionInspectCommand(outputSink, startDirectory));
     addSubcommand(ActionRunCommand(outputSink, startDirectory));
@@ -69,7 +69,7 @@ class ActionInspectCommand extends Command<void> {
       'root': root,
       'config_valid': result.ok,
       'diagnostics': result.diagnostics
-          .map((final diagnostic) => diagnostic.toJson())
+          .map((diagnostic) => diagnostic.toJson())
           .toList(),
       'action': action.toJson(),
     };
@@ -130,7 +130,7 @@ class ActionRunCommand extends Command<void> {
     }
 
     final diagnostics = result.diagnostics
-        .map((final diagnostic) => diagnostic.toJson())
+        .map((diagnostic) => diagnostic.toJson())
         .toList();
     Map<String, dynamic>? execution;
     final violations = actionRunPolicyViolations(action);
@@ -154,7 +154,7 @@ class ActionRunCommand extends Command<void> {
       'status': execution?['status'] ?? status,
       'rejections': violations
           .map(
-            (final reason) => {
+            (reason) => {
               'action_id': actionId,
               'reason_code': 'run_policy_violation',
               'reason': reason,

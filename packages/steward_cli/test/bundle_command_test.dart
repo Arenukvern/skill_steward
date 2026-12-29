@@ -327,7 +327,7 @@ uninstall:
   });
 }
 
-Future<void> _writeSkill(final String root, final String id) async {
+Future<void> _writeSkill(String root, String id) async {
   final dir = Directory(p.join(root, 'skills', id));
   await dir.create(recursive: true);
   await File(p.join(dir.path, 'SKILL.md')).writeAsString('''
@@ -340,7 +340,7 @@ description: Test skill description
 ''');
 }
 
-Future<void> _writePlugin(final String root) async {
+Future<void> _writePlugin(String root) async {
   final dir = Directory(p.join(root, 'plugins', 'steward-validate-on-save'));
   await Directory(p.join(dir.path, 'hooks')).create(recursive: true);
   await File(p.join(dir.path, 'hooks', 'example.sh')).writeAsString('');

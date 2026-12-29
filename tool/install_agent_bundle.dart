@@ -12,7 +12,7 @@ const payloadEntries = <String>[
   'skills',
 ];
 
-void main(final List<String> args) {
+void main(List<String> args) {
   if (args.contains('--help') || args.contains('-h')) {
     _usage();
     return;
@@ -25,7 +25,7 @@ void main(final List<String> args) {
   final version = _packageVersion(root);
   final writes = <String>[];
 
-  void run(final String name, final void Function() action) {
+  void run(String name, void Function() action) {
     if (target == 'all' || target == name) {
       action();
     }
@@ -68,8 +68,8 @@ Targets:
 This is a repo-local helper. It does not publish to public marketplaces.''');
 }
 
-String _target(final List<String> args) {
-  final positional = args.where((final arg) => !arg.startsWith('-')).toList();
+String _target(List<String> args) {
+  final positional = args.where((arg) => !arg.startsWith('-')).toList();
   final target = positional.isEmpty ? 'all' : positional.first;
   const allowed = {'all', 'cursor', 'codex', 'claude-code', 'agents-skills'};
   if (!allowed.contains(target)) {
@@ -82,7 +82,7 @@ String _target(final List<String> args) {
   return target;
 }
 
-Directory _findRepoRoot(final Directory start) {
+Directory _findRepoRoot(Directory start) {
   var current = start.absolute;
   while (true) {
     if (File('${current.path}/package.json').existsSync() &&
@@ -97,17 +97,13 @@ Directory _findRepoRoot(final Directory start) {
   }
 }
 
-String _packageVersion(final Directory root) {
+String _packageVersion(Directory root) {
   final file = File('${root.path}/package.json');
   final data = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
   return data['version'] as String? ?? '0.0.0';
 }
 
-void _writeCursor(
-  final Directory root,
-  final bool check,
-  final List<String> writes,
-) {
+void _writeCursor(Directory root, bool check, List<String> writes) {
   final destination = Directory(
     '${root.path}/.cursor/plugins/local/$productId',
   );
@@ -115,10 +111,10 @@ void _writeCursor(
 }
 
 void _writeCodex(
-  final Directory root,
-  final String version,
-  final bool check,
-  final List<String> writes,
+  Directory root,
+  String version,
+  bool check,
+  List<String> writes,
 ) {
   final destination = Directory(
     '${root.path}/.codex/plugins/cache/local/$productId/local',
@@ -127,11 +123,7 @@ void _writeCodex(
   _writeCodexMarketplace(root, destination.path, version, check, writes);
 }
 
-void _writeClaudeCode(
-  final Directory root,
-  final bool check,
-  final List<String> writes,
-) {
+void _writeClaudeCode(Directory root, bool check, List<String> writes) {
   final skillRoot = Directory('${root.path}/skills');
   final destinationRoot = Directory('${root.path}/.claude/skills/$productId');
   if (!check && destinationRoot.existsSync()) {
@@ -145,11 +137,7 @@ void _writeClaudeCode(
   }
 }
 
-void _writeAgentsSkills(
-  final Directory root,
-  final bool check,
-  final List<String> writes,
-) {
+void _writeAgentsSkills(Directory root, bool check, List<String> writes) {
   final skillRoot = Directory('${root.path}/skills');
   for (final skill in _skillDirs(skillRoot)) {
     final destination = Directory(
@@ -162,22 +150,22 @@ void _writeAgentsSkills(
   }
 }
 
-List<Directory> _skillDirs(final Directory skillRoot) {
+List<Directory> _skillDirs(Directory skillRoot) {
   final dirs =
       skillRoot
           .listSync(followLinks: false)
           .whereType<Directory>()
-          .where((final dir) => File('${dir.path}/SKILL.md').existsSync())
+          .where((dir) => File('${dir.path}/SKILL.md').existsSync())
           .toList()
-        ..sort((final a, final b) => a.path.compareTo(b.path));
+        ..sort((a, b) => a.path.compareTo(b.path));
   return dirs;
 }
 
 void _copyBundlePayload(
-  final Directory root,
-  final Directory destination,
-  final bool check,
-  final List<String> writes,
+  Directory root,
+  Directory destination,
+  bool check,
+  List<String> writes,
 ) {
   if (!check && destination.existsSync()) {
     destination.deleteSync(recursive: true);
@@ -202,10 +190,10 @@ void _copyBundlePayload(
 }
 
 void _copyDirectory(
-  final Directory source,
-  final Directory destination,
-  final bool check,
-  final List<String> writes,
+  Directory source,
+  Directory destination,
+  bool check,
+  List<String> writes,
 ) {
   if (!source.existsSync()) {
     stderr.writeln('Skipping missing directory: ${source.path}');
@@ -230,12 +218,7 @@ void _copyDirectory(
   }
 }
 
-void _copyFile(
-  final File source,
-  final File destination,
-  final bool check,
-  final List<String> writes,
-) {
+void _copyFile(File source, File destination, bool check, List<String> writes) {
   writes.add(destination.path);
   if (check) {
     return;
@@ -245,11 +228,11 @@ void _copyFile(
 }
 
 void _writeCodexMarketplace(
-  final Directory root,
-  final String sourcePath,
-  final String version,
-  final bool check,
-  final List<String> writes,
+  Directory root,
+  String sourcePath,
+  String version,
+  bool check,
+  List<String> writes,
 ) {
   final file = File('${root.path}/.agents/plugins/marketplace.json');
   final marketplace = <String, dynamic>{
@@ -275,8 +258,8 @@ void _writeCodexMarketplace(
   );
 }
 
-String _basename(final String path) {
+String _basename(String path) {
   final normalized = path.replaceAll('\\', '/');
   final parts = normalized.split('/');
-  return parts.lastWhere((final part) => part.isNotEmpty);
+  return parts.lastWhere((part) => part.isNotEmpty);
 }

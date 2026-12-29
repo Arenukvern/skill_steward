@@ -110,8 +110,8 @@ void main() {
       final subdirs =
           entries
               .whereType<Directory>()
-              .map((final d) => p.basename(d.path))
-              .where((final name) => !name.startsWith('.'))
+              .map((d) => p.basename(d.path))
+              .where((name) => !name.startsWith('.'))
               .toList()
             ..sort();
 
@@ -130,7 +130,7 @@ void main() {
         final exp = _expectations[fixture]!;
         for (final fragment in exp.errorContains) {
           expect(
-            result.errors.any((final e) => e.contains(fragment)),
+            result.errors.any((e) => e.contains(fragment)),
             isTrue,
             reason:
                 'Fixture "$fixture" — expected an error containing "$fragment". '
@@ -146,7 +146,7 @@ void main() {
 
         for (final fragment in exp.warningContains) {
           expect(
-            result.warnings.any((final w) => w.contains(fragment)),
+            result.warnings.any((w) => w.contains(fragment)),
             isTrue,
             reason:
                 'Fixture "$fixture" — expected a warning containing "$fragment". '
@@ -179,10 +179,10 @@ void main() {
           greaterThanOrEqualTo(_expectations.length),
         );
 
-        final allNames = report.skills.map((final s) => s.dirName).toSet();
+        final allNames = report.skills.map((s) => s.dirName).toSet();
         expect(allNames, containsAll(_expectations.keys));
 
-        final failed = report.failed.map((final s) => s.dirName).toSet();
+        final failed = report.failed.map((s) => s.dirName).toSet();
         expect(
           failed,
           containsAll({
@@ -195,8 +195,8 @@ void main() {
 
         // Successful ones (only warnings or clean) among the baseline
         final okOnes = report.skills
-            .where((final s) => s.isValid)
-            .map((final s) => s.dirName)
+            .where((s) => s.isValid)
+            .map((s) => s.dirName)
             .toSet();
         expect(
           okOnes,
@@ -214,7 +214,7 @@ void main() {
         // The all path now also runs registry checks (see skills.sh.json), so individual
         // results obtained here may carry registry-related warnings for unregistered fixture dirs.
         final good = report.skills.firstWhere(
-          (final s) => s.dirName == 'good-skill',
+          (s) => s.dirName == 'good-skill',
         );
         expect(good.errors, isEmpty);
         // registryWarnings on the report (or per-skill) are expected to be populated for this input.
@@ -625,7 +625,7 @@ void main() {
   });
 }
 
-void _writeValidSkillStewardFixture(final String rootPath, final String name) {
+void _writeValidSkillStewardFixture(String rootPath, String name) {
   File(p.join(rootPath, 'skills.sh.json')).writeAsStringSync('''
 {
   "skills": ["$name"]
@@ -649,7 +649,7 @@ Use this fixture to prove validation lanes report their own diagnostics.
   ).writeAsStringSync('- local fixture\n');
 }
 
-Future<void> _writeInvalidStewardConfig(final String rootPath) async {
+Future<void> _writeInvalidStewardConfig(String rootPath) async {
   await File(p.join(rootPath, 'steward.yaml')).writeAsString('''
 schema: steward/v1
 repo: {id: contract_fixture}
@@ -687,21 +687,21 @@ probes:
 }
 
 void _writeAdoptionRunRecord(
-  final String rootPath, {
-  final int attempts = 0,
-  final bool stopRuleTriggered = false,
-  final String returnToGoalStep = 'Returned to the original native gate.',
-  final String outcomeDecision = 'continue',
-  final String claimedLevel = 'none',
-  final bool canPromoteInThisRun = false,
-  final String scope = 'capability_level',
-  final List<String> repeatedEvidence = const [],
-  final List<String> heldOutBenchmarks = const [],
-  final List<String> broadEvidence = const [],
-  final List<String> declaredSurfacesUsedFirst = const ['AGENTS.md'],
-  final String observedEffect =
+  String rootPath, {
+  int attempts = 0,
+  bool stopRuleTriggered = false,
+  String returnToGoalStep = 'Returned to the original native gate.',
+  String outcomeDecision = 'continue',
+  String claimedLevel = 'none',
+  bool canPromoteInThisRun = false,
+  String scope = 'capability_level',
+  List<String> repeatedEvidence = const [],
+  List<String> heldOutBenchmarks = const [],
+  List<String> broadEvidence = const [],
+  List<String> declaredSurfacesUsedFirst = const ['AGENTS.md'],
+  String observedEffect =
       'Future agents can identify the native gate result.',
-  final String productImpactLine =
+  String productImpactLine =
       'product_native_gate: native gate result; proof: tool/check.sh passed',
 }) {
   final evidenceDir = Directory(p.join(rootPath, 'docs', 'evidence'))
@@ -774,7 +774,7 @@ promotion:
 ''');
 }
 
-String _yamlStringList(final List<String> values) {
+String _yamlStringList(List<String> values) {
   if (values.isEmpty) return '[]';
-  return '[${values.map((final value) => '"$value"').join(', ')}]';
+  return '[${values.map((value) => '"$value"').join(', ')}]';
 }

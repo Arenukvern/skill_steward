@@ -40,9 +40,9 @@ final _githubShorthandPattern = RegExp(r'^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$');
 final _skillNamePattern = RegExp(r'^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$');
 
 SkillSource resolveSkillSource(
-  final String source,
-  final String root, {
-  required final bool allowLocalSource,
+  String source,
+  String root, {
+  required bool allowLocalSource,
 }) {
   final trimmed = source.trim();
   if (trimmed.isEmpty) {
@@ -118,7 +118,7 @@ SkillSource resolveSkillSource(
   );
 }
 
-void validateSkillName(final String skillName) {
+void validateSkillName(String skillName) {
   if (skillName.length > 64) {
     throw ArgumentError(
       'Invalid skill name "$skillName". Maximum length is 64 characters.',
@@ -132,11 +132,11 @@ void validateSkillName(final String skillName) {
   }
 }
 
-void validateSkillNames(final Iterable<String> skillNames) {
+void validateSkillNames(Iterable<String> skillNames) {
   skillNames.forEach(validateSkillName);
 }
 
-String _canonicalExistingDirectory(final String path) {
+String _canonicalExistingDirectory(String path) {
   final dir = Directory(path);
   if (!dir.existsSync()) {
     throw ArgumentError('Local skill source does not exist: $path');
@@ -145,8 +145,8 @@ String _canonicalExistingDirectory(final String path) {
 }
 
 void _requireLocalSourceAllowed(
-  final String source,
-  final bool allowLocalSource,
+  String source,
+  bool allowLocalSource,
 ) {
   if (!allowLocalSource) {
     throw ArgumentError(

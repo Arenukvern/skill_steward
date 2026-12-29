@@ -159,15 +159,15 @@ class UpdateCommand extends Command<void> {
   }
 
   Future<bool> _installFromSource(
-    final String source,
-    final String commitSha,
-    final List<String> skillNames,
-    final String root,
-    final bool isLocal,
-    final String target,
-    final String? typeFilter,
-    final bool force,
-    final bool allowLocalSource,
+    String source,
+    String commitSha,
+    List<String> skillNames,
+    String root,
+    bool isLocal,
+    String target,
+    String? typeFilter,
+    bool force,
+    bool allowLocalSource,
   ) async {
     validateSkillNames(skillNames);
     final skillSource = resolveSkillSource(
@@ -260,7 +260,7 @@ class UpdateCommand extends Command<void> {
         );
         results.add(updated);
       }
-      return results.every((final updated) => updated);
+      return results.every((updated) => updated);
     } finally {
       if (tempDir.existsSync()) {
         await tempDir.delete(recursive: true);
@@ -269,9 +269,9 @@ class UpdateCommand extends Command<void> {
   }
 
   Directory _getDestDir(
-    final String root,
-    final bool isLocal,
-    final String skillName,
+    String root,
+    bool isLocal,
+    String skillName,
   ) {
     validateSkillName(skillName);
     if (isLocal) {
@@ -283,11 +283,11 @@ class UpdateCommand extends Command<void> {
   }
 
   Future<bool> _copySkillDirectory(
-    final Directory src,
-    final Directory dest,
-    final String target,
-    final String? typeFilter,
-    final bool force,
+    Directory src,
+    Directory dest,
+    String target,
+    String? typeFilter,
+    bool force,
   ) async {
     final skillMdFile = File(p.join(src.path, 'SKILL.md'));
     if (skillMdFile.existsSync() && typeFilter != null) {
@@ -326,7 +326,7 @@ class UpdateCommand extends Command<void> {
     return true;
   }
 
-  Future<void> _copyDirectory(final Directory src, final Directory dest) async {
+  Future<void> _copyDirectory(Directory src, Directory dest) async {
     final entries = await src.list().toList();
     for (final entry in entries) {
       final name = p.basename(entry.path);

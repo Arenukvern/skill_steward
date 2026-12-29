@@ -14,12 +14,12 @@ class ClaimCheckPayload {
     required this.diagnostics,
     required this.nonClaims,
     this.schemaVersion = 'steward.claim.check.v1',
-    final String? result,
-    final bool? accepted,
+    String? result,
+    bool? accepted,
   }) : result = result ?? (valid ? 'not_rejected' : 'rejected'),
        accepted = accepted ?? false;
 
-  factory ClaimCheckPayload.fromJson(final Map<String, dynamic> json) =>
+  factory ClaimCheckPayload.fromJson(Map<String, dynamic> json) =>
       _$ClaimCheckPayloadFromJson(json);
 
   static const generatedSchema = _$ClaimCheckPayloadJsonSchema;

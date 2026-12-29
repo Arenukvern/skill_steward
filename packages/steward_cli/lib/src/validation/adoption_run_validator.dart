@@ -9,17 +9,17 @@ import '../yaml_utils.dart';
 ///
 /// JSON Schema owns portable shape. This validator owns cross-field governance
 /// checks that prevent tool-loop drift and over-strong S5/H5 claims.
-Future<List<String>> validateAdoptionRunEvidence(final String rootPath) async {
+Future<List<String>> validateAdoptionRunEvidence(String rootPath) async {
   final evidenceDir = Directory(p.join(rootPath, 'docs', 'evidence'));
   if (!evidenceDir.existsSync()) return const [];
 
   final diagnostics = <String>[];
   final files = await evidenceDir
       .list(recursive: true, followLinks: false)
-      .where((final entity) => entity is File)
+      .where((entity) => entity is File)
       .cast<File>()
       .toList();
-  files.sort((final a, final b) => a.path.compareTo(b.path));
+  files.sort((a, b) => a.path.compareTo(b.path));
 
   for (final file in files) {
     final relPath = p.relative(file.path, from: rootPath).replaceAll(r'\', '/');
@@ -57,14 +57,14 @@ Future<List<String>> validateAdoptionRunEvidence(final String rootPath) async {
   return diagnostics;
 }
 
-bool _isSupportedEvidenceFile(final String path) {
+bool _isSupportedEvidenceFile(String path) {
   final ext = p.extension(path).toLowerCase();
   return ext == '.mdx' || ext == '.md' || ext == '.yaml' || ext == '.yml';
 }
 
 List<({String label, String yaml})> _extractAdoptionRunDocuments(
-  final String raw,
-  final String relPath,
+  String raw,
+  String relPath,
 ) {
   if (!_containsAdoptionRunSchema(raw)) return const [];
 
@@ -108,10 +108,10 @@ List<({String label, String yaml})> _extractAdoptionRunDocuments(
   return documents;
 }
 
-bool _isYamlFence(final String fenceInfo) =>
+bool _isYamlFence(String fenceInfo) =>
     fenceInfo == 'yaml' || fenceInfo == 'yml';
 
-bool _containsAdoptionRunSchema(final String raw) => RegExp(
+bool _containsAdoptionRunSchema(String raw) => RegExp(
   r'(^|\n)\s*schema:\s*steward/adoption-run/v2\s*(\n|$)',
 ).hasMatch(raw);
 
@@ -129,9 +129,9 @@ const _productImpactLinePrefixes = [
 ];
 
 void _validateRecord(
-  final Map<String, dynamic> record,
-  final String label,
-  final List<String> diagnostics,
+  Map<String, dynamic> record,
+  String label,
+  List<String> diagnostics,
 ) {
   _validateRequiredSections(record, label, diagnostics);
 
@@ -261,15 +261,15 @@ void _validateRecord(
   }
 }
 
-bool _hasRecognizedProductImpactPrefix(final String value) {
+bool _hasRecognizedProductImpactPrefix(String value) {
   final normalized = value.trim().toLowerCase();
   return _productImpactLinePrefixes.any(normalized.startsWith);
 }
 
 void _validateRequiredSections(
-  final Map<String, dynamic> record,
-  final String label,
-  final List<String> diagnostics,
+  Map<String, dynamic> record,
+  String label,
+  List<String> diagnostics,
 ) {
   const requiredSections = [
     'run',
@@ -293,8 +293,8 @@ void _validateRequiredSections(
 }
 
 Map<String, dynamic> _mapValue(
-  final Map<String, dynamic> map,
-  final String key,
+  Map<String, dynamic> map,
+  String key,
 ) {
   final value = map[key];
   if (value is Map<String, dynamic>) return value;
@@ -302,15 +302,15 @@ Map<String, dynamic> _mapValue(
   return const {};
 }
 
-String _stringValue(final Map<String, dynamic> map, final String key) =>
+String _stringValue(Map<String, dynamic> map, String key) =>
     '${map[key] ?? ''}'.trim();
 
-bool? _boolValue(final Map<String, dynamic> map, final String key) {
+bool? _boolValue(Map<String, dynamic> map, String key) {
   final value = map[key];
   return value is bool ? value : null;
 }
 
-int? _intValue(final Map<String, dynamic> map, final String key) {
+int? _intValue(Map<String, dynamic> map, String key) {
   final value = map[key];
   if (value is int) return value;
   if (value is num) return value.toInt();
@@ -318,14 +318,14 @@ int? _intValue(final Map<String, dynamic> map, final String key) {
 }
 
 List<String> _stringListValue(
-  final Map<String, dynamic> map,
-  final String key,
+  Map<String, dynamic> map,
+  String key,
 ) {
   final value = map[key];
   if (value is! List) return const [];
   return value
       .whereType<Object>()
-      .map((final item) => '$item'.trim())
-      .where((final item) => item.isNotEmpty)
+      .map((item) => '$item'.trim())
+      .where((item) => item.isNotEmpty)
       .toList(growable: false);
 }

@@ -90,15 +90,15 @@ class ValidationReport {
   final bool ok;
 
   List<SkillValidationResult> get failed =>
-      skills.where((final s) => !s.isValid).toList();
+      skills.where((s) => !s.isValid).toList();
 
   Map<String, dynamic> toJson() => {
     'ok': ok,
-    'skills': skills.map((final s) => s.toJson()).toList(),
+    'skills': skills.map((s) => s.toJson()).toList(),
     if (registryWarnings.isNotEmpty) 'registryWarnings': registryWarnings,
     if (groups.isNotEmpty)
       'groups': groups.map(
-        (final key, final value) => MapEntry(key, value.toJson()),
+        (key, value) => MapEntry(key, value.toJson()),
       ),
   };
 }

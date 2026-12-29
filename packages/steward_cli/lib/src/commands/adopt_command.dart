@@ -199,15 +199,15 @@ Skills are installed locally under `.agents/skills/`; view them with `steward li
 
 /// MoE is an architecture critique, not a package-fix preflight.
 /// Only meta/governance repos default it on. Shipping archetypes default off.
-bool moeRequiredForArchitecture(final String archetype) =>
+bool moeRequiredForArchitecture(String archetype) =>
     archetype == 'meta_governance';
 
 String _baselineTemplate({
-  required final String repoId,
-  required final _ArchetypeDetection archetypeDetection,
-  required final String nativeValidation,
-  required final bool ownsInstallableSkills,
-  required final bool moeRequiredForArchitecture,
+  required String repoId,
+  required _ArchetypeDetection archetypeDetection,
+  required String nativeValidation,
+  required bool ownsInstallableSkills,
+  required bool moeRequiredForArchitecture,
 }) =>
     '''
 schema: steward/v1
@@ -283,12 +283,12 @@ provenance:
         .trimLeft();
 
 String _harnessTemplate({
-  required final String repoId,
-  required final _ArchetypeDetection archetypeDetection,
-  required final String nativeValidation,
-  required final bool ownsInstallableSkills,
-  required final bool includeBenchmark,
-  required final bool moeRequiredForArchitecture,
+  required String repoId,
+  required _ArchetypeDetection archetypeDetection,
+  required String nativeValidation,
+  required bool ownsInstallableSkills,
+  required bool includeBenchmark,
+  required bool moeRequiredForArchitecture,
 }) =>
     '''
 schema: steward/v1
@@ -401,8 +401,8 @@ provenance:
         .trimLeft();
 
 String _scenarioTemplate({
-  required final String repoId,
-  required final _GitSourceFacts gitSource,
+  required String repoId,
+  required _GitSourceFacts gitSource,
 }) =>
     '''
 schema: steward/scenario-manifest/v1
@@ -426,7 +426,7 @@ owner: $repoId
 '''
         .trimLeft();
 
-_ArchetypeDetection _detectArchetype(final String root) {
+_ArchetypeDetection _detectArchetype(String root) {
   if (File(p.join(root, 'plugin', 'mcp.json')).existsSync() ||
       File(p.join(root, 'mcp.json')).existsSync()) {
     return const _ArchetypeDetection(
@@ -468,7 +468,7 @@ _ArchetypeDetection _detectArchetype(final String root) {
   );
 }
 
-String _detectNativeValidation(final String root) {
+String _detectNativeValidation(String root) {
   final justfile = _firstExistingFile(root, const ['Justfile', 'justfile']);
   if (justfile != null) {
     final content = justfile.readAsStringSync();
@@ -520,7 +520,7 @@ String _detectNativeValidation(final String root) {
   return _yamlSingleQuoted('blocked: native validation command not detected');
 }
 
-File? _firstExistingFile(final String root, final List<String> names) {
+File? _firstExistingFile(String root, List<String> names) {
   for (final name in names) {
     final file = File(p.join(root, name));
     if (file.existsSync()) return file;
@@ -528,20 +528,20 @@ File? _firstExistingFile(final String root, final List<String> names) {
   return null;
 }
 
-bool _ownsInstallableSkills(final String root) {
+bool _ownsInstallableSkills(String root) {
   if (File(p.join(root, 'skills.sh.json')).existsSync()) return true;
   final skillsDir = Directory(p.join(root, 'skills'));
   if (!skillsDir.existsSync()) return false;
   try {
     return skillsDir.listSync().whereType<Directory>().any(
-      (final entry) => File(p.join(entry.path, 'SKILL.md')).existsSync(),
+      (entry) => File(p.join(entry.path, 'SKILL.md')).existsSync(),
     );
   } on Object catch (_) {
     return false;
   }
 }
 
-Future<_GitSourceFacts?> _gitSourceFacts(final String root) async {
+Future<_GitSourceFacts?> _gitSourceFacts(String root) async {
   final remote = await _gitOutput(root, [
     'config',
     '--get',
@@ -559,8 +559,8 @@ Future<_GitSourceFacts?> _gitSourceFacts(final String root) async {
 }
 
 Future<String?> _gitOutput(
-  final String root,
-  final List<String> arguments,
+  String root,
+  List<String> arguments,
 ) async {
   final result = await Process.run('git', arguments, workingDirectory: root);
   if (result.exitCode != 0) {
@@ -570,20 +570,20 @@ Future<String?> _gitOutput(
   return output.isEmpty ? null : output;
 }
 
-bool _durableGitSource(final String value) {
+bool _durableGitSource(String value) {
   final lower = value.toLowerCase();
   return lower.startsWith('https://') ||
       lower.startsWith('ssh://') ||
       RegExp(r'^[\w.-]+@[\w.-]+:.+/.+').hasMatch(value);
 }
 
-String _yamlSingleQuoted(final String value) =>
+String _yamlSingleQuoted(String value) =>
     "'${value.replaceAll("'", "''")}'";
 
-String _yamlList(final List<String> values) {
+String _yamlList(List<String> values) {
   if (values.isEmpty) return ' []';
   return values
-      .map((final value) => '\n      - ${_yamlSingleQuoted(value)}')
+      .map((value) => '\n      - ${_yamlSingleQuoted(value)}')
       .join();
 }
 

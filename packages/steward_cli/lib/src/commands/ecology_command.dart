@@ -12,8 +12,8 @@ import 'schema_command.dart';
 
 class EcologyCommand extends Command<void> {
   EcologyCommand([
-    final StringSink? outputSink,
-    final Directory? startDirectory,
+    StringSink? outputSink,
+    Directory? startDirectory,
   ]) {
     addSubcommand(EcologySnapshotCommand(outputSink, startDirectory));
     addSubcommand(EcologyRouteCommand(outputSink, startDirectory));
@@ -104,7 +104,7 @@ class EcologyRouteCommand extends Command<void> {
   }
 }
 
-Future<Map<String, dynamic>> ecologySnapshotPayload(final String root) async {
+Future<Map<String, dynamic>> ecologySnapshotPayload(String root) async {
   final configResult = await StewardConfig.loadChecked(root);
   final config = configResult.config;
   final doctor = stewardDoctorPayload(root, configResult);
@@ -124,12 +124,12 @@ Future<Map<String, dynamic>> ecologySnapshotPayload(final String root) async {
     'actions': {
       'declared': config.typedActions.length,
       'quick_eligible': config.typedActions
-          .where((final action) => action.isQuickEligible)
-          .map((final action) => action.id)
+          .where((action) => action.isQuickEligible)
+          .map((action) => action.id)
           .toList(),
       'auto_eligible': config.typedActions
-          .where((final action) => action.isAutoEligible)
-          .map((final action) => action.id)
+          .where((action) => action.isAutoEligible)
+          .map((action) => action.id)
           .toList(),
     },
     'probes': {'declared': config.probes.keys.toList()..sort()},
@@ -139,7 +139,7 @@ Future<Map<String, dynamic>> ecologySnapshotPayload(final String root) async {
     'active_plan_candidates': activePlans,
     'evidence': evidence,
     'diagnostics': configResult.diagnostics
-        .map((final diagnostic) => diagnostic.toJson())
+        .map((diagnostic) => diagnostic.toJson())
         .toList(),
     'non_claims': const [
       'This snapshot is inventory, not a maturity verdict.',
@@ -150,7 +150,7 @@ Future<Map<String, dynamic>> ecologySnapshotPayload(final String root) async {
   };
 }
 
-Future<Map<String, dynamic>> ecologyRoutePayload(final String root) async {
+Future<Map<String, dynamic>> ecologyRoutePayload(String root) async {
   final snapshot = await ecologySnapshotPayload(root);
   final dispositions = _routeDispositions(snapshot);
   final laneCandidates = _dispatchLaneCandidates(dispositions);
@@ -180,7 +180,7 @@ Future<Map<String, dynamic>> ecologyRoutePayload(final String root) async {
 }
 
 List<Map<String, dynamic>> _dispatchLaneCandidates(
-  final List<Map<String, dynamic>> dispositions,
+  List<Map<String, dynamic>> dispositions,
 ) {
   final candidates = <Map<String, dynamic>>[];
   for (final disposition in dispositions) {
@@ -231,7 +231,7 @@ List<Map<String, dynamic>> _dispatchLaneCandidates(
   return candidates;
 }
 
-String _allowedLaneAction(final String disposition) => switch (disposition) {
+String _allowedLaneAction(String disposition) => switch (disposition) {
   'compress' => 'compress',
   'validate' => 'verify',
   'tutor_pain' => 'explore',
@@ -239,12 +239,12 @@ String _allowedLaneAction(final String disposition) => switch (disposition) {
   _ => 'explore',
 };
 
-String _laneRiskClass(final String disposition) => switch (disposition) {
+String _laneRiskClass(String disposition) => switch (disposition) {
   'validate' || 'tutor_pain' => 'medium',
   _ => 'low',
 };
 
-String _nativeGateForLane(final String disposition, final String surface) {
+String _nativeGateForLane(String disposition, String surface) {
   if (surface == 'schema outputs') {
     return 'steward schema check-outputs --json';
   }
@@ -264,7 +264,7 @@ String _nativeGateForLane(final String disposition, final String surface) {
   };
 }
 
-String _slug(final String value) {
+String _slug(String value) {
   final buffer = StringBuffer();
   var lastWasDash = false;
   for (final rune in value.toLowerCase().runes) {
@@ -284,15 +284,15 @@ String _slug(final String value) {
 }
 
 List<Map<String, dynamic>> _routeDispositions(
-  final Map<String, dynamic> snapshot,
+  Map<String, dynamic> snapshot,
 ) {
   final dispositions = <Map<String, dynamic>>[];
 
   void add({
-    required final String disposition,
-    required final String surface,
-    required final String signal,
-    required final String next,
+    required String disposition,
+    required String surface,
+    required String signal,
+    required String next,
   }) {
     dispositions.add({
       'disposition': disposition,
@@ -339,7 +339,7 @@ List<Map<String, dynamic>> _routeDispositions(
   final evidenceFiles = evidence['files'] as List? ?? const [];
   final templateOrPacketCount = evidenceFiles
       .where(
-        (final file) =>
+        (file) =>
             '$file'.contains('template') ||
             '$file'.contains('packet') ||
             '$file'.contains('pdsa'),
@@ -410,7 +410,7 @@ List<Map<String, dynamic>> _routeDispositions(
   return dispositions;
 }
 
-Future<Map<String, dynamic>> _schemaOutputsSnapshot(final String root) async {
+Future<Map<String, dynamic>> _schemaOutputsSnapshot(String root) async {
   try {
     return await checkSchemaOutputsPayload(
       root,
@@ -428,7 +428,7 @@ Future<Map<String, dynamic>> _schemaOutputsSnapshot(final String root) async {
   }
 }
 
-Future<Map<String, dynamic>> _gitSnapshot(final String root) async {
+Future<Map<String, dynamic>> _gitSnapshot(String root) async {
   final snapshot = await gitStatusSnapshot(root);
   if (!snapshot.available) {
     return {
@@ -448,9 +448,9 @@ Future<Map<String, dynamic>> _gitSnapshot(final String root) async {
 }
 
 Map<String, dynamic> _benchmarkSnapshot(
-  final String root,
-  final StewardConfig config,
-  final Map<String, dynamic> git,
+  String root,
+  StewardConfig config,
+  Map<String, dynamic> git,
 ) {
   final declared = <Map<String, dynamic>>[];
   final rawBenchmarks = config.provenance['benchmarks'];
@@ -469,9 +469,9 @@ Map<String, dynamic> _benchmarkSnapshot(
         dir
             .listSync()
             .whereType<File>()
-            .where((final file) => file.path.endsWith('.json'))
+            .where((file) => file.path.endsWith('.json'))
             .toList()
-          ..sort((final a, final b) => a.path.compareTo(b.path));
+          ..sort((a, b) => a.path.compareTo(b.path));
     for (final file in files) {
       summaries.add(_benchmarkSummary(root, file, git));
     }
@@ -490,9 +490,9 @@ Map<String, dynamic> _benchmarkSnapshot(
 }
 
 Map<String, dynamic> _benchmarkSummary(
-  final String root,
-  final File file,
-  final Map<String, dynamic> git,
+  String root,
+  File file,
+  Map<String, dynamic> git,
 ) {
   final relative = p.relative(file.path, from: root).replaceAll(r'\', '/');
   try {
@@ -528,22 +528,22 @@ Map<String, dynamic> _benchmarkSummary(
   };
 }
 
-List<Map<String, dynamic>> _activePlanCandidates(final String root) {
+List<Map<String, dynamic>> _activePlanCandidates(String root) {
   final candidates = <String>['task.md', 'implementation_plan.md'];
 
   final activeDir = Directory(p.join(root, 'docs', 'exec-plans', 'active'));
   if (activeDir.existsSync()) {
     final files = activeDir.listSync().whereType<File>().toList()
-      ..sort((final a, final b) => a.path.compareTo(b.path));
+      ..sort((a, b) => a.path.compareTo(b.path));
     for (final file in files) {
       candidates.add(p.relative(file.path, from: root).replaceAll(r'\', '/'));
     }
   }
 
   return candidates
-      .where((final relative) => File(p.join(root, relative)).existsSync())
+      .where((relative) => File(p.join(root, relative)).existsSync())
       .map(
-        (final relative) => {
+        (relative) => {
           'path': relative,
           'status': 'observed',
           'route': 'extract_then_remove_or_explicitly_archive',
@@ -552,7 +552,7 @@ List<Map<String, dynamic>> _activePlanCandidates(final String root) {
       .toList();
 }
 
-Map<String, dynamic> _evidenceSnapshot(final String root) {
+Map<String, dynamic> _evidenceSnapshot(String root) {
   final evidenceDir = Directory(p.join(root, 'docs', 'evidence'));
   final files = <String>[];
   if (evidenceDir.existsSync()) {
@@ -560,9 +560,9 @@ Map<String, dynamic> _evidenceSnapshot(final String root) {
         evidenceDir
             .listSync()
             .whereType<File>()
-            .where((final file) => file.path.endsWith('.mdx'))
+            .where((file) => file.path.endsWith('.mdx'))
             .toList()
-          ..sort((final a, final b) => a.path.compareTo(b.path));
+          ..sort((a, b) => a.path.compareTo(b.path));
     for (final file in entries) {
       files.add(p.relative(file.path, from: root).replaceAll(r'\', '/'));
     }

@@ -38,7 +38,7 @@ AI agents and humans should collaboratively guide the repository's ethical lifec
 3.  **Enforce as Practice:** Build custom mechanical gates (linters, pre-save validations, clear error logs) that guide builders to remediate violations.
 4.  **Audit & Refine:** Monitor boundary drift and periodically refine the constraints via architectural decision records (ADRs) as project needs shift.
 
-*For related steward ethical boundaries, see [ADR 0020](https://docs.page/arenukvern/skill_steward/decisions/0020-ethical-boundaries-steward-personalities-and-tool-delegation). The elicitation → constraint → gate workflow above is the in-skill digest; a separate applicable-science sibling was never shipped.*
+*For related steward ethical boundaries, see [ADR 0020](https://docs.page/arenukvern/skill_steward/decisions/0020-ethical-boundaries-steward-personalities-and-tool-delegation). For the full elicitation prompts, implicit-value analysis, and virtue → proxy → limit translation matrix, see [applicable-science.md](applicable-science.md) (restored from the former `ethical-stewardship` / applicable-science reference).*
 
 ---
 

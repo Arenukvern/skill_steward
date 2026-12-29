@@ -24,7 +24,7 @@ void main() {
     ).writeAsString(jsonEncode({'skills': []}));
   }
 
-  Future<void> writeStewardYaml(final String content) async {
+  Future<void> writeStewardYaml(String content) async {
     await File(p.join(tempDir.path, 'steward.yaml')).writeAsString(content);
   }
 
@@ -58,7 +58,7 @@ void main() {
     );
 
     final result = await StewardConfig.loadChecked(tempDir.path);
-    final paths = result.diagnostics.map((final diagnostic) => diagnostic.path);
+    final paths = result.diagnostics.map((diagnostic) => diagnostic.path);
 
     expect(result.ok, isFalse);
     expect(paths, contains('actions'));
@@ -77,7 +77,7 @@ void main() {
 
     expect(result.ok, isFalse);
     expect(
-      result.diagnostics.map((final diagnostic) => diagnostic.path),
+      result.diagnostics.map((diagnostic) => diagnostic.path),
       contains('repo.archetype'),
     );
   });
@@ -102,7 +102,7 @@ repo:
 
     expect(result.ok, isFalse);
     expect(
-      result.diagnostics.map((final diagnostic) => diagnostic.path),
+      result.diagnostics.map((diagnostic) => diagnostic.path),
       contains('harness'),
     );
   });
@@ -119,7 +119,7 @@ repo:
 
     expect(result.ok, isFalse);
     expect(
-      result.diagnostics.map((final diagnostic) => diagnostic.message),
+      result.diagnostics.map((diagnostic) => diagnostic.message),
       contains('Probe references unknown action "missing.action".'),
     );
   });
@@ -139,7 +139,7 @@ repo:
     expect(result.ok, isFalse);
     expect(
       result.diagnostics
-          .map((final diagnostic) => diagnostic.message)
+          .map((diagnostic) => diagnostic.message)
           .join('\n'),
       contains('Quick probe action "doctor.local" violates policy'),
     );
@@ -208,7 +208,7 @@ benchmarks:
 
     final result = await StewardConfig.loadChecked(tempDir.path);
     final diagnostics = result.diagnostics
-        .map((final diagnostic) => '${diagnostic.path}: ${diagnostic.message}')
+        .map((diagnostic) => '${diagnostic.path}: ${diagnostic.message}')
         .join('\n');
 
     expect(result.ok, isFalse);

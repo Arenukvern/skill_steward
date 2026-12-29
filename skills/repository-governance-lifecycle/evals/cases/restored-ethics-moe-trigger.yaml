@@ -1,0 +1,27 @@
+id: repository-governance-restored-ethics-moe-trigger
+skill: repository-governance-lifecycle
+routing: should_trigger
+input: "Apply ethics and governance rules plus a Mixture of Experts audit and public story disclosure for an ADR-level conflict."
+rules:
+  - kind: file_exists
+    path: references/evals.md
+  - kind: file_exists
+    path: references/mixture-of-experts.md
+  - kind: file_exists
+    path: references/storytelling-ethics.md
+  - kind: file_exists
+    path: references/applicable-science.md
+  - kind: description_includes_any
+    terms: ["ethics", "governance", "MoE"]
+  - kind: body_includes_any
+    path: SKILL.md
+    terms: ["Mixture of Experts", "Storytelling ethics", "Applicable science"]
+  - kind: body_includes_any
+    path: references/mixture-of-experts.md
+    terms: ["Generational Architecture Skeptic", "lens-status", "disposition"]
+  - kind: body_includes_any
+    path: references/storytelling-ethics.md
+    terms: ["Role ledger", "Creation-ethics gate", "Disclosure", "Application-ethics gate"]
+  - kind: body_includes_any
+    path: references/applicable-science.md
+    terms: ["Elicitation prompts", "System proxy", "Implicit values"]

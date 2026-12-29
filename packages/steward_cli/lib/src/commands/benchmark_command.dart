@@ -104,15 +104,15 @@ class BenchmarkCommand extends Command<void> {
 }
 
 Future<Map<String, dynamic>> benchmarkPayload(
-  final String root,
-  final String scenarioId, {
-  final bool strict = false,
+  String root,
+  String scenarioId, {
+  bool strict = false,
 }) async {
   final configResult = await StewardConfig.loadChecked(root);
   final config = configResult.config;
   final diagnostics = <Map<String, dynamic>>[
     ...configResult.diagnostics.map(
-      (final diagnostic) => {
+      (diagnostic) => {
         'severity': diagnostic.severity,
         'path': diagnostic.path,
         'message': diagnostic.message,
@@ -220,12 +220,12 @@ Future<Map<String, dynamic>> benchmarkPayload(
     'mode': 'cold_start',
     'result': result,
     'steps': executions.length,
-    'actions_run': executions.map((final run) => run['action_id']).toList(),
+    'actions_run': executions.map((run) => run['action_id']).toList(),
     'selection_trace': {
       'safe_first_probe': safeFirstProbe,
       'considered_actions': consideredActions,
       'selected_actions': selectedActions
-          .map((final action) => action.id)
+          .map((action) => action.id)
           .toList(),
       'rejected_actions': rejectedActions,
     },
@@ -251,10 +251,10 @@ Future<Map<String, dynamic>> benchmarkPayload(
 }
 
 Future<_ScenarioManifest?> _findScenario(
-  final String root,
-  final StewardConfig config,
-  final String scenarioId,
-  final List<Map<String, dynamic>> diagnostics,
+  String root,
+  StewardConfig config,
+  String scenarioId,
+  List<Map<String, dynamic>> diagnostics,
 ) async {
   final benchmarks = config.provenance['benchmarks'];
   if (benchmarks is! List) {
@@ -309,12 +309,12 @@ Future<_ScenarioManifest?> _findScenario(
 }
 
 Future<Map<String, dynamic>> _inputDigests(
-  final String root,
-  final _ScenarioManifest scenario,
+  String root,
+  _ScenarioManifest scenario,
 ) async {
   final digests = <String, dynamic>{};
 
-  Future<void> addDigest(final String key, final String? path) async {
+  Future<void> addDigest(String key, String? path) async {
     if (path == null || path.trim().isEmpty) {
       return;
     }
@@ -354,11 +354,11 @@ Future<Map<String, dynamic>> _inputDigests(
 }
 
 Future<_Durability> _durability({
-  required final String root,
-  required final _ScenarioManifest scenario,
-  required final _GitFacts git,
-  required final Map<String, dynamic> inputDigests,
-  required final List<Map<String, dynamic>> diagnostics,
+  required String root,
+  required _ScenarioManifest scenario,
+  required _GitFacts git,
+  required Map<String, dynamic> inputDigests,
+  required List<Map<String, dynamic>> diagnostics,
 }) async {
   final source = scenario.source;
   final declaredCommit = source['commit'] as String?;
@@ -379,7 +379,7 @@ Future<_Durability> _durability({
     );
   }
 
-  Future<void> addPath(final String kind, final String? path) async {
+  Future<void> addPath(String kind, String? path) async {
     if (path == null || path.trim().isEmpty) {
       return;
     }
@@ -450,8 +450,8 @@ Future<_Durability> _durability({
 }
 
 Future<String?> _scenarioManifestSha256(
-  final String root,
-  final _ScenarioManifest scenario,
+  String root,
+  _ScenarioManifest scenario,
 ) async {
   final manifestPath = scenario.manifestPath;
   if (manifestPath == null) {
@@ -469,10 +469,10 @@ Future<String?> _scenarioManifestSha256(
 }
 
 Future<Map<String, dynamic>?> _readScenarioManifest(
-  final String root,
-  final String manifestPath,
-  final String diagnosticPath,
-  final List<Map<String, dynamic>> diagnostics,
+  String root,
+  String manifestPath,
+  String diagnosticPath,
+  List<Map<String, dynamic>> diagnostics,
 ) async {
   try {
     final resolved = resolveUnderRoot(root, manifestPath);
@@ -497,8 +497,8 @@ Future<Map<String, dynamic>?> _readScenarioManifest(
 }
 
 void _validateScenario(
-  final _ScenarioManifest scenario,
-  final List<Map<String, dynamic>> diagnostics,
+  _ScenarioManifest scenario,
+  List<Map<String, dynamic>> diagnostics,
 ) {
   final prefix = 'provenance.benchmarks.${scenario.index}';
   if (scenario.schema != 'steward/scenario-manifest/v1') {
@@ -561,8 +561,8 @@ void _validateScenario(
 }
 
 Map<String, dynamic> _safeFirstProbeDecision(
-  final StewardConfig config,
-  final _ScenarioManifest scenario,
+  StewardConfig config,
+  _ScenarioManifest scenario,
 ) {
   final actionId = scenario.safeFirstProbe;
   final raw = config.actions[actionId];
@@ -598,16 +598,16 @@ Map<String, dynamic> _safeFirstProbeDecision(
   };
 }
 
-List<String> _requiredActions(final _ScenarioManifest scenario) {
+List<String> _requiredActions(_ScenarioManifest scenario) {
   final actions = scenario.raw['required_actions'];
   if (actions is! List) return const [];
   return actions.whereType<String>().toList();
 }
 
 List<Map<String, dynamic>> _artifactSummaries(
-  final String root,
-  final List<Map<String, dynamic>> artifacts,
-  final List<Map<String, dynamic>> diagnostics,
+  String root,
+  List<Map<String, dynamic>> artifacts,
+  List<Map<String, dynamic>> diagnostics,
 ) {
   final summaries = <Map<String, dynamic>>[];
   for (final artifact in artifacts) {
@@ -650,13 +650,13 @@ List<Map<String, dynamic>> _artifactSummaries(
 }
 
 String _benchmarkResult({
-  required final bool configValid,
-  required final String status,
-  required final String durabilityStatus,
-  required final String proofStatus,
-  required final List<Map<String, dynamic>> rejectedActions,
-  required final List<Map<String, dynamic>> executions,
-  required final List<Map<String, dynamic>> artifacts,
+  required bool configValid,
+  required String status,
+  required String durabilityStatus,
+  required String proofStatus,
+  required List<Map<String, dynamic>> rejectedActions,
+  required List<Map<String, dynamic>> executions,
+  required List<Map<String, dynamic>> artifacts,
 }) {
   if (!configValid || status == 'blocked' || status == 'planned') {
     return 'blocked';
@@ -665,9 +665,9 @@ String _benchmarkResult({
   if (proofStatus == 'blocked') return 'blocked';
   if (rejectedActions.isNotEmpty) return 'blocked';
   if (executions.isEmpty) return 'blocked';
-  if (executions.any((final run) => run['status'] != 'passed')) return 'fail';
+  if (executions.any((run) => run['status'] != 'passed')) return 'fail';
   if (artifacts.any(
-    (final artifact) =>
+    (artifact) =>
         artifact['required'] == true && artifact['present'] != true,
   )) {
     return 'fail';
@@ -676,27 +676,27 @@ String _benchmarkResult({
 }
 
 _ProofStatus _proofStatus({
-  required final bool strict,
-  required final _GitFacts git,
-  required final List<StewardAction> selectedActions,
-  required final Map<String, dynamic> inputDigests,
-  required final List<Map<String, dynamic>> diagnostics,
+  required bool strict,
+  required _GitFacts git,
+  required List<StewardAction> selectedActions,
+  required Map<String, dynamic> inputDigests,
+  required List<Map<String, dynamic>> diagnostics,
 }) {
   final warnings = <String>[];
   final blockingPaths = <String>[];
   final broadReadActions = selectedActions
       .where(_hasBroadFsRead)
-      .map((final action) => action.id)
+      .map((action) => action.id)
       .toList();
   final checkedInputPaths = inputDigests.values
       .whereType<Map>()
-      .map((final input) => input['path'])
+      .map((input) => input['path'])
       .whereType<String>()
       .toSet();
 
   if (strict && broadReadActions.isNotEmpty && git.dirtyPaths.isNotEmpty) {
     final undeclaredDirtyPaths = git.dirtyPaths
-        .where((final path) => !checkedInputPaths.contains(path))
+        .where((path) => !checkedInputPaths.contains(path))
         .toList();
     if (undeclaredDirtyPaths.isNotEmpty) {
       blockingPaths.addAll(undeclaredDirtyPaths);
@@ -725,21 +725,21 @@ _ProofStatus _proofStatus({
   );
 }
 
-bool _hasBroadFsRead(final StewardAction action) {
+bool _hasBroadFsRead(StewardAction action) {
   final fsRead = action.effects['fs_read'];
   if (fsRead is! List) return false;
-  return fsRead.any((final entry) {
+  return fsRead.any((entry) {
     final value = '$entry'.trim();
     return value == '.' || value == './' || value == '*' || value == '**';
   });
 }
 
 String _blockedReason(
-  final bool configValid,
-  final String status,
-  final String durabilityStatus,
-  final String proofStatus,
-  final List<Map<String, dynamic>> rejectedActions,
+  bool configValid,
+  String status,
+  String durabilityStatus,
+  String proofStatus,
+  List<Map<String, dynamic>> rejectedActions,
 ) {
   if (!configValid) return 'invalid_config';
   if (status == 'planned') return 'scenario_planned';
@@ -751,14 +751,14 @@ String _blockedReason(
 }
 
 Future<Map<String, dynamic>> _runAction(
-  final String root,
-  final StewardAction action,
+  String root,
+  StewardAction action,
 ) async {
   final argv = action.command['argv'] as List? ?? const [];
   final cwd = action.raw['cwd'] as String? ?? '.';
   final workingDirectory = _resolveCwd(root, cwd);
   if (argv.isEmpty ||
-      argv.any((final item) => item is! String) ||
+      argv.any((item) => item is! String) ||
       workingDirectory == null) {
     return {
       'action_id': action.id,
@@ -812,7 +812,7 @@ Future<Map<String, dynamic>> _runAction(
   }
 }
 
-Map<String, dynamic> _executionSummary(final Map<String, dynamic> execution) {
+Map<String, dynamic> _executionSummary(Map<String, dynamic> execution) {
   final stdout = execution['stdout']?.toString() ?? '';
   final stderr = execution['stderr']?.toString() ?? '';
   return {
@@ -826,7 +826,7 @@ Map<String, dynamic> _executionSummary(final Map<String, dynamic> execution) {
   };
 }
 
-String? _resolveCwd(final String root, final String cwd) {
+String? _resolveCwd(String root, String cwd) {
   try {
     return resolveUnderRoot(root, cwd);
   } on Object {
@@ -834,28 +834,28 @@ String? _resolveCwd(final String root, final String cwd) {
   }
 }
 
-int _timeoutMs(final StewardAction action) {
+int _timeoutMs(StewardAction action) {
   final raw = action.limits['timeout_ms'];
   final declared = raw is int ? raw : 10000;
   if (declared < 1) return 1;
   return declared > 30000 ? 30000 : declared;
 }
 
-int _outputLimit(final StewardAction action) {
+int _outputLimit(StewardAction action) {
   final raw = action.limits['max_output_bytes'];
   final declared = raw is int ? raw : 200000;
   if (declared < 1) return 1;
   return declared > 200000 ? 200000 : declared;
 }
 
-_CappedOutput _capOutput(final String output, final int limit) {
+_CappedOutput _capOutput(String output, int limit) {
   if (output.length <= limit) {
     return _CappedOutput(output, truncated: false);
   }
   return _CappedOutput(output.substring(0, limit), truncated: true);
 }
 
-Future<_GitFacts> _gitFacts(final String root) async {
+Future<_GitFacts> _gitFacts(String root) async {
   try {
     final snapshot = await gitStatusSnapshot(root);
     return _GitFacts(
@@ -868,7 +868,7 @@ Future<_GitFacts> _gitFacts(final String root) async {
   }
 }
 
-Future<String> _runnerVersion(final String root) async {
+Future<String> _runnerVersion(String root) async {
   if (_compiledStewardVersion.trim().isNotEmpty) {
     return 'steward@${_compiledStewardVersion.trim()}';
   }

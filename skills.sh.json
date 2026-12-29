@@ -1,10 +1,63 @@
 {
-  "skills": [
-    "harness-engineering-lifecycle",
-    "multi-agent-handoff",
-    "release-changelog-harness",
-    "repo-quality-system-lifecycle",
-    "repository-governance-lifecycle",
-    "skill-authoring-lifecycle"
-  ]
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Repository stewardship",
+      "description": "Structural governance and quality for apps, libraries, tools, plugins, harnesses, and meta repos.",
+      "skills": [
+        "repo-quality-system-lifecycle",
+        "repository-governance-lifecycle"
+      ]
+    },
+    {
+      "title": "Skill lifecycle and distribution",
+      "description": "Authoring, reviewing, evaluating, and publishing Agent Skills and plugin wiring.",
+      "skills": [
+        "skill-authoring-lifecycle"
+      ]
+    },
+    {
+      "title": "Harness and action contracts",
+      "description": "Agent-first engineering culture: CLI, MCP, typed actions, contracts, and docs as system of record.",
+      "skills": [
+        "harness-engineering-lifecycle"
+      ]
+    },
+    {
+      "title": "Release",
+      "description": "Release legibility, changelog intent, and artifact provenance.",
+      "skills": [
+        "release-changelog-harness"
+      ]
+    },
+    {
+      "title": "Multi-agent",
+      "description": "Patterns for coordinating multiple AI agents on shared work.",
+      "skills": [
+        "multi-agent-handoff"
+      ]
+    }
+  ],
+  "redirects": {
+    "adr-records": "repository-governance-lifecycle",
+    "concept-doc-store": "repository-governance-lifecycle",
+    "create-skill": "skill-authoring-lifecycle",
+    "docs-refresh": "repository-governance-lifecycle",
+    "docs-refresh-lifecycle": "repository-governance-lifecycle",
+    "ethical-stewardship": "repository-governance-lifecycle",
+    "faq-driven-docs": "repository-governance-lifecycle",
+    "harness-engineering-culture": "harness-engineering-lifecycle",
+    "mcp-harness-repo-maintainer": "harness-engineering-lifecycle",
+    "mixture-of-experts": "repository-governance-lifecycle",
+    "north-star-governance": "repository-governance-lifecycle",
+    "plugin-marketplace-setup": "skill-authoring-lifecycle",
+    "repo-brand-identity": "repository-governance-lifecycle",
+    "skill-eval-improve": "skill-authoring-lifecycle",
+    "skill-source-citations": "skill-authoring-lifecycle",
+    "skill-spec-review": "skill-authoring-lifecycle",
+    "steward-continuity-boundary-lifecycle": "repository-governance-lifecycle",
+    "storytelling-ethics-lifecycle": "repository-governance-lifecycle",
+    "vision-alignment-foresight": "repository-governance-lifecycle"
+  }
 }

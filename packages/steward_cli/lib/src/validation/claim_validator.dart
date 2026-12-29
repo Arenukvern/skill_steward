@@ -34,8 +34,8 @@ class ClaimValidator {
   const ClaimValidator();
 
   ClaimCheckResult check({
-    required final String claim,
-    required final String evidenceText,
+    required String claim,
+    required String evidenceText,
   }) {
     final normalizedClaim = claim.trim();
     final text = evidenceText.toLowerCase();
@@ -127,9 +127,9 @@ class ClaimValidator {
 }
 
 void _requireAll(
-  final String text,
-  final List<String> diagnostics,
-  final List<String> requiredTerms,
+  String text,
+  List<String> diagnostics,
+  List<String> requiredTerms,
 ) {
   for (final term in requiredTerms) {
     if (!text.contains(term.toLowerCase())) {

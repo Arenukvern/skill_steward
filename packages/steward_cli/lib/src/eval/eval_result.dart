@@ -11,13 +11,13 @@ class EvalReport {
   Map<String, dynamic> toJson() => {
     'status': ok
         ? 'passed'
-        : results.every((final r) => r.status == 'skipped') &&
+        : results.every((r) => r.status == 'skipped') &&
               results.isNotEmpty
         ? 'skipped'
         : 'failed',
-    'executed_cases': results.fold<int>(0, (final n, final r) => n + r.total),
-    'skipped_skills': results.where((final r) => r.status == 'skipped').length,
-    'results': results.map((final r) => r.toJson()).toList(),
+    'executed_cases': results.fold<int>(0, (n, r) => n + r.total),
+    'skipped_skills': results.where((r) => r.status == 'skipped').length,
+    'results': results.map((r) => r.toJson()).toList(),
     'exitCode': ok ? 0 : 1,
   };
 }

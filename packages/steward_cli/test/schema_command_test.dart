@@ -153,12 +153,12 @@ void main() {
     expect(payload['schema_version'], 'steward.schema.check_outputs.v1');
     expect(payload['valid'], isTrue);
     final checks = (payload['checks'] as List).cast<Map<String, dynamic>>();
-    final ids = checks.map((final check) => check['id']).toList();
-    final schemas = checks.map((final check) => check['schema']).toList();
+    final ids = checks.map((check) => check['id']).toList();
+    final schemas = checks.map((check) => check['schema']).toList();
     expect(ids, containsAll(_publicOutputCheckIds));
     expect(schemas, containsAll(_publicOutputCheckIds));
     for (final id in _publicOutputCheckIds) {
-      expect(ids.where((final value) => value == id), hasLength(1));
+      expect(ids.where((value) => value == id), hasLength(1));
     }
     expect(checks, everyElement(containsPair('valid', true)));
     expect(exitCode, 0);
@@ -170,7 +170,7 @@ void main() {
       final payload = await ecologySnapshotPayload(tempDir.path);
       final checks = ((payload['schema_outputs'] as Map)['checks'] as List)
           .cast<Map<String, dynamic>>();
-      final ids = checks.map((final check) => check['id']).toList();
+      final ids = checks.map((check) => check['id']).toList();
 
       expect(ids, containsAll(['doctor', 'blocked-explain']));
       expect(ids, isNot(contains('dogfood-status')));

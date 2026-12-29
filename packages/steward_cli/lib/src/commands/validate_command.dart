@@ -269,11 +269,11 @@ class _ValidateAllCommand extends Command<void> {
 }
 
 void _writeValidationReport(
-  final ValidationReport report,
-  final bool asJson, {
-  final String? goal,
-  final List<String>? rerun,
-  final bool includeGuidance = true,
+  ValidationReport report,
+  bool asJson, {
+  String? goal,
+  List<String>? rerun,
+  bool includeGuidance = true,
 }) {
   final payload = report.toJson();
   final guidance = outputGuidance(
@@ -318,7 +318,7 @@ void _writeValidationReport(
   );
 }
 
-void _writeGroupDiagnostics(final Map<String, ValidationGroupResult> groups) {
+void _writeGroupDiagnostics(Map<String, ValidationGroupResult> groups) {
   for (final entry in groups.entries) {
     final group = entry.value;
     for (final error in group.errors) {
@@ -330,13 +330,13 @@ void _writeGroupDiagnostics(final Map<String, ValidationGroupResult> groups) {
   }
 }
 
-int _issueCount(final ValidationReport report) {
+int _issueCount(ValidationReport report) {
   if (report.groups.isEmpty) {
     return report.failed.length + report.registryWarnings.length;
   }
   final groupIssues = report.groups.values.fold<int>(
     0,
-    (final total, final group) =>
+    (total, group) =>
         total + group.errors.length + group.warnings.length,
   );
   return report.failed.length + groupIssues;

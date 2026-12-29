@@ -11,8 +11,8 @@ import 'ecology_command.dart';
 
 class DogfoodCommand extends Command<void> {
   DogfoodCommand([
-    final StringSink? outputSink,
-    final Directory? startDirectory,
+    StringSink? outputSink,
+    Directory? startDirectory,
   ]) {
     addSubcommand(DogfoodStatusCommand(outputSink, startDirectory));
   }
@@ -65,7 +65,7 @@ class DogfoodStatusCommand extends Command<void> {
   }
 }
 
-Future<Map<String, dynamic>> dogfoodStatusPayload(final String root) async {
+Future<Map<String, dynamic>> dogfoodStatusPayload(String root) async {
   final ecology = await ecologySnapshotPayload(root);
   final ledger = _currentLedger(root);
   final config = ecology['config'] as Map? ?? const {};
@@ -107,7 +107,7 @@ Future<Map<String, dynamic>> dogfoodStatusPayload(final String root) async {
   };
 }
 
-Map<String, dynamic> _currentLedger(final String root) {
+Map<String, dynamic> _currentLedger(String root) {
   final file = File(
     p.join(root, 'docs', 'evidence', 'current-dogfood-status.mdx'),
   );
@@ -127,7 +127,7 @@ Map<String, dynamic> _currentLedger(final String root) {
   };
 }
 
-Map<String, dynamic> _frontmatter(final String content) {
+Map<String, dynamic> _frontmatter(String content) {
   final match = RegExp(r'^---\r?\n([\s\S]*?)\r?\n---').firstMatch(content);
   if (match == null) return {};
 
@@ -142,8 +142,8 @@ Map<String, dynamic> _frontmatter(final String content) {
 }
 
 List<String> _nextActions(
-  final Map<String, dynamic> ecology,
-  final Map<String, dynamic> ledger,
+  Map<String, dynamic> ecology,
+  Map<String, dynamic> ledger,
 ) {
   final actions = <String>[];
   if (ledger['present'] != true) {

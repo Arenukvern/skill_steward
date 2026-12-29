@@ -42,7 +42,7 @@ const _knownSpdxIds = {
 /// - original Node validateName
 /// - evals/fixtures/validate/bad-name-mismatch/SKILL.md
 /// - evals/fixtures/validate/invalid-name-format/SKILL.md
-List<String> validateName(final String? name, final String dirName) {
+List<String> validateName(String? name, String dirName) {
   final errors = <String>[];
 
   if (name == null || name.isEmpty) {
@@ -75,7 +75,7 @@ List<String> validateName(final String? name, final String dirName) {
 /// References:
 /// - original Node validateDescription
 /// - evals/fixtures/validate/good-skill/SKILL.md (valid example)
-List<String> validateDescription(final String? description) {
+List<String> validateDescription(String? description) {
   final errors = <String>[];
 
   if (description == null || description.isEmpty) {
@@ -109,7 +109,7 @@ List<String> validateDescription(final String? description) {
 /// - skills/skill-authoring-lifecycle/SKILL.md
 /// - skills/repository-governance-lifecycle/references/charter-and-ethics.md
 ///   (Artisan Credit & Craftsmanship)
-List<String> validateLicense(final String? license) {
+List<String> validateLicense(String? license) {
   final warnings = <String>[];
 
   if (license == null || license.isEmpty) {
@@ -132,7 +132,7 @@ List<String> validateLicense(final String? license) {
 }
 
 /// Validates the `type` field if present.
-List<String> validateType(final String? type) {
+List<String> validateType(String? type) {
   final errors = <String>[];
   if (type != null &&
       type.isNotEmpty &&
@@ -158,9 +158,9 @@ List<String> validateType(final String? type) {
 /// See evals/fixtures/validate/* for all exercising cases (has-readme, missing-sources,
 /// too-long-body, missing-frontmatter, etc.).
 Future<({List<String> errors, List<String> warnings})> validateSkillStructure(
-  final String skillPath,
-  final String dirName, {
-  final ParsedFrontmatter? preParsed,
+  String skillPath,
+  String dirName, {
+  ParsedFrontmatter? preParsed,
 }) async {
   final warnings = <String>[];
   final errors = <String>[];

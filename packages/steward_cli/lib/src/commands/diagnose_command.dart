@@ -48,15 +48,15 @@ class DiagnoseCommand extends Command<void> {
 }
 
 Future<Map<String, dynamic>> diagnosePayload(
-  final String root,
-  final String observationPath,
+  String root,
+  String observationPath,
 ) async {
   final configResult = await StewardConfig.loadChecked(root);
   final config = configResult.config;
   final observation = await _readObservation(root, observationPath);
   final diagnostics = <Map<String, dynamic>>[
     ...configResult.diagnostics.map(
-      (final diagnostic) => {
+      (diagnostic) => {
         'severity': diagnostic.severity,
         'path': diagnostic.path,
         'message': diagnostic.message,
@@ -66,7 +66,7 @@ Future<Map<String, dynamic>> diagnosePayload(
   final cases = _diagnosticCases(config.diagnostics, diagnostics);
   final promotedCases = cases
       .where(
-        (final diagnosticCase) =>
+        (diagnosticCase) =>
             diagnosticCase.status == 'promoted_diagnostic',
       )
       .toList();
@@ -87,7 +87,7 @@ Future<Map<String, dynamic>> diagnosePayload(
     }
   }
 
-  matches.sort((final a, final b) {
+  matches.sort((a, b) {
     final confidence = b.confidence.compareTo(a.confidence);
     if (confidence != 0) return confidence;
     return a.diagnosticId.compareTo(b.diagnosticId);
@@ -145,7 +145,7 @@ Future<Map<String, dynamic>> diagnosePayload(
     'diagnosis': best.diagnosis,
     'confidence': best.confidence,
     'known_cases': promotedCases.length,
-    'matches': matches.map((final match) => match.summary).toList(),
+    'matches': matches.map((match) => match.summary).toList(),
     'next_probes': best.linkedActions,
     'capture': null,
     'diagnostics': diagnostics,
@@ -153,14 +153,14 @@ Future<Map<String, dynamic>> diagnosePayload(
 }
 
 Map<String, dynamic> _unknownCasePayload(
-  final String root,
-  final StewardConfig config,
-  final Map<String, dynamic> observation,
-  final String relativeObservationPath,
-  final String observationDigest,
-  final int knownCases,
-  final List<Map<String, dynamic>> diagnostics, {
-  final List<_DiagnosticMatch> matches = const [],
+  String root,
+  StewardConfig config,
+  Map<String, dynamic> observation,
+  String relativeObservationPath,
+  String observationDigest,
+  int knownCases,
+  List<Map<String, dynamic>> diagnostics, {
+  List<_DiagnosticMatch> matches = const [],
 }) {
   final recommendedId = _recommendedUnknownCaseId(observation);
   final basePath =
@@ -177,7 +177,7 @@ Map<String, dynamic> _unknownCasePayload(
     'diagnosis': null,
     'confidence': 0,
     'known_cases': knownCases,
-    'matches': matches.map((final match) => match.summary).toList(),
+    'matches': matches.map((match) => match.summary).toList(),
     'next_probes': _nextProbeActions(config),
     'capture': {
       'recommended': true,
@@ -194,9 +194,9 @@ Map<String, dynamic> _unknownCasePayload(
 }
 
 Map<String, dynamic> _observationSummary(
-  final Map<String, dynamic> observation,
-  final String path,
-  final String digest,
+  Map<String, dynamic> observation,
+  String path,
+  String digest,
 ) {
   final summary = Map<String, dynamic>.from(
     observation['summary'] as Map? ?? const {},
@@ -216,8 +216,8 @@ Map<String, dynamic> _observationSummary(
 }
 
 List<_DiagnosticCase> _diagnosticCases(
-  final Map<String, dynamic> diagnostics,
-  final List<Map<String, dynamic>> resultDiagnostics,
+  Map<String, dynamic> diagnostics,
+  List<Map<String, dynamic>> resultDiagnostics,
 ) {
   final rawCases = diagnostics['cases'];
   if (rawCases == null) {
@@ -250,12 +250,12 @@ List<_DiagnosticCase> _diagnosticCases(
 }
 
 _DiagnosticMatch _matchPromotedDiagnostic(
-  final _DiagnosticCase diagnosticCase,
-  final Map<String, dynamic> observation,
-  final Set<String> actionIds,
+  _DiagnosticCase diagnosticCase,
+  Map<String, dynamic> observation,
+  Set<String> actionIds,
 ) {
   final diagnostics = <Map<String, dynamic>>[];
-  void addDiagnostic(final String path, final String message) {
+  void addDiagnostic(String path, String message) {
     diagnostics.add({'severity': 'error', 'path': path, 'message': message});
   }
 
@@ -329,13 +329,13 @@ _DiagnosticMatch _matchPromotedDiagnostic(
 }
 
 void _validatePromotedDiagnostic(
-  final _DiagnosticCase diagnosticCase,
-  final Set<String> actionIds,
-  final void Function(String path, String message) addDiagnostic,
+  _DiagnosticCase diagnosticCase,
+  Set<String> actionIds,
+  void Function(String path, String message) addDiagnostic,
 ) {
   final prefix = 'diagnostics.cases.${diagnosticCase.id}';
   final raw = diagnosticCase.raw;
-  void requireString(final String key) {
+  void requireString(String key) {
     if ('${raw[key] ?? ''}'.trim().isEmpty) {
       addDiagnostic('$prefix.$key', '$key is required.');
     }
@@ -397,8 +397,8 @@ void _validatePromotedDiagnostic(
 }
 
 _PredicateResult _predicateMatches(
-  final Map<String, dynamic> predicate,
-  final Map<String, dynamic> observation,
+  Map<String, dynamic> predicate,
+  Map<String, dynamic> observation,
 ) {
   final kind = predicate['kind'] as String? ?? '';
   final summary = Map<String, dynamic>.from(
@@ -451,9 +451,9 @@ _PredicateResult _predicateMatches(
 }
 
 _PredicateResult _containsPredicate(
-  final String kind,
-  final Object? source,
-  final Object? value,
+  String kind,
+  Object? source,
+  Object? value,
 ) {
   final needle = value?.toString() ?? '';
   final haystack = source?.toString() ?? '';
@@ -464,17 +464,17 @@ _PredicateResult _containsPredicate(
 }
 
 _PredicateResult _equalsPredicate(
-  final String kind,
-  final Object? source,
-  final Object? value,
+  String kind,
+  Object? source,
+  Object? value,
 ) => _PredicateResult(
   matched: source == value,
   summary: {'kind': kind, 'value': value},
 );
 
 Future<Map<String, dynamic>> _readObservation(
-  final String root,
-  final String observationPath,
+  String root,
+  String observationPath,
 ) async {
   final resolved = resolveUnderRoot(root, observationPath);
   final raw = await File(resolved).readAsString();
@@ -487,12 +487,12 @@ Future<Map<String, dynamic>> _readObservation(
   return Map<String, dynamic>.from(data);
 }
 
-List<String> _nextProbeActions(final StewardConfig config) {
+List<String> _nextProbeActions(StewardConfig config) {
   final quick = config.probes['quick'];
   if (quick is Map) {
     final actions = quick['actions'];
     if (actions is List) {
-      return actions.whereType<String>().where((final id) {
+      return actions.whereType<String>().where((id) {
         final raw = config.actions[id];
         if (raw is! Map) return false;
         final action = StewardAction.fromMap(
@@ -506,7 +506,7 @@ List<String> _nextProbeActions(final StewardConfig config) {
   return const [];
 }
 
-String _recommendedUnknownCaseId(final Map<String, dynamic> observation) {
+String _recommendedUnknownCaseId(Map<String, dynamic> observation) {
   final id = '${observation['id'] ?? 'observation'}'
       .replaceAll(RegExp('[^a-zA-Z0-9._-]+'), '-')
       .toLowerCase();
@@ -528,8 +528,8 @@ class _DiagnosticCase {
       (raw['linked_actions'] as List? ?? const []).whereType<String>().toList();
 
   Map<String, dynamic> toDiagnosis(
-    final double confidence,
-    final List<Map<String, dynamic>> matchedPredicates,
+    double confidence,
+    List<Map<String, dynamic>> matchedPredicates,
   ) => {
     'diagnostic_id': raw['diagnostic_id'] ?? id,
     'status': status,
@@ -554,10 +554,10 @@ class _DiagnosticMatch {
   });
 
   factory _DiagnosticMatch.yes(
-    final _DiagnosticCase diagnosticCase,
-    final List<Map<String, dynamic>> diagnostics, {
-    required final double confidence,
-    required final List<Map<String, dynamic>> matchedPredicates,
+    _DiagnosticCase diagnosticCase,
+    List<Map<String, dynamic>> diagnostics, {
+    required double confidence,
+    required List<Map<String, dynamic>> matchedPredicates,
   }) => _DiagnosticMatch._(
     diagnosticCase: diagnosticCase,
     diagnostics: diagnostics,
@@ -567,8 +567,8 @@ class _DiagnosticMatch {
   );
 
   factory _DiagnosticMatch.no(
-    final _DiagnosticCase diagnosticCase,
-    final List<Map<String, dynamic>> diagnostics,
+    _DiagnosticCase diagnosticCase,
+    List<Map<String, dynamic>> diagnostics,
   ) => _DiagnosticMatch._(
     diagnosticCase: diagnosticCase,
     diagnostics: diagnostics,
@@ -605,7 +605,7 @@ class _PredicateResult {
     this.unsupported,
   });
 
-  factory _PredicateResult.unsupported(final String message) =>
+  factory _PredicateResult.unsupported(String message) =>
       _PredicateResult(matched: false, summary: const {}, unsupported: message);
 
   final bool matched;

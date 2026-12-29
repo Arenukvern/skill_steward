@@ -4,7 +4,7 @@ import 'dart:io';
 import 'contracts/output_guidance_contract.dart';
 import 'path_safety.dart';
 
-void validateGuidanceGoal(final String? goal) {
+void validateGuidanceGoal(String? goal) {
   if (goal != null && utf8.encode(goal).length > 2048) {
     throw ArgumentError(
       'Original goal exceeds 2048 UTF-8 bytes; supply a shorter explicit goal. It was not truncated.',
@@ -14,11 +14,11 @@ void validateGuidanceGoal(final String? goal) {
 
 /// Advisory projection of observed results. It never runs actions or grants rights.
 Map<String, dynamic> outputGuidance(
-  final String root,
-  final Map<String, dynamic> result, {
-  final String? goal,
-  final List<String>? rerun,
-  final String? verifiedActionId,
+  String root,
+  Map<String, dynamic> result, {
+  String? goal,
+  List<String>? rerun,
+  String? verifiedActionId,
 }) {
   validateGuidanceGoal(goal);
   final status =
@@ -185,8 +185,8 @@ Map<String, dynamic> outputGuidance(
 
 /// Text projection stays short; full alternatives and typed argv remain in JSON.
 void writeOutputGuidance(
-  final StringSink sink,
-  final Map<String, dynamic> guidance,
+  StringSink sink,
+  Map<String, dynamic> guidance,
 ) {
   sink
     ..writeln('- next: ${guidance['next_step']}')
@@ -195,9 +195,9 @@ void writeOutputGuidance(
 
 /// An explicit prompt, not an instruction appended to every result.
 Map<String, dynamic> resultExplanationPrompt(
-  final String root,
-  final Map<String, dynamic> result, {
-  final String? goal,
+  String root,
+  Map<String, dynamic> result, {
+  String? goal,
 }) {
   final guidance = outputGuidance(root, result, goal: goal);
   final evidence = jsonEncode({
@@ -238,9 +238,9 @@ const guidanceMeasurementMethod =
     'A matched passed native task supports only that recorded scope. Use independent held-out review for claims about intent fidelity or general usefulness.';
 
 Map<String, dynamic> stewardPromptPayload(
-  final String root,
-  final String name,
-  final Map<String, dynamic> arguments,
+  String root,
+  String name,
+  Map<String, dynamic> arguments,
 ) {
   if (name == 'explain-result') {
     final raw = arguments['result'];

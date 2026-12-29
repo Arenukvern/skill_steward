@@ -31,7 +31,7 @@ void main() {
       final stdout = process.stdout
           .transform(utf8.decoder)
           .transform(const LineSplitter())
-          .listen((final line) {
+          .listen((line) {
             final decoded = jsonDecode(line) as Map<String, dynamic>;
             final id = decoded['id'];
             if (id is int && replies[id] != null) {
@@ -40,8 +40,8 @@ void main() {
           });
       var nextId = 0;
       Future<Map<String, dynamic>> call(
-        final String method,
-        final Map<String, dynamic> params,
+        String method,
+        Map<String, dynamic> params,
       ) async {
         final id = ++nextId;
         final pending = Completer<Map<String, dynamic>>();
@@ -72,11 +72,11 @@ void main() {
         final menu = await call('tools/list', {});
         final tools = (menu['tools'] as List).cast<Map<String, dynamic>>();
         expect(
-          tools.map((final t) => t['name']),
+          tools.map((t) => t['name']),
           contains('steward_explain_result'),
         );
         expect(
-          tools.map((final t) => t['name']),
+          tools.map((t) => t['name']),
           isNot(contains('steward_run_pipeline')),
         );
         final doctor = await call('tools/call', {'name': 'steward_doctor'});

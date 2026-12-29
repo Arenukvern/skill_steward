@@ -26,7 +26,7 @@ Skill Steward procedures assume three portable lenses. If you only have this ski
 **Install-world rule:** never rely on checkout-relative docs paths alone — they only work inside a skill_steward checkout. Prefer the shipped digests and absolute docs.page URLs. Every relative link in this package resolves inside the copied skill directory, so it works in any repo.
 **Capability ladder:** native gate (this repo's own validation command) -> optional Steward CLI/MCP -> named refusal. This skill completes its loop without the CLI; see [work discipline](references/work-discipline.md).
 
-Other shipped concepts: [evidence ladder](references/evidence-ladder.md), [evidence artifacts](references/evidence-artifacts.md), [docs lattice](references/doc-lattice.md), [North Star rules](references/north-star-rules.md), [charter and ethics](references/charter-and-ethics.md).
+Other shipped concepts: [evidence ladder](references/evidence-ladder.md), [evidence artifacts](references/evidence-artifacts.md), [docs lattice](references/doc-lattice.md), [North Star rules](references/north-star-rules.md), [charter and ethics](references/charter-and-ethics.md), [applicable science](references/applicable-science.md), [mixture of experts](references/mixture-of-experts.md), [storytelling ethics](references/storytelling-ethics.md).
 
 These lenses are not a new doctrine skill (see [DESIGN_FAQ](https://docs.page/arenukvern/skill_steward/DESIGN_FAQ)). This skill *applies* them; the digests *teach* them when the docs tree is not present.
 
@@ -38,12 +38,13 @@ Ordinary work: [work discipline](references/work-discipline.md). Do not restate 
 
 ## Absorbed procedures
 
-These skills are superseded. Do not load them for new work.
+The former standalone skills now live as references inside this skill; this repo keeps the six-skill surface. Load the reference when its procedure applies.
 
-- **Mixture of Experts** — ADR-level `amends` / `conflicts` only. Define Expert Personas, keep an Integration contract, and label a missing_lens. Include a Generational Architecture Skeptic and Evidence / Validation QA when the change claims architecture or proof. Not a preflight for ordinary fixes.
+- **[Mixture of Experts](references/mixture-of-experts.md)** — ADR-level `amends` / `conflicts` only. Define Expert Personas, keep an Integration contract, and label a `missing_lens`. Include a Generational Architecture Skeptic and Evidence / Validation QA when the change claims architecture or proof. Not a preflight for ordinary fixes.
 - **Vision alignment** — when the direction itself is uncertain, name the falsifier before writing another plan.
 - **Continuity boundaries** — status claims still need a mode, a handoff, and non-claims. A handoff does not create an owner.
-- **Docs refresh and public stories** — compress the living doc or disclose generated story material inside this loop. Do not open a parallel docs or storytelling queue.
+- **[Storytelling ethics](references/storytelling-ethics.md)** — public stories need the role ledger, creation/application ethics gates, and a disclosure block. Docs refresh belongs in [docs lattice](references/doc-lattice.md); do not open a parallel docs or storytelling queue.
+- **[Applicable science](references/applicable-science.md)** — elicitation prompts, implicit-value analysis, and the virtue → proxy → limit translation matrix behind [charter and ethics](references/charter-and-ethics.md).
 
 ## The Governance Loop
 

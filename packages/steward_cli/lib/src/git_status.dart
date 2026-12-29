@@ -26,8 +26,8 @@ class GitStatusSnapshot {
 }
 
 Future<GitPathStatus> gitPathStatus(
-  final String root,
-  final String path,
+  String root,
+  String path,
 ) async {
   final result = await Process.run('git', [
     '--no-optional-locks',
@@ -48,7 +48,7 @@ Future<GitPathStatus> gitPathStatus(
   return GitPathStatus(code: entries.first.status, clean: false);
 }
 
-Future<GitStatusSnapshot> gitStatusSnapshot(final String root) async {
+Future<GitStatusSnapshot> gitStatusSnapshot(String root) async {
   final status = await Process.run('git', [
     '--no-optional-locks',
     'status',
@@ -83,24 +83,24 @@ Future<GitStatusSnapshot> gitStatusSnapshot(final String root) async {
       ? shortStatus.stdout
             .toString()
             .split('\n')
-            .where((final line) => line.trim().isNotEmpty)
+            .where((line) => line.trim().isNotEmpty)
             .toList()
-      : entries.map((final entry) => '${entry.status} ${entry.path}').toList();
+      : entries.map((entry) => '${entry.status} ${entry.path}').toList();
 
   return GitStatusSnapshot(
     commit: head.exitCode == 0 ? head.stdout.toString().trim() : null,
     dirty: entries.isNotEmpty,
-    dirtyPaths: entries.map((final entry) => entry.path).toList(),
+    dirtyPaths: entries.map((entry) => entry.path).toList(),
     entries: shortEntries,
     available: true,
     diagnostics: const [],
   );
 }
 
-List<_PorcelainEntry> _porcelainZEntries(final String porcelain) {
+List<_PorcelainEntry> _porcelainZEntries(String porcelain) {
   final fields = porcelain
       .split('\x00')
-      .where((final field) => field.isNotEmpty)
+      .where((field) => field.isNotEmpty)
       .toList();
   final entries = <_PorcelainEntry>[];
   for (var index = 0; index < fields.length; index++) {

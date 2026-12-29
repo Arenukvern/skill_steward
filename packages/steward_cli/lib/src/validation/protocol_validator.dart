@@ -64,7 +64,7 @@ const _forbiddenPrivateMaterial = [
 class ProtocolValidator {
   const ProtocolValidator();
 
-  List<String> validateModeEvent(final Map<String, dynamic> event) {
+  List<String> validateModeEvent(Map<String, dynamic> event) {
     final diagnostics = <String>[];
 
     _rejectUnknownFields(event, _modeEventFields, 'mode event', diagnostics);
@@ -96,7 +96,7 @@ class ProtocolValidator {
     return diagnostics;
   }
 
-  List<String> validateSelfModel(final Map<String, dynamic> selfModel) {
+  List<String> validateSelfModel(Map<String, dynamic> selfModel) {
     final diagnostics = <String>[];
 
     _rejectUnknownFields(
@@ -152,7 +152,7 @@ class ProtocolValidator {
     return diagnostics;
   }
 
-  List<String> validateNoRawPrivateMaterial(final String text) {
+  List<String> validateNoRawPrivateMaterial(String text) {
     final diagnostics = <String>[];
     final lowerText = text.toLowerCase();
     for (final marker in _forbiddenPrivateMaterial) {
@@ -165,10 +165,10 @@ class ProtocolValidator {
 }
 
 void _rejectUnknownFields(
-  final Map<String, dynamic> object,
-  final Set<String> allowed,
-  final String label,
-  final List<String> diagnostics,
+  Map<String, dynamic> object,
+  Set<String> allowed,
+  String label,
+  List<String> diagnostics,
 ) {
   for (final key in object.keys) {
     if (!allowed.contains(key)) {
@@ -178,8 +178,8 @@ void _rejectUnknownFields(
 }
 
 void _validateModeStatusInvariants(
-  final Map<String, dynamic> event,
-  final List<String> diagnostics,
+  Map<String, dynamic> event,
+  List<String> diagnostics,
 ) {
   final mode = event['mode'];
   final status = event['status'];
@@ -201,8 +201,8 @@ void _validateModeStatusInvariants(
 }
 
 void _validateProvenStewardValidation(
-  final Map<String, dynamic> validation,
-  final List<String> diagnostics,
+  Map<String, dynamic> validation,
+  List<String> diagnostics,
 ) {
   const allowedValidationFields = {
     'tasks',
@@ -265,10 +265,10 @@ void _validateProvenStewardValidation(
 }
 
 void _requireExactString(
-  final Map<String, dynamic> object,
-  final String field,
-  final String expected,
-  final List<String> diagnostics,
+  Map<String, dynamic> object,
+  String field,
+  String expected,
+  List<String> diagnostics,
 ) {
   if (object[field] != expected) {
     diagnostics.add('$field must be "$expected".');
@@ -276,10 +276,10 @@ void _requireExactString(
 }
 
 void _requireNonEmptyString(
-  final Map<String, dynamic> object,
-  final String field,
-  final List<String> diagnostics, {
-  final String? path,
+  Map<String, dynamic> object,
+  String field,
+  List<String> diagnostics, {
+  String? path,
 }) {
   final value = object[field];
   if (value is! String || value.trim().isEmpty) {
@@ -288,9 +288,9 @@ void _requireNonEmptyString(
 }
 
 void _requireStringIfPresent(
-  final Map<String, dynamic> object,
-  final String field,
-  final List<String> diagnostics,
+  Map<String, dynamic> object,
+  String field,
+  List<String> diagnostics,
 ) {
   if (object[field] is! String) {
     diagnostics.add('$field must be a string when present.');
@@ -298,10 +298,10 @@ void _requireStringIfPresent(
 }
 
 void _requireEnumString(
-  final Map<String, dynamic> object,
-  final String field,
-  final Set<String> allowed,
-  final List<String> diagnostics,
+  Map<String, dynamic> object,
+  String field,
+  Set<String> allowed,
+  List<String> diagnostics,
 ) {
   final value = object[field];
   if (value is! String || !allowed.contains(value)) {
@@ -310,11 +310,11 @@ void _requireEnumString(
 }
 
 void _requireStringList(
-  final Map<String, dynamic> object,
-  final String field,
-  final List<String> diagnostics, {
-  final int minItems = 0,
-  final String? path,
+  Map<String, dynamic> object,
+  String field,
+  List<String> diagnostics, {
+  int minItems = 0,
+  String? path,
 }) {
   final value = object[field];
   final label = path ?? field;
@@ -333,11 +333,11 @@ void _requireStringList(
 }
 
 void _requireObjectList(
-  final Map<String, dynamic> object,
-  final String field,
-  final List<String> diagnostics, {
-  required final String path,
-  final int minItems = 0,
+  Map<String, dynamic> object,
+  String field,
+  List<String> diagnostics, {
+  required String path,
+  int minItems = 0,
 }) {
   final value = object[field];
   if (value is! List) {

@@ -1,0 +1,17 @@
+id: harness-engineering-mcp-production-trigger
+skill: harness-engineering-lifecycle
+routing: should_trigger
+input: "Review MCP integration and producer-consumer harness practices for a remote server."
+rules:
+  - kind: file_exists
+    path: references/evals.md
+  - kind: file_exists
+    path: references/mcp-production-practices.md
+  - kind: description_includes_any
+    terms: ["integration", "producer-consumer", "harness"]
+  - kind: body_includes_any
+    path: SKILL.md
+    terms: ["mcp-production-practices.md", "MCP production practices"]
+  - kind: body_includes_any
+    path: references/mcp-production-practices.md
+    terms: ["Streamable HTTP", "Token passthrough", "Non-claims"]

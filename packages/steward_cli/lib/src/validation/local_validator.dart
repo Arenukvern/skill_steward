@@ -10,7 +10,7 @@ import 'validation_result.dart';
 ///
 /// Ensures all skills declared in `skills.json` are present under `.agents/skills/`
 /// and conform to the standards. Emits warnings for undeclared local skills.
-Future<ValidationReport> validateLocalSkills(final String projectRoot) async {
+Future<ValidationReport> validateLocalSkills(String projectRoot) async {
   final skillsJsonFile = File(p.join(projectRoot, 'skills.json'));
   if (!skillsJsonFile.existsSync()) {
     return const ValidationReport(
@@ -123,9 +123,9 @@ Future<ValidationReport> validateLocalSkills(final String projectRoot) async {
     if (config.configPath != null) {
       registryWarnings.addAll(
         configResult.diagnostics
-            .where((final diagnostic) => diagnostic.isError)
+            .where((diagnostic) => diagnostic.isError)
             .map(
-              (final diagnostic) => '${diagnostic.path}: ${diagnostic.message}',
+              (diagnostic) => '${diagnostic.path}: ${diagnostic.message}',
             ),
       );
     }
@@ -135,7 +135,7 @@ Future<ValidationReport> validateLocalSkills(final String projectRoot) async {
     }
   } on Object catch (_) {}
 
-  final failedCount = results.where((final r) => !r.isValid).length;
+  final failedCount = results.where((r) => !r.isValid).length;
   final ok = failedCount == 0 && registryWarnings.isEmpty;
 
   return ValidationReport(

@@ -93,7 +93,7 @@ void main() {
         }
 
         final exists = candidatePaths.any(
-          (final path) => File(path).existsSync(),
+          (path) => File(path).existsSync(),
         );
         expect(
           exists,
@@ -112,11 +112,11 @@ void main() {
       expect(sidebar, isNotNull);
 
       final startHere = sidebar!.whereType<Map<String, dynamic>>().firstWhere(
-        (final group) => group['group'] == 'Start Here',
+        (group) => group['group'] == 'Start Here',
       );
       final hrefs = (startHere['pages'] as List)
           .whereType<Map>()
-          .map((final page) => page['href'])
+          .map((page) => page['href'])
           .whereType<String>()
           .toList();
 
@@ -130,7 +130,7 @@ void main() {
       }
 
       final firstEvidence = hrefs.indexWhere(
-        (final href) => href.startsWith('/evidence/'),
+        (href) => href.startsWith('/evidence/'),
       );
       expect(firstEvidence, greaterThanOrEqualTo(0));
 
@@ -173,13 +173,13 @@ void main() {
       expect(sidebar, isNotNull);
 
       final startHere = sidebar!.whereType<Map<String, dynamic>>().firstWhere(
-        (final group) => group['group'] == 'Start Here',
+        (group) => group['group'] == 'Start Here',
       );
       final pages = (startHere['pages'] as List).whereType<Map>().toList();
       final evidenceHrefs = pages
-          .map((final page) => page['href'])
+          .map((page) => page['href'])
           .whereType<String>()
-          .where((final href) => href.startsWith('/evidence/'))
+          .where((href) => href.startsWith('/evidence/'))
           .toList();
 
       expect(
@@ -202,10 +202,10 @@ void main() {
 
       final pages = sidebar!
           .whereType<Map<String, dynamic>>()
-          .expand((final group) => (group['pages'] as List?) ?? const [])
+          .expand((group) => (group['pages'] as List?) ?? const [])
           .whereType<Map<String, dynamic>>();
       final adoptionTemplate = pages.firstWhere(
-        (final page) => page['href'] == '/evidence/archive/adoption-run-v2-template',
+        (page) => page['href'] == '/evidence/archive/adoption-run-v2-template',
       );
 
       expect(adoptionTemplate['title'], contains('reference'));
@@ -283,11 +283,11 @@ void main() {
       expect(sidebar, isNotNull);
       final pages = sidebar!
           .whereType<Map<String, dynamic>>()
-          .expand((final group) => (group['pages'] as List?) ?? const [])
+          .expand((group) => (group['pages'] as List?) ?? const [])
           .whereType<Map<String, dynamic>>();
       expect(
         pages.any(
-          (final page) =>
+          (page) =>
               page['href'] == '/evidence/archive/current-dogfood-reproducibility',
         ),
         isTrue,
@@ -369,7 +369,7 @@ void main() {
         isEmpty,
         reason:
             'The following ADR files are present on disk but not referenced in docs.json sidebar: '
-            '${missingAdrs.map((final path) => p.relative(path, from: repoRoot)).toList()}',
+            '${missingAdrs.map((path) => p.relative(path, from: repoRoot)).toList()}',
       );
     });
 
@@ -382,7 +382,7 @@ void main() {
             .listSync(recursive: true)
             .whereType<File>()
             .where(
-              (final file) =>
+              (file) =>
                   file.path.endsWith('.md') || file.path.endsWith('.mdx'),
             );
         filesToCheck.addAll(docFiles);
@@ -510,7 +510,7 @@ void main() {
 }
 
 /// Helper that checks if a file exists when common markdown extensions/index files are appended.
-bool _checkFileWithSuffixes(final File file) {
+bool _checkFileWithSuffixes(File file) {
   final path = file.path;
   final suffixes = ['.mdx', '.md', '/index.mdx', '/index.md'];
   for (final suffix in suffixes) {

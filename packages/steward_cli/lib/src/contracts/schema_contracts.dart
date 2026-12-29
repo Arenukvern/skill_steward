@@ -22,7 +22,7 @@ class SchemaValidatePayload {
     this.schemaVersion = 'steward.schema.validate.v1',
   });
 
-  factory SchemaValidatePayload.fromJson(final Map<String, dynamic> json) =>
+  factory SchemaValidatePayload.fromJson(Map<String, dynamic> json) =>
       _$SchemaValidatePayloadFromJson(json);
 
   static const generatedSchema = _$SchemaValidatePayloadJsonSchema;
@@ -52,7 +52,7 @@ class SchemaCheckOutputsPayload {
     this.schemaVersion = 'steward.schema.check_outputs.v1',
   });
 
-  factory SchemaCheckOutputsPayload.fromJson(final Map<String, dynamic> json) =>
+  factory SchemaCheckOutputsPayload.fromJson(Map<String, dynamic> json) =>
       _$SchemaCheckOutputsPayloadFromJson(json);
 
   static const generatedSchema = _$SchemaCheckOutputsPayloadJsonSchema;
@@ -79,7 +79,7 @@ class SchemaOutputCheckPayload {
     required this.diagnostics,
   });
 
-  factory SchemaOutputCheckPayload.fromJson(final Map<String, dynamic> json) =>
+  factory SchemaOutputCheckPayload.fromJson(Map<String, dynamic> json) =>
       _$SchemaOutputCheckPayloadFromJson(json);
 
   final String id;
@@ -105,7 +105,7 @@ class SchemaEmitPayload {
     this.schemaVersion = 'steward.schema.emit.v1',
   });
 
-  factory SchemaEmitPayload.fromJson(final Map<String, dynamic> json) =>
+  factory SchemaEmitPayload.fromJson(Map<String, dynamic> json) =>
       _$SchemaEmitPayloadFromJson(json);
 
   static const generatedSchema = _$SchemaEmitPayloadJsonSchema;
@@ -136,7 +136,7 @@ class SchemaDriftPayload {
     this.schemaVersion = 'steward.schema.drift.v1',
   });
 
-  factory SchemaDriftPayload.fromJson(final Map<String, dynamic> json) =>
+  factory SchemaDriftPayload.fromJson(Map<String, dynamic> json) =>
       _$SchemaDriftPayloadFromJson(json);
 
   static const generatedSchema = _$SchemaDriftPayloadJsonSchema;
@@ -162,7 +162,7 @@ class SchemaDriftCheckPayload {
     required this.diagnostics,
   });
 
-  factory SchemaDriftCheckPayload.fromJson(final Map<String, dynamic> json) =>
+  factory SchemaDriftCheckPayload.fromJson(Map<String, dynamic> json) =>
       _$SchemaDriftCheckPayloadFromJson(json);
 
   final String schema;
@@ -172,7 +172,7 @@ class SchemaDriftCheckPayload {
   Map<String, dynamic> toJson() => _$SchemaDriftCheckPayloadToJson(this);
 }
 
-Map<String, dynamic> generatedStewardSchema(final String schemaName) {
+Map<String, dynamic> generatedStewardSchema(String schemaName) {
   final schema = switch (schemaName.trim()) {
     'claim-check' => ClaimCheckPayload.generatedSchema,
     'output-guidance' => OutputGuidancePayload.generatedSchema,

@@ -184,7 +184,7 @@ non_claims:
           ((snapshot['schema_outputs'] as Map)['checks'] as List)
               .cast<Map<String, dynamic>>();
       expect(
-        embeddedChecks.map((final check) => check['id']),
+        embeddedChecks.map((check) => check['id']),
         isNot(contains('ecology-snapshot')),
         reason:
             'Ecology snapshot embeds core schema checks only; composite route checks are validated by schema check-outputs.',
@@ -193,7 +193,7 @@ non_claims:
   );
 }
 
-Map<String, dynamic> loadSchema(final String fileName) {
+Map<String, dynamic> loadSchema(String fileName) {
   final schemaFile = File(
     p.normalize(
       p.join(Directory.current.path, '..', '..', 'docs', 'schemas', fileName),
@@ -203,15 +203,15 @@ Map<String, dynamic> loadSchema(final String fileName) {
 }
 
 void expectSchemaConformance(
-  final Map<String, dynamic> payload,
-  final Map<String, dynamic> schema,
+  Map<String, dynamic> payload,
+  Map<String, dynamic> schema,
 ) => _expectValueConforms(payload, schema, r'$', schema);
 
 void _expectObjectConformance(
-  final Map<String, dynamic> payload,
-  final Map<String, dynamic> schema,
-  final String path,
-  final Map<String, dynamic> rootSchema,
+  Map<String, dynamic> payload,
+  Map<String, dynamic> schema,
+  String path,
+  Map<String, dynamic> rootSchema,
 ) {
   final required = ((schema['required'] as List?) ?? const <Object?>[])
       .cast<String>();
@@ -244,10 +244,10 @@ void _expectObjectConformance(
 }
 
 void _expectValueConforms(
-  final Object? value,
-  final Map<String, dynamic> schema,
-  final String path,
-  final Map<String, dynamic> rootSchema,
+  Object? value,
+  Map<String, dynamic> schema,
+  String path,
+  Map<String, dynamic> rootSchema,
 ) {
   final ref = schema[r'$ref'];
   if (ref is String) {
@@ -330,8 +330,8 @@ void _expectValueConforms(
 }
 
 Map<String, dynamic> _resolveRef(
-  final String ref,
-  final Map<String, dynamic> rootSchema,
+  String ref,
+  Map<String, dynamic> rootSchema,
 ) {
   if (!ref.startsWith('#/')) {
     throw UnsupportedError(
@@ -352,8 +352,8 @@ Map<String, dynamic> _resolveRef(
 }
 
 bool _matchesSchemaPredicate(
-  final Object? value,
-  final Map<String, dynamic> schema,
+  Object? value,
+  Map<String, dynamic> schema,
 ) {
   if (schema['properties'] case final Map properties when value is Map) {
     for (final entry in properties.entries) {
@@ -368,7 +368,7 @@ bool _matchesSchemaPredicate(
   return true;
 }
 
-bool _matchesSimpleType(final Object? value, final String type) =>
+bool _matchesSimpleType(Object? value, String type) =>
     switch (type) {
       'array' => value is List,
       'object' => value is Map,
@@ -379,7 +379,7 @@ bool _matchesSimpleType(final Object? value, final String type) =>
       _ => true,
     };
 
-Future<File> writeObservationFixture(final Directory root) async {
+Future<File> writeObservationFixture(Directory root) async {
   final observationFile = File(
     p.join(root.path, '.steward', 'observations', 'obs-001.json'),
   )..createSync(recursive: true);

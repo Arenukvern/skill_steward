@@ -12,8 +12,8 @@ import '../validation/steward_config.dart';
 /// Groups append-only action-candidate review records.
 class ActionCandidateCommand extends Command<void> {
   ActionCandidateCommand([
-    final StringSink? outputSink,
-    final Directory? startDirectory,
+    StringSink? outputSink,
+    Directory? startDirectory,
   ]) {
     addSubcommand(ActionCandidateCreateCommand(outputSink, startDirectory));
     addSubcommand(ActionCandidateInspectCommand(outputSink, startDirectory));
@@ -235,22 +235,22 @@ class ActionCandidateReviewCommand extends Command<void> {
 }
 
 Future<Map<String, dynamic>> createActionCandidatePayload(
-  final String root, {
-  required final String unknownCasePath,
-  required final String proposedActionId,
-  required final String desc,
-  required final String argvJson,
-  required final String cwd,
-  required final String? owner,
-  required final String safetyClass,
-  required final int timeoutMs,
-  required final int maxOutputBytes,
-  required final List<String> fsRead,
-  required final List<String> fsWrite,
-  required final String git,
-  required final bool network,
-  required final bool secrets,
-  required final String benchmark,
+  String root, {
+  required String unknownCasePath,
+  required String proposedActionId,
+  required String desc,
+  required String argvJson,
+  required String cwd,
+  required String? owner,
+  required String safetyClass,
+  required int timeoutMs,
+  required int maxOutputBytes,
+  required List<String> fsRead,
+  required List<String> fsWrite,
+  required String git,
+  required bool network,
+  required bool secrets,
+  required String benchmark,
 }) async {
   final configResult = await StewardConfig.loadChecked(root);
   final config = configResult.config;
@@ -355,15 +355,15 @@ Future<Map<String, dynamic>> createActionCandidatePayload(
 }
 
 Future<Map<String, dynamic>> reviewActionCandidatePayload(
-  final String root,
-  final String candidatePath,
+  String root,
+  String candidatePath,
 ) async {
   final configResult = await StewardConfig.loadChecked(root);
   final config = configResult.config;
   final candidate = await _readActionCandidate(root, candidatePath);
   final diagnostics = <Map<String, dynamic>>[];
 
-  void addDiagnostic(final String path, final String message) {
+  void addDiagnostic(String path, String message) {
     diagnostics.add({'severity': 'error', 'path': path, 'message': message});
   }
 
@@ -477,8 +477,8 @@ Future<Map<String, dynamic>> reviewActionCandidatePayload(
 }
 
 Future<Map<String, dynamic>> inspectActionCandidatePayload(
-  final String root,
-  final String candidatePath,
+  String root,
+  String candidatePath,
 ) async {
   final record = await _readActionCandidate(root, candidatePath);
   final proposed = Map<String, dynamic>.from(
@@ -501,8 +501,8 @@ Future<Map<String, dynamic>> inspectActionCandidatePayload(
 }
 
 Future<Map<String, dynamic>> _readUnknownCase(
-  final String root,
-  final String unknownCasePath,
+  String root,
+  String unknownCasePath,
 ) async {
   final resolved = resolveUnderRoot(root, unknownCasePath);
   final raw = await File(resolved).readAsString();
@@ -516,8 +516,8 @@ Future<Map<String, dynamic>> _readUnknownCase(
 }
 
 Future<Map<String, dynamic>> _readActionCandidate(
-  final String root,
-  final String candidatePath,
+  String root,
+  String candidatePath,
 ) async {
   final resolved = resolveUnderRoot(root, candidatePath);
   final raw = await File(resolved).readAsString();
@@ -530,11 +530,11 @@ Future<Map<String, dynamic>> _readActionCandidate(
   return Map<String, dynamic>.from(data);
 }
 
-List<String> _parseArgv(final String argvJson) {
+List<String> _parseArgv(String argvJson) {
   final decoded = jsonDecode(argvJson);
   if (decoded is! List ||
       decoded.isEmpty ||
-      decoded.any((final item) => item is! String)) {
+      decoded.any((item) => item is! String)) {
     throw const FormatException(
       'argv-json must be a non-empty JSON string list.',
     );
@@ -542,7 +542,7 @@ List<String> _parseArgv(final String argvJson) {
   return decoded.cast<String>();
 }
 
-int _parsePositiveInt(final String value, final String name) {
+int _parsePositiveInt(String value, String name) {
   final parsed = int.tryParse(value);
   if (parsed == null || parsed < 1) {
     throw FormatException('$name must be a positive integer.');
@@ -550,7 +550,7 @@ int _parsePositiveInt(final String value, final String name) {
   return parsed;
 }
 
-void _validateProposedActionId(final String actionId) {
+void _validateProposedActionId(String actionId) {
   final pattern = RegExp(r'^[a-z][a-z0-9._-]*$');
   if (!pattern.hasMatch(actionId)) {
     throw ArgumentError(
@@ -560,9 +560,9 @@ void _validateProposedActionId(final String actionId) {
 }
 
 void _validateProposedActionShape(
-  final String root,
-  final Map<String, dynamic> action,
-  final void Function(String path, String message) addDiagnostic,
+  String root,
+  Map<String, dynamic> action,
+  void Function(String path, String message) addDiagnostic,
 ) {
   if (action['kind'] != 'command') {
     addDiagnostic('proposed_action.kind', 'Only kind: command is supported.');
@@ -587,7 +587,7 @@ void _validateProposedActionShape(
     final argv = command['argv'];
     if (argv is! List ||
         argv.isEmpty ||
-        argv.any((final item) => item is! String)) {
+        argv.any((item) => item is! String)) {
       addDiagnostic(
         'proposed_action.command.argv',
         'command.argv must be a non-empty list of strings.',
@@ -634,14 +634,14 @@ void _validateProposedActionShape(
 }
 
 void _validateProposedActionEffects(
-  final String root,
-  final Map<String, dynamic> effects,
-  final void Function(String path, String message) addDiagnostic,
+  String root,
+  Map<String, dynamic> effects,
+  void Function(String path, String message) addDiagnostic,
 ) {
   final fsRead = effects['fs_read'];
   if (fsRead is! List ||
       fsRead.isEmpty ||
-      fsRead.any((final item) => item is! String)) {
+      fsRead.any((item) => item is! String)) {
     addDiagnostic(
       'proposed_action.effects.fs_read',
       'fs_read must be a non-empty list of explicit repository-relative globs.',
@@ -662,7 +662,7 @@ void _validateProposedActionEffects(
   if (fsWrite == null) {
     return;
   }
-  if (fsWrite is! List || fsWrite.any((final item) => item is! String)) {
+  if (fsWrite is! List || fsWrite.any((item) => item is! String)) {
     addDiagnostic(
       'proposed_action.effects.fs_write',
       'fs_write must be a list of repository-relative globs.',
@@ -681,7 +681,7 @@ void _validateProposedActionEffects(
   }
 }
 
-void _validateFsReadSelection(final List<String> fsRead) {
+void _validateFsReadSelection(List<String> fsRead) {
   if (fsRead.isEmpty) {
     throw ArgumentError(
       'Action candidates must declare at least one explicit --fs-read path.',
@@ -695,12 +695,12 @@ void _validateFsReadSelection(final List<String> fsRead) {
   }
 }
 
-bool _isBroadReadGlob(final String glob) {
+bool _isBroadReadGlob(String glob) {
   final normalized = p.normalize(glob.trim()).replaceAll(r'\', '/');
   return normalized == '.' || normalized == './' || normalized == '**';
 }
 
-bool _isAllowedArtifactWriteGlob(final String root, final String glob) {
+bool _isAllowedArtifactWriteGlob(String root, String glob) {
   final trimmed = glob.trim();
   if (trimmed.isEmpty || trimmed.startsWith('~')) {
     return false;
@@ -721,9 +721,9 @@ bool _isAllowedArtifactWriteGlob(final String root, final String glob) {
 }
 
 String _recordId(
-  final String prefix,
-  final String actionId,
-  final DateTime timestamp,
+  String prefix,
+  String actionId,
+  DateTime timestamp,
 ) {
   final compact = timestamp
       .toIso8601String()
@@ -734,9 +734,9 @@ String _recordId(
 }
 
 _RecordAllocation _allocateRecordPath(
-  final String root,
-  final String relativeDir,
-  final String baseId,
+  String root,
+  String relativeDir,
+  String baseId,
 ) {
   for (var index = 0; index < 1000; index++) {
     final id = index == 0

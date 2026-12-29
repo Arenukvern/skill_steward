@@ -4,7 +4,7 @@ library;
 class AxRepoFileExpect {
   const AxRepoFileExpect({required this.path, required this.terms});
 
-  factory AxRepoFileExpect.fromMap(final Map<Object?, Object?> map) =>
+  factory AxRepoFileExpect.fromMap(Map<Object?, Object?> map) =>
       AxRepoFileExpect(
         path: (map['path'] ?? '') as String,
         terms: AxExpect._stringList(map['terms']),
@@ -25,7 +25,7 @@ class AxExpect {
     this.repoFileIncludes = const [],
   });
 
-  factory AxExpect.fromMap(final Map<Object?, Object?>? map) {
+  factory AxExpect.fromMap(Map<Object?, Object?>? map) {
     if (map == null) return const AxExpect();
     final includes = AxExpect._stringList(map['body_includes']);
     final excludes = AxExpect._stringList(map['body_excludes']);
@@ -57,9 +57,9 @@ class AxExpect {
   final List<String> blockers;
   final List<AxRepoFileExpect> repoFileIncludes;
 
-  static List<String> _stringList(final Object? raw) {
+  static List<String> _stringList(Object? raw) {
     if (raw is! List) return const [];
-    return raw.map((final e) => e.toString()).where((final s) => s.isNotEmpty).toList();
+    return raw.map((e) => e.toString()).where((s) => s.isNotEmpty).toList();
   }
 
 }
@@ -74,7 +74,7 @@ class AxEvalCase {
     this.replacesCase,
   });
 
-  factory AxEvalCase.fromMap(final Map<Object?, Object?> map) {
+  factory AxEvalCase.fromMap(Map<Object?, Object?> map) {
     final expectRaw = map['expect'];
     return AxEvalCase(
       id: (map['id'] ?? '') as String,
@@ -97,7 +97,7 @@ class AxEvalCase {
   final AxExpect expect;
   final String? replacesCase;
 
-  List<String> validate(final String file) {
+  List<String> validate(String file) {
     final errors = <String>[];
     if (id.isEmpty) errors.add('$file: missing id');
     if (!validSuites.contains(suite)) {

@@ -12,8 +12,8 @@ import '../validation/steward_config.dart';
 /// Groups append-only unknown-case evidence commands.
 class UnknownCaseCommand extends Command<void> {
   UnknownCaseCommand([
-    final StringSink? outputSink,
-    final Directory? startDirectory,
+    StringSink? outputSink,
+    Directory? startDirectory,
   ]) {
     addSubcommand(UnknownCaseCreateCommand(outputSink, startDirectory));
   }
@@ -65,8 +65,8 @@ class UnknownCaseCreateCommand extends Command<void> {
 }
 
 Future<Map<String, dynamic>> createUnknownCasePayload(
-  final String root,
-  final String observationPath,
+  String root,
+  String observationPath,
 ) async {
   final configResult = await StewardConfig.loadChecked(root);
   final config = configResult.config;
@@ -134,8 +134,8 @@ Future<Map<String, dynamic>> createUnknownCasePayload(
 }
 
 Future<Map<String, dynamic>> _readObservation(
-  final String root,
-  final String observationPath,
+  String root,
+  String observationPath,
 ) async {
   final resolved = resolveUnderRoot(root, observationPath);
   final raw = await File(resolved).readAsString();
@@ -148,7 +148,7 @@ Future<Map<String, dynamic>> _readObservation(
   return Map<String, dynamic>.from(data);
 }
 
-String _recordId(final String prefix, final DateTime timestamp) {
+String _recordId(String prefix, DateTime timestamp) {
   final compact = timestamp
       .toIso8601String()
       .replaceAll(RegExp('[^0-9A-Za-z]+'), '')
@@ -157,9 +157,9 @@ String _recordId(final String prefix, final DateTime timestamp) {
 }
 
 _RecordAllocation _allocateRecordPath(
-  final String root,
-  final String relativeDir,
-  final String baseId,
+  String root,
+  String relativeDir,
+  String baseId,
 ) {
   for (var index = 0; index < 1000; index++) {
     final id = index == 0

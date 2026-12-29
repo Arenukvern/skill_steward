@@ -4,15 +4,15 @@ import 'validation/steward_config.dart';
 
 /// Runs a declared Steward action using the action's own bounded limits.
 Future<Map<String, dynamic>> runStewardAction(
-  final String root,
-  final StewardAction action, {
-  final bool quick = false,
+  String root,
+  StewardAction action, {
+  bool quick = false,
 }) async {
   final argv = action.command['argv'] as List? ?? const [];
   final cwd = action.raw['cwd'] as String? ?? '.';
   final workingDirectory = _resolveCwd(root, cwd);
   if (argv.isEmpty ||
-      argv.any((final item) => item is! String) ||
+      argv.any((item) => item is! String) ||
       workingDirectory == null) {
     return {
       'action_id': action.id,
@@ -66,7 +66,7 @@ Future<Map<String, dynamic>> runStewardAction(
   }
 }
 
-List<String> actionRunPolicyViolations(final StewardAction action) {
+List<String> actionRunPolicyViolations(StewardAction action) {
   final violations = <String>[];
   if (action.kind != 'command') {
     violations.add('kind ${action.kind} is not runnable');
@@ -109,7 +109,7 @@ Map<String, dynamic> actionRunPolicyJson() => {
   'uses_declared_timeout_ms': true,
 };
 
-int actionTimeoutMs(final StewardAction action, {required final bool quick}) {
+int actionTimeoutMs(StewardAction action, {required bool quick}) {
   final raw = action.limits['timeout_ms'];
   final declared = raw is int
       ? raw
@@ -121,14 +121,14 @@ int actionTimeoutMs(final StewardAction action, {required final bool quick}) {
   return declared;
 }
 
-int actionOutputLimit(final StewardAction action) {
+int actionOutputLimit(StewardAction action) {
   final raw = action.limits['max_output_bytes'];
   final declared = raw is int ? raw : 200000;
   if (declared < 1) return 1;
   return declared > 200000 ? 200000 : declared;
 }
 
-String? _resolveCwd(final String root, final String cwd) {
+String? _resolveCwd(String root, String cwd) {
   try {
     return resolveUnderRoot(root, cwd);
   } on Object {
@@ -136,7 +136,7 @@ String? _resolveCwd(final String root, final String cwd) {
   }
 }
 
-bool _truthyEffect(final Object? value) {
+bool _truthyEffect(Object? value) {
   if (value == true) return true;
   if (value is String) {
     return value == 'true' || value == 'write' || value == 'mutation';
@@ -144,7 +144,7 @@ bool _truthyEffect(final Object? value) {
   return false;
 }
 
-bool _mutationEffect(final Object? value) {
+bool _mutationEffect(Object? value) {
   if (value == true) return true;
   if (value is String) {
     return value == 'write' ||
@@ -155,7 +155,7 @@ bool _mutationEffect(final Object? value) {
   return false;
 }
 
-_CappedOutput _capOutput(final String output, final int limit) {
+_CappedOutput _capOutput(String output, int limit) {
   if (output.length <= limit) {
     return _CappedOutput(output, truncated: false);
   }

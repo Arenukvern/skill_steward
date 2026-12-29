@@ -1,10 +1,10 @@
 import 'package:yaml/yaml.dart';
 
-Object? yamlToDart(final Object? node) {
+Object? yamlToDart(Object? node) {
   if (node is YamlMap) {
     return Map<String, dynamic>.fromEntries(
       node.entries.map(
-        (final entry) =>
+        (entry) =>
             MapEntry(entry.key.toString(), yamlToDart(entry.value)),
       ),
     );
@@ -15,7 +15,7 @@ Object? yamlToDart(final Object? node) {
   if (node is Map) {
     return Map<String, dynamic>.fromEntries(
       node.entries.map(
-        (final entry) =>
+        (entry) =>
             MapEntry(entry.key.toString(), yamlToDart(entry.value)),
       ),
     );

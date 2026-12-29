@@ -14,12 +14,12 @@ class EvalRule {
   const EvalRule({required this.kind, this.path, this.terms = const []});
 
   /// Parses a single rule map from YAML (already decoded).
-  factory EvalRule.fromMap(final Map<Object?, Object?> map) {
+  factory EvalRule.fromMap(Map<Object?, Object?> map) {
     final kind = (map['kind'] ?? '') as String;
     final path = map['path'] as String?;
     final rawTerms = map['terms'];
     final terms = rawTerms is List
-        ? rawTerms.map((final t) => t.toString()).toList()
+        ? rawTerms.map((t) => t.toString()).toList()
         : const <String>[];
     return EvalRule(kind: kind, path: path, terms: terms);
   }
@@ -50,7 +50,7 @@ class EvalRule {
   final List<String> terms;
 
   /// Validates this rule and returns error strings (empty == valid).
-  List<String> validate(final String file, final int index) {
+  List<String> validate(String file, int index) {
     final errors = <String>[];
     if (!validKinds.contains(kind)) {
       errors.add('$file: rules[$index].kind unknown: $kind');
@@ -79,7 +79,7 @@ class EvalCase {
   });
 
   /// Parses a case from an already-decoded YAML map.
-  factory EvalCase.fromMap(final Map<Object?, Object?> map) {
+  factory EvalCase.fromMap(Map<Object?, Object?> map) {
     final id = (map['id'] ?? '') as String;
     final skill = (map['skill'] ?? '') as String;
     final routing = (map['routing'] ?? '') as String;
@@ -111,7 +111,7 @@ class EvalCase {
   final List<EvalRule> rules;
 
   /// Validates schema; returns error strings (empty == valid).
-  List<String> validate(final String file) {
+  List<String> validate(String file) {
     final errors = <String>[];
     if (id.isEmpty) errors.add('$file: missing id');
     if (skill.isEmpty) errors.add('$file: missing skill');

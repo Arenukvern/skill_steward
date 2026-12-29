@@ -79,7 +79,7 @@ class StewardCli {
   late final CommandRunner<void> _runner;
 
   /// Runs [args] and exits with the command status code.
-  Future<void> run(final List<String> args) async {
+  Future<void> run(List<String> args) async {
     final normalizedArgs = _normalizeArgs(args);
     final useJson = normalizedArgs.contains('--json');
     try {
@@ -110,7 +110,7 @@ class StewardCli {
   }
 }
 
-List<String> _normalizeArgs(final List<String> args) {
+List<String> _normalizeArgs(List<String> args) {
   if (args.isEmpty || args.first != 'validate') {
     return args;
   }
@@ -125,7 +125,7 @@ List<String> _normalizeArgs(final List<String> args) {
   if (args.skip(1).any(subcommands.contains)) {
     return args;
   }
-  if (args.skip(1).any((final arg) => arg == '--help' || arg == '-h')) {
+  if (args.skip(1).any((arg) => arg == '--help' || arg == '-h')) {
     return args;
   }
 

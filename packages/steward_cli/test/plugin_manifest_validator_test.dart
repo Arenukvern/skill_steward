@@ -371,7 +371,7 @@ String _repoRoot() {
   }
 }
 
-Future<void> _writeSkill(final String root, final String id) async {
+Future<void> _writeSkill(String root, String id) async {
   final dir = Directory(p.join(root, 'skills', id));
   await dir.create(recursive: true);
   await File(p.join(dir.path, 'SKILL.md')).writeAsString('''
@@ -385,17 +385,17 @@ description: Test skill description
 }
 
 Future<void> _writePlugin(
-  final String root, {
-  required final String id,
-  required final String skillId,
-  final String targetAgent = 'cursor',
-  final String targetKey = 'cursor',
-  final bool includeTargets = true,
-  final bool includeWiringArtifacts = true,
-  final String artifactPath = 'hooks/example.sh',
-  final String targetScriptPath = 'hooks/example.sh',
-  final String? configSnippetPath,
-  final bool createArtifact = true,
+  String root, {
+  required String id,
+  required String skillId,
+  String targetAgent = 'cursor',
+  String targetKey = 'cursor',
+  bool includeTargets = true,
+  bool includeWiringArtifacts = true,
+  String artifactPath = 'hooks/example.sh',
+  String targetScriptPath = 'hooks/example.sh',
+  String? configSnippetPath,
+  bool createArtifact = true,
 }) async {
   final dir = Directory(p.join(root, 'plugins', id));
   await Directory(p.join(dir.path, 'hooks')).create(recursive: true);

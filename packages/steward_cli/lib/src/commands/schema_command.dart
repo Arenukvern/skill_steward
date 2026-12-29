@@ -17,8 +17,8 @@ import 'ecology_command.dart';
 
 class SchemaCommand extends Command<void> {
   SchemaCommand([
-    final StringSink? outputSink,
-    final Directory? startDirectory,
+    StringSink? outputSink,
+    Directory? startDirectory,
   ]) {
     addSubcommand(SchemaValidateCommand(outputSink, startDirectory));
     addSubcommand(SchemaCheckOutputsCommand(outputSink, startDirectory));
@@ -164,9 +164,9 @@ class SchemaCheckOutputsCommand extends Command<void> {
 }
 
 Future<Map<String, dynamic>> validateSchemaFilePayload(
-  final String root, {
-  required final String schemaId,
-  required final String filePath,
+  String root, {
+  required String schemaId,
+  required String filePath,
 }) async {
   final schemaName = _normalizeSchemaId(schemaId);
   final diagnostics = <String>[];
@@ -210,16 +210,16 @@ Future<Map<String, dynamic>> validateSchemaFilePayload(
 }
 
 Future<Map<String, dynamic>> checkSchemaOutputsPayload(
-  final String root, {
-  final bool includeCompositeOutputs = true,
+  String root, {
+  bool includeCompositeOutputs = true,
 }) async {
   final checks = <SchemaOutputCheckPayload>[];
   final result = await StewardConfig.loadChecked(root);
 
   Future<void> addCheck(
-    final String id,
-    final String schemaName,
-    final Future<Map<String, dynamic>> Function() payloadBuilder,
+    String id,
+    String schemaName,
+    Future<Map<String, dynamic>> Function() payloadBuilder,
   ) async {
     final diagnostics = <String>[];
     var valid = false;
@@ -287,7 +287,7 @@ Future<Map<String, dynamic>> checkSchemaOutputsPayload(
     );
   }
 
-  final valid = checks.every((final check) => check.valid);
+  final valid = checks.every((check) => check.valid);
   return SchemaCheckOutputsPayload(
     root: root,
     valid: valid,
@@ -296,9 +296,9 @@ Future<Map<String, dynamic>> checkSchemaOutputsPayload(
 }
 
 Future<Map<String, dynamic>> schemaEmitPayload(
-  final String root, {
-  required final String schemaId,
-  required final String source,
+  String root, {
+  required String schemaId,
+  required String source,
 }) async {
   final schemaName = _normalizeSchemaId(schemaId);
   final diagnostics = <String>[];
@@ -323,7 +323,7 @@ Future<Map<String, dynamic>> schemaEmitPayload(
   ).toJson();
 }
 
-Future<Map<String, dynamic>> schemaDriftPayload(final String root) async {
+Future<Map<String, dynamic>> schemaDriftPayload(String root) async {
   final checks = <SchemaDriftCheckPayload>[];
   final diagnostics = <String>[];
 
@@ -364,9 +364,9 @@ Future<Map<String, dynamic>> schemaDriftPayload(final String root) async {
 }
 
 void _writeSchemaPayload(
-  final Map<String, dynamic> payload,
-  final StringSink? outputSink,
-  final bool useJson,
+  Map<String, dynamic> payload,
+  StringSink? outputSink,
+  bool useJson,
 ) {
   final sink = outputSink ?? stdout;
   if (useJson) {
@@ -388,9 +388,9 @@ void _writeSchemaPayload(
 }
 
 List<String> _schemaDriftDiagnostics(
-  final String schemaName,
-  final Map<String, dynamic> generated,
-  final Map<String, dynamic> checkedIn,
+  String schemaName,
+  Map<String, dynamic> generated,
+  Map<String, dynamic> checkedIn,
 ) {
   final diagnostics = <String>[];
   final generatedProperties = _propertyKeys(generated);
@@ -431,21 +431,21 @@ List<String> _schemaDriftDiagnostics(
   return diagnostics;
 }
 
-Set<String> _propertyKeys(final Map<String, dynamic> schema) {
+Set<String> _propertyKeys(Map<String, dynamic> schema) {
   final properties = schema['properties'];
   if (properties is! Map) return const {};
   return properties.keys.whereType<String>().toSet();
 }
 
-Set<String> _requiredKeys(final Map<String, dynamic> schema) {
+Set<String> _requiredKeys(Map<String, dynamic> schema) {
   final required = schema['required'];
   if (required is! List) return const {};
   return required.whereType<String>().toSet();
 }
 
 Set<String> _enumValues(
-  final Map<String, dynamic> schema,
-  final String property,
+  Map<String, dynamic> schema,
+  String property,
 ) {
   final properties = schema['properties'];
   if (properties is! Map) return const {};
@@ -453,22 +453,22 @@ Set<String> _enumValues(
   if (propertySchema is! Map) return const {};
   final enumValues = propertySchema['enum'];
   if (enumValues is! List) return const {};
-  return enumValues.map((final value) => '$value').toSet();
+  return enumValues.map((value) => '$value').toSet();
 }
 
-bool _sameSet(final Set<String> a, final Set<String> b) =>
+bool _sameSet(Set<String> a, Set<String> b) =>
     a.length == b.length && a.containsAll(b);
 
-String _joinSet(final Set<String> values) {
+String _joinSet(Set<String> values) {
   final sorted = values.toList()..sort();
   return sorted.join(',');
 }
 
 List<String> _validateTextBySchema(
-  final String schemaName,
-  final Map<String, dynamic> schema,
-  final String text,
-  final String label,
+  String schemaName,
+  Map<String, dynamic> schema,
+  String text,
+  String label,
 ) {
   final diagnostics = <String>[];
   final isJsonl = schemaName == 'mode-event' || label.endsWith('.jsonl');
@@ -488,22 +488,22 @@ List<String> _validateTextBySchema(
 }
 
 List<String> _validateJsonText(
-  final Map<String, dynamic> schema,
-  final String text,
-  final String label,
+  Map<String, dynamic> schema,
+  String text,
+  String label,
 ) {
   try {
     final decoded = jsonDecode(text);
     return validateJsonSchemaSubset(
       decoded,
       schema,
-    ).diagnostics.map((final diagnostic) => '$label: $diagnostic').toList();
+    ).diagnostics.map((diagnostic) => '$label: $diagnostic').toList();
   } on FormatException catch (error) {
     return ['$label: invalid JSON: ${error.message}'];
   }
 }
 
-Map<String, dynamic> _loadSchema(final String root, final String schemaName) {
+Map<String, dynamic> _loadSchema(String root, String schemaName) {
   final schemaPath = p.join(
     _findSchemaDirectory(root),
     _schemaFile(schemaName),
@@ -512,7 +512,7 @@ Map<String, dynamic> _loadSchema(final String root, final String schemaName) {
       as Map<String, dynamic>;
 }
 
-String _findSchemaDirectory(final String root) {
+String _findSchemaDirectory(String root) {
   final envSchemas = Platform.environment['STEWARD_SCHEMA_DIR'];
   if (envSchemas != null && envSchemas.trim().isNotEmpty) {
     final candidate = Directory(envSchemas);
@@ -543,7 +543,7 @@ String _findSchemaDirectory(final String root) {
   throw StateError('Could not locate docs/schemas directory.');
 }
 
-String _normalizeSchemaId(final String schemaId) => switch (schemaId.trim()) {
+String _normalizeSchemaId(String schemaId) => switch (schemaId.trim()) {
   'steward/action-candidate/v1' || 'action-candidate-v1' => 'action-candidate',
   'steward/adoption-run/v2' || 'adoption-run-v2' => 'adoption-run',
   'steward/benchmark-summary/v1' ||
@@ -578,7 +578,7 @@ String _normalizeSchemaId(final String schemaId) => switch (schemaId.trim()) {
   final value => value,
 };
 
-String _schemaFile(final String schemaName) => switch (schemaName) {
+String _schemaFile(String schemaName) => switch (schemaName) {
   'action-candidate' => 'action-candidate-v1.schema.json',
   'adoption-run' => 'adoption-run-v2.schema.json',
   'benchmark-summary' => 'benchmark-summary-v1.schema.json',

@@ -9,8 +9,8 @@ import '../repo_root.dart';
 /// Groups lightweight evidence artifact commands.
 class EvidenceCommand extends Command<void> {
   EvidenceCommand([
-    final StringSink? outputSink,
-    final Directory? startDirectory,
+    StringSink? outputSink,
+    Directory? startDirectory,
   ]) {
     addSubcommand(EvidenceInitCommand(outputSink, startDirectory));
   }
@@ -65,7 +65,7 @@ class EvidenceInitCommand extends Command<void> {
 }
 
 Future<Map<String, dynamic>> initializeMinimalEvidence(
-  final String root,
+  String root,
 ) async {
   final evidenceDir = Directory(p.join(root, 'docs', 'evidence'))
     ..createSync(recursive: true);
@@ -92,7 +92,7 @@ Future<Map<String, dynamic>> initializeMinimalEvidence(
   };
 }
 
-String _currentStatusLedger(final String date, final String currentPath) =>
+String _currentStatusLedger(String date, String currentPath) =>
     '''
 ---
 status: current

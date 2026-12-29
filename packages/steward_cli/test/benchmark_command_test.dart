@@ -485,15 +485,15 @@ void main() {
 }
 
 String validStewardV1({
-  final String status = 'runnable',
-  final bool unsafeAction = false,
-  final String safeFirstProbe = 'repo.pwd',
-  final String artifactPath = 'steward.yaml',
-  final String? manifestPath,
-  final String sourceCommit = '0123456789abcdef0123456789abcdef01234567',
-  final String? commandArgv,
-  final String cwd = '.',
-  final int timeoutMs = 10000,
+  String status = 'runnable',
+  bool unsafeAction = false,
+  String safeFirstProbe = 'repo.pwd',
+  String artifactPath = 'steward.yaml',
+  String? manifestPath,
+  String sourceCommit = '0123456789abcdef0123456789abcdef01234567',
+  String? commandArgv,
+  String cwd = '.',
+  int timeoutMs = 10000,
 }) {
   final actionArgv =
       commandArgv ??
@@ -595,10 +595,10 @@ $benchmarks
 }
 
 String scenarioManifestYaml({
-  final String status = 'runnable',
-  final String safeFirstProbe = 'repo.pwd',
-  final String artifactPath = 'steward.yaml',
-  final String sourceCommit = '0123456789abcdef0123456789abcdef01234567',
+  String status = 'runnable',
+  String safeFirstProbe = 'repo.pwd',
+  String artifactPath = 'steward.yaml',
+  String sourceCommit = '0123456789abcdef0123456789abcdef01234567',
 }) =>
     '''
 schema: steward/scenario-manifest/v1
@@ -622,18 +622,18 @@ blocked_by: ${status == 'blocked' ? 'test-blocker' : 'null'}
 owner: sample_repo
 ''';
 
-Future<void> _initGitRepo(final Directory dir) async {
+Future<void> _initGitRepo(Directory dir) async {
   await _git(dir, ['init']);
   await _git(dir, ['config', 'user.email', 'steward@example.invalid']);
   await _git(dir, ['config', 'user.name', 'Steward Test']);
 }
 
-Future<void> _commitAll(final Directory dir, final String message) async {
+Future<void> _commitAll(Directory dir, String message) async {
   await _git(dir, ['add', '.']);
   await _git(dir, ['commit', '-m', message]);
 }
 
-Future<String> _git(final Directory dir, final List<String> args) async {
+Future<String> _git(Directory dir, List<String> args) async {
   final result = await Process.run('git', args, workingDirectory: dir.path);
   if (result.exitCode != 0) {
     throw StateError('git ${args.join(' ')} failed: ${result.stderr}');

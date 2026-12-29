@@ -21,7 +21,7 @@ import 'package:yaml/yaml.dart';
 /// - original Node parseFrontmatter + validateSkill
 /// - evals/fixtures/validate/good-skill/SKILL.md (exercises extra keys + nesting)
 /// - evals/fixtures/validate/invalid-name-format/SKILL.md
-ParsedFrontmatter parseFrontmatter(final String content) {
+ParsedFrontmatter parseFrontmatter(String content) {
   // Direct line count for the "proper" >500 line warning (improved over rough formula).
   final lineCount = content.split(RegExp(r'\r?\n')).length;
 
@@ -63,7 +63,7 @@ ParsedFrontmatter parseFrontmatter(final String content) {
     try {
       final doc = loadYaml(raw);
       if (doc is Map) {
-        doc.forEach((final key, final value) {
+        doc.forEach((key, value) {
           if (value is! Map && value is! List && value != null) {
             // Standardize and flatten description fields to single line if multi-line
             var parsedValue = value.toString();
@@ -94,7 +94,7 @@ ParsedFrontmatter parseFrontmatter(final String content) {
 /// unquoted `key: value` where value itself contains `: `.
 ///
 /// Example: `description: ... repository: app, library ...`
-String? _compactMappingError(final String raw) {
+String? _compactMappingError(String raw) {
   for (final line in raw.split(RegExp(r'\r?\n'))) {
     final match = RegExp(r'^([A-Za-z0-9_-]+):\s+(.*)$').firstMatch(line);
     if (match == null) {
@@ -125,7 +125,7 @@ String? _compactMappingError(final String raw) {
 /// Otherwise delegates to [parseFrontmatter] (which always provides accurate [lineCount]).
 ///
 /// Mirrors the early-exit in the original Node validateSkill for missing SKILL.md.
-Future<ParsedFrontmatter> readAndParseSkill(final String skillPath) async {
+Future<ParsedFrontmatter> readAndParseSkill(String skillPath) async {
   final file = File('$skillPath/SKILL.md');
   if (!file.existsSync()) {
     return const ParsedFrontmatter(
@@ -169,5 +169,5 @@ class ParsedFrontmatter {
   /// 0 for the synthetic "missing SKILL.md file" error case.
   final int lineCount;
 
-  String? operator [](final String key) => fields[key];
+  String? operator [](String key) => fields[key];
 }
