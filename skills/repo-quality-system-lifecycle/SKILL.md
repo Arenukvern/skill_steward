@@ -7,17 +7,16 @@ license: MIT
 type: governance
 metadata:
   author: skill-steward
-  version: "1.0.0"
+  version: "1.2.0"
   category: governance
 ---
-
-
 
 # Repo Quality System Lifecycle
 
 ## Concept bridge
 
-Load digests in `references/` when the docs tree is absent: stewardship-loop, evolutionary-simplicity, generational-architecture-ladder. Full essays on docs.page.
+This skill is self-contained: every concept it needs ships in `references/`, so it works in any repo. Load on demand: [stewardship loop](references/stewardship-loop.md), [evolutionary simplicity](references/evolutionary-simplicity.md), [generational architecture ladder](references/generational-architecture-ladder.md), [evidence ladder](references/evidence-ladder.md), [repo quality contract](references/quality-contract.md), [verification budget](references/verification-budget.md), [work discipline](references/work-discipline.md). Full essays on docs.page.
+**Capability ladder:** native gate (this repo's own validation command) -> optional Steward CLI/MCP -> named refusal. This skill completes its loop without the CLI; see [work discipline](references/work-discipline.md).
 
 Use this skill to make a repository legible, safe, and improvable for humans and agents. It is broader than Agent Skill authoring and narrower than product implementation.
 
@@ -85,7 +84,7 @@ If the repo is not ready for Steward CLI, bootstrap manually: add the claim/evid
 
 ### 3. Define the quality contract
 
-Write the smallest contract that can be checked. For shipping archetypes (`app`, `library`, `cli_tool`, `plugin`, `harness`), `steward adopt` sets `moe_required_for_architecture: false`. Only `meta_governance` defaults it on. `steward doctor` is health inventory; the recorded native validate command is the delivery gate.
+Write the smallest contract that can be checked — the smallest *contract*, not the smallest change; a declared rewrite lane is a valid disposition. For shipping archetypes (`app`, `library`, `cli_tool`, `plugin`, `harness`), `steward adopt` sets `moe_required_for_architecture: false`. Only `meta_governance` defaults it on. `steward doctor` is health inventory; the recorded native validate command is the delivery gate.
 
 Adoption follows [work discipline](references/work-discipline.md). Do not add a loop-doctor action to enforce it.
 
@@ -106,13 +105,11 @@ Multi-repo cutover: load [multi-repo.md](references/multi-repo.md) when producer
 
 Use [Repo quality contracts](https://docs.page/arenukvern/skill_steward/repo-quality-contracts) as the normative spec. Product acceleration and experiment campaigns: [product-impact.md](references/product-impact.md).
 
-
 ### 4. Run the generational architecture check
 
 Before adding automation, splitting a surface, compressing navigation, or creating a new abstraction, apply evolutionary simplicity. Decide whether this surface should split, compress, promote, demote, delete, or stay native.
 
 Then ask the Skeptic questions (see evolutionary-simplicity digest): repeated friction?, native fix?, delete option?, falsifier?
-
 
 Use [evolutionary simplicity](references/evolutionary-simplicity.md) ([full](https://docs.page/arenukvern/skill_steward/core/evolutionary-simplicity)) for the parent movement rule and the [generational architecture ladder](references/generational-architecture-ladder.md) ([full](https://docs.page/arenukvern/skill_steward/core/generational-architecture-ladder)) for the architecture stage model. Higher layers are not automatically better; mature stewardship can move down the ladder.
 
@@ -142,8 +139,7 @@ See friction→artifact routing in [ecology-review.md](references/ecology-review
 
 ### 7. Repository ecology
 
-Load [ecology-review.md](references/ecology-review.md) when the user asks what to compress, merge, retire, or move to checks—not for routine product repairs. Ecology passes apply the anti-bureaucracy gate defined there.
-
+Load [ecology-review.md](references/ecology-review.md) when the user asks what to compress, merge, retire, or move to checks—not for routine product repairs. Ecology passes apply the anti-bureaucracy gate defined there. Compression, deletion and a declared rewrite lane are credited delivery with before/after numbers and a green native gate ([work discipline](references/work-discipline.md) §5), not maintenance. On-demand references: [evals.md](references/evals.md), [product-impact.md](references/product-impact.md), [multi-repo.md](references/multi-repo.md), [stewardship-loop.md](references/stewardship-loop.md).
 
 ## Output contract
 

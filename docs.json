@@ -97,7 +97,9 @@
         { "title": "Evidence ladder", "href": "/core/evidence-ladder" },
         { "title": "Evidence artifacts", "href": "/core/evidence-artifacts" },
         { "title": "Doc lattice", "href": "/core/doc-lattice" },
-        { "title": "Work discipline", "href": "/core/work-discipline" }
+        { "title": "Work discipline", "href": "/core/work-discipline" },
+        { "title": "Capability ladder", "href": "/core/capability-ladder" },
+        { "title": "Verification budget", "href": "/core/verification-budget" }
       ]
     },
     {

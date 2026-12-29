@@ -3,7 +3,7 @@
 **Canonical:** https://docs.page/arenukvern/skill_steward/core/evolutionary-simplicity
 **Status:** concept digest for installed skills · full article stays on docs.page
 
-Simplicity is not a shape; it is a **direction of evolution**. Evolve toward lower future confusion — not always fewer parts.
+Simplicity is not a shape; it is a direction of evolution. Evolve toward lower future confusion — not always fewer parts. Split when ownership, proof, effects, cadence, or audience diverge. Compress when user intent, CI flow, or navigation converges; child truths remain inspectable.
 
 ## Moves
 

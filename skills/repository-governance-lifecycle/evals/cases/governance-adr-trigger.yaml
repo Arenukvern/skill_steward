@@ -9,4 +9,4 @@ rules:
     terms: ["governance", "ADR", "architecture", "doc lattice"]
   - kind: body_includes_any
     path: SKILL.md
-    terms: ["DESIGN_FAQ.mdx", "DX_FAQ.mdx", "Plan Hygiene"]
+    terms: ["DESIGN_FAQ.mdx", "DX_FAQ.mdx", "Log the decision (ADRs)"]

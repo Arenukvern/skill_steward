@@ -715,32 +715,25 @@ Local version.
         );
         expect(agentsContent, contains('## Claims and Evidence'));
         expect(agentsContent, contains('same friction loops twice'));
-        expect(agentsContent, contains('pain signal'));
-        expect(agentsContent, contains('owner'));
-        expect(agentsContent, contains('native validation gate'));
-        expect(agentsContent, contains('smallest disposition'));
-        expect(agentsContent, contains('rerun route'));
         expect(agentsContent, contains('current ledger'));
-        expect(agentsContent, contains('non-claims'));
+        expect(agentsContent, contains('record non-claims'));
         expect(agentsContent, contains('steward evidence init --minimal'));
         expect(
           agentsContent,
-          contains('native validation command recorded in `steward.yaml`'),
+          contains('the native `quality.validate` command in `steward.yaml`'),
         );
         expect(
           agentsContent,
           contains(
-            'Default to no harness: do not add actions, probes, benchmarks, or scenarios',
+            'Default to no harness: do not add actions, probes, benchmarks or scenarios',
           ),
         );
-        expect(
-          agentsContent,
-          contains(
-            'unless typed actions, probes, or benchmarks help real repo work',
-          ),
-        );
+        // The generated map now credits refactoring as delivery; pin the new
+        // contract so the template cannot drift back to small-diff caution.
+        expect(agentsContent, contains('Compression is delivery'));
+        expect(agentsContent, contains('no ADR when no decision changes'));
+        expect(agentsContent, contains('one terminal verdict'));
         expect(agentsContent, isNot(contains('doctor.local:')));
-        expect(agentsContent, contains('Record non-claims.'));
       } finally {
         Directory.current = originalCwd;
       }

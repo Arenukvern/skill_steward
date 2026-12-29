@@ -54,7 +54,7 @@ Implement with your stack’s workflow file; keep command names in **DX_FAQ**, n
 | MCP/CLI binary | GitHub Releases + `install.sh` | [binary-release-contract.md](binary-release-contract.md) |
 | Skills | `npx skills add owner/repo` | vercel-labs/skills |
 | Dart libs | `dart pub publish` | Melos / manual CHANGELOG |
-| Meta steward CLI | GitHub Releases + `install.sh` | [binary-release-contract.md](binary-release-contract.md) per [ADR 0014](../../../docs/decisions/0014-distribute-steward-cli-as-binary.mdx) |
+| Meta steward CLI | GitHub Releases + `install.sh` | [binary-release-contract.md](binary-release-contract.md) per [ADR 0014](https://docs.page/arenukvern/skill_steward/decisions/0014-distribute-steward-cli-as-binary) |
 
 ## Sibling consistency
 

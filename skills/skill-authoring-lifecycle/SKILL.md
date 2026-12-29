@@ -7,7 +7,7 @@ license: MIT
 type: governance
 metadata:
   author: skill-steward
-  version: "1.1.0"
+  version: "1.3.0"
   category: marketplace
 paths:
   - "skills/**/SKILL.md"
@@ -18,33 +18,30 @@ paths:
 
 Add, review, and validate an installable skill package under `skills/` in the Skill Steward marketplace.
 
-Ordinary work: [work discipline](references/work-discipline.md). The former `skill-eval-improve` and `skill-source-citations` skills were removed in 0.6.0; this skill absorbs them. Evals are the cheapest check you will rerun (`pnpm run validate`, then `pnpm run eval` when routing behavior changed). Do not grow cases the edit will not run. Cite sources in `references/sources.md`.
+Ordinary work: [work discipline](references/work-discipline.md). `pnpm run validate`
+is the delivery gate; `pnpm run eval` when routing behavior changed. Do not grow
+cases the edit will not run. Cite sources in `references/sources.md`. Superseded
+skill directories were removed in 0.6.0; the six guild skills are the entire
+`skills/` surface. Compression, deletion and a declared rewrite lane are
+credited delivery ([work discipline](references/work-discipline.md) §5).
 
 ## When to use
 
-- User wants a new skill in this repo
+- User wants a new skill in this repo, or a PR touches `skills/*/SKILL.md`
 - "Review this skill" or "Is this SKILL.md valid?"
 - Bootstrapping `SKILL.md` for `npx skills` compatibility
-- PR touches `skills/*/SKILL.md`
 
 ## Phase 1: Creation Workflow
 
-1. **Verify intent** — Does the intent overlap with an existing skill? Merge into an existing skill if they serve the same high-level goal or are two halves of the same lifecycle ([ADR 0016](../../docs/decisions/0016-skill-cohesion-and-lifecycle-boundaries.mdx)). If an `AGENTS.md` line plus the native validation gate already carries the rule, do not add a skill. Prefer compress or delete over a new package.
-2. **Collect examples** — Write 2–3 concrete user prompts that should trigger the skill and 1 prompt that should not. Skip only when the request already supplies clear usage patterns.
-3. **Plan resources** — Decide whether the skill needs instructions only, `scripts/` for repeated or fragile operations, `references/` for detailed knowledge, or `assets/` for templates/static files.
-4. **Choose a name** — `kebab-case`, 1–64 chars, matches Agent Skills rules (see `docs/STANDARDS.mdx`).
-5. **Create directory** — `skills/{name}/` (directory name must equal `name` in frontmatter).
-6. **Copy template** — from `templates/skill/SKILL.md`; replace placeholders.
-7. **Write description** — one concise block covering *what* and *when* (trigger phrases users say). Activation-critical routing belongs here, not only in a body "When to use" section.
-8. **Cite sources** — create `references/sources.md` from `templates/skill/references/sources.md`; add rows for every spec/repo/paper used.
-9. **Write body** — numbered steps, examples, output format; keep under 500 lines. Moving content to `references/` is reversible: optional `pnpm run eval:ax` plus review is enough; PRs note in one line whether the skill sufficed or a reference had to be opened, and references opened repeatedly promote back into `SKILL.md`.
-10. **Evals** — T1 behavior-critical skills (see [STANDARDS](../../docs/STANDARDS.mdx)): `references/evals.md` + ≥2 `evals/cases/*.yaml`. Others: optional `evals.md`.
-11. **Optional metadata** — add `agents/openai.yaml` only when Codex app UI metadata, invocation policy, or tool dependencies are useful.
-12. **Optional resources** — create only the needed `scripts/`, `references/`, and `assets/` directories; delete placeholder resources.
-13. **Register skill**:
-   - Add skill id to `skills.sh.json` using the current repo schema.
-   - Add row to root `README.md` skill table.
-14. **Forward-test tricky skills** — For broad or fragile workflows, use a fresh subagent/thread with a natural user prompt and raw artifacts. Do not leak the intended answer, suspected bug, or planned fix into the validation prompt.
+1. **Verify intent** — if an `AGENTS.md` line plus the native validation gate already carries the rule, do not add a skill. Merge into an existing skill when they serve one lifecycle ([ADR 0016](https://docs.page/arenukvern/skill_steward/decisions/0016-skill-cohesion-and-lifecycle-boundaries)); prefer compress or delete over a new package.
+2. **Collect examples** — 2–3 prompts that should trigger, 1 that should not. Skip when the request supplies clear usage patterns.
+3. **Plan resources** — decide whether the skill needs instructions only, `scripts/`, `references/` or `assets/`; delete placeholder resources.
+4. **Choose a name and scaffold** — `kebab-case`, 1–64 chars; `skills/{name}/` directory equals frontmatter `name`; copy `templates/skill/SKILL.md`.
+5. **Write description** — one concise block covering *what* and *when* (trigger phrases agents and people say). Activation-critical routing belongs here, not only in a body "When to use" section.
+6. **Cite sources** — `references/sources.md` from the template; one row per spec/repo/paper used.
+7. **Write body** — numbered steps, examples, output format; under 500 lines, rest in `references/`. PRs note in one line whether the skill sufficed or a reference had to be opened; references opened repeatedly promote back into `SKILL.md`.
+8. **Evals** — T1 behavior-critical skills ([STANDARDS](https://docs.page/arenukvern/skill_steward/STANDARDS)): `references/evals.md` + ≥2 `evals/cases/*.yaml` ([case schema](references/eval-case-schema.md)). Others: optional `evals.md`. Add `agents/openai.yaml` only when Codex UI/policy metadata is useful.
+9. **Register** — add the skill id to `skills.sh.json` and a row to the root `README.md` table. For broad or fragile workflows, forward-test with a fresh subagent given a natural user prompt and raw artifacts; do not leak the intended answer.
 
 ## Frontmatter template
 
@@ -63,67 +60,41 @@ metadata:
 
 ## Phase 2: Review & Audit Checklist
 
-Review a skill package before merge or publish to skills.sh.
+`pnpm run validate` already enforces frontmatter, naming, registry, plugin
+manifests and plan hygiene; [docs/STANDARDS](https://docs.page/arenukvern/skill_steward/STANDARDS) holds the
+full format spec. Check only what a machine cannot:
 
-### Skill Cohesion
-- [ ] **Complete lifecycle**: The skill covers a complete journey (e.g., creating + validating) rather than forcing an agent to switch tools mid-task.
-- [ ] **Mechanics included**: Abstract rules or culture guidelines are bundled alongside the mechanical tools that enforce them.
-
-### Structure
-- [ ] Directory name is `kebab-case` and matches `name` in frontmatter
-- [ ] File is exactly `SKILL.md` (case-sensitive)
-- [ ] No `README.md` inside the skill folder (use `references/`)
-
-### Frontmatter
-- [ ] `name`: 1–64 chars, `[a-z0-9-]`, no leading/trailing `-`, no `--`
-- [ ] `description`: 1–1024 chars, states capability **and** when to activate
-- [ ] `license` set if not repo MIT
-- [ ] `metadata.version` and `metadata.author`
-- [ ] `compatibility` if skill needs git, network, docker, or a specific product
-- [ ] `agents/openai.yaml` present only when Codex-specific UI/policy/dependency metadata is useful
-
-### Body
-- [ ] Clear numbered workflow
-- [ ] Under ~500 lines (or split to `references/`)
-- [ ] Relative file links one level deep
-- [ ] `references/sources.md` with URLs for external claims
-- [ ] Install command documented: `npx skills add arenukvern/skill_steward --skill <name>`
+- [ ] **Complete lifecycle**: covers a journey (creating + validating), mechanics bundled with the abstract rules.
+- [ ] **Relative file links one level deep**; no `README.md` inside the skill folder.
+- [ ] `references/sources.md` lists URLs for external claims; install command documented.
+- [ ] Representative `scripts/` were run, or skipped with a recorded reason.
 
 ### Distribution Readiness
-- [ ] Skill can run from a copied directory without relying on repo-relative paths
-  outside its own package unless those paths are explicitly documented
-- [ ] Agent-specific assumptions are isolated to optional metadata or references,
-  not baked into the core workflow
-- [ ] If the skill may be bundled inside a product plugin, the product repo owns
-  the copy/init script and host manifests; the skill remains canonical in
-  `skills/{name}/`
-- [ ] Marketplace or plugin-readiness language distinguishes skills-only
-  install, local copy/init scripts, host manifests, and public marketplace
-  submission proof
-- [ ] Vendor-specific claims cite current Codex, Cursor, Claude, Zed, or
-  `npx skills` sources in `references/sources.md`
 
-### Scripts (if present)
-- [ ] Shebang present (`bash` or `node`)
-- [ ] `set -euo pipefail` for bash
-- [ ] stderr for logs, stdout for machine-readable output
-- [ ] Representative scripts were actually run, or skipped with a recorded reason
-
-### Registry (this repo)
-- [ ] Skill id in `skills.sh.json`
-- [ ] Row in root `README.md` table
-- [ ] `pnpm run validate` passes (no `sources.md` warning)
-- [ ] **T1 behavior-critical**: `evals/cases/*.yaml` + `pnpm run eval`
+- [ ] Skill can run from a **copied directory** without relying on **agent-specific assumptions** or repo-relative paths outside its package, unless documented.
+- [ ] If bundled in a product plugin, the product repo owns the copy/init script and **host manifests**; the skill stays canonical in `skills/{name}/`.
+- [ ] Marketplace language distinguishes skills-only install, local copy/init, host manifests and public submission proof; vendor-specific claims cite current sources.
+- [ ] Skill id in `skills.sh.json`, row in `README.md`, `pnpm run validate` green; T1: `evals/cases/*.yaml` + `pnpm run eval`.
 
 ## Phase 3: Deprecation & Renaming (Changesets)
 
-We do not keep permanent "tombstone" skills, as they clutter the repository. Instead, we treat skill renames and merges as breaking API changes and communicate them using standard ecosystem tooling (Changesets).
+No permanent "tombstone" skills. On rename or merge: `rm -rf` the old skill
+directory, remove it from `skills.sh.json` and `README.md`, and generate a
+changeset documenting the deletion, why it was removed and which skill replaces
+it. Agents and users reading the changelog see the redirection automatically.
 
-When renaming or merging a skill:
-1. Safely `rm -rf` the old skill directory.
-2. Remove the old skill from `skills.sh.json` and `README.md`.
-3. Generate a changeset (`pnpm changeset`) documenting the deletion, or manually create a `.changeset/skill-consolidation.md` file. Explain clearly *why* it was removed and *which* skill replaces it.
-4. Agents and users reading the changelog will automatically see the redirection.
+## On-demand references
+
+This package is self-contained: every relative link resolves inside the copied
+skill directory, so it works in any repo without a Skill Steward checkout.
+**Capability ladder:** native gate (this repo's own validation command) -> optional Steward CLI/MCP -> named refusal. This skill completes its loop without the CLI; see [work discipline](references/work-discipline.md).
+
+| Need | Load |
+| --- | --- |
+| Eval case schema and T1 case digest | [eval-case-schema.md](references/eval-case-schema.md) · [evals.md](references/evals.md) |
+| Benchmark adoption / scoreboards | [benchmark-adoption.md](references/benchmark-adoption.md) |
+| Paired dogfood loop | [paired-dogfood.md](references/paired-dogfood.md) |
+| October 2026 evaluation research | [evaluation-research-2026-10.md](references/evaluation-research-2026-10.md) |
 
 ## Output format for Reviews
 

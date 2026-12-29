@@ -2,7 +2,7 @@
 
 Normative pattern for repos whose **primary consumer artifact includes an executable** (CLI, MCP server binary).
 
-Meta repos that ship **only** `SKILL.md` + docs use `npx skills`. Skill Steward is the explicit exception: skills still ship through `npx skills`, while the `steward` CLI can also ship as a precompiled binary when synchronized with the repo release contract (see [ADR 0014](../../../docs/decisions/0014-distribute-steward-cli-as-binary.mdx)).
+Meta repos that ship **only** `SKILL.md` + docs use `npx skills`. Skill Steward is the explicit exception: skills still ship through `npx skills`, while the `steward` CLI can also ship as a precompiled binary when synchronized with the repo release contract (see [ADR 0014](https://docs.page/arenukvern/skill_steward/decisions/0014-distribute-steward-cli-as-binary)).
 
 ## When to use binaries vs other surfaces
 

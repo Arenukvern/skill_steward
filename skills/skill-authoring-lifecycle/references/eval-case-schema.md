@@ -1,6 +1,6 @@
 # Eval case schema (`evals/cases/*.yaml`)
 
-Version: **1** · [ADR 0011](../../../docs/decisions/0011-tiered-skill-evals-and-rule-based-ci.mdx)
+Version: **1** · [ADR 0011](https://docs.page/arenukvern/skill_steward/decisions/0011-tiered-skill-evals-and-rule-based-ci)
 
 Rule-based cases run in CI via `pnpm run eval`. They do **not** execute agents or LLM judges.
 

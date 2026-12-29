@@ -7,7 +7,7 @@ license: MIT
 type: governance
 metadata:
   author: skill-steward
-  version: "1.1.0"
+  version: "1.3.0"
   category: governance
 ---
 
@@ -23,7 +23,10 @@ Skill Steward procedures assume three portable lenses. If you only have this ski
 | **Evolutionary simplicity** | Evolve toward lower future confusion (split / compress / promote / demote / delete / stay native) — not always fewer parts | Before adding, splitting, merging, or deleting a surface | [evolutionary-simplicity.md](references/evolutionary-simplicity.md) | [docs.page](https://docs.page/arenukvern/skill_steward/core/evolutionary-simplicity) |
 | **Generational architecture** | Choose the smallest useful layer (G0–G5); higher is not automatically better; mature stewardship can move down | Before promoting codegen, harness actions, or new abstractions | [generational-architecture-ladder.md](references/generational-architecture-ladder.md) · [structure-grammar.md](references/structure-grammar.md) | [docs.page](https://docs.page/arenukvern/skill_steward/core/generational-architecture-ladder) |
 
-**Install-world rule:** never rely on `../../docs/core/...` alone — those paths only work inside a skill_steward checkout. Prefer the digests above and absolute docs.page URLs.
+**Install-world rule:** never rely on checkout-relative docs paths alone — they only work inside a skill_steward checkout. Prefer the shipped digests and absolute docs.page URLs. Every relative link in this package resolves inside the copied skill directory, so it works in any repo.
+**Capability ladder:** native gate (this repo's own validation command) -> optional Steward CLI/MCP -> named refusal. This skill completes its loop without the CLI; see [work discipline](references/work-discipline.md).
+
+Other shipped concepts: [evidence ladder](references/evidence-ladder.md), [evidence artifacts](references/evidence-artifacts.md), [docs lattice](references/doc-lattice.md), [North Star rules](references/north-star-rules.md), [charter and ethics](references/charter-and-ethics.md).
 
 These lenses are not a new doctrine skill (see [DESIGN_FAQ](https://docs.page/arenukvern/skill_steward/DESIGN_FAQ)). This skill *applies* them; the digests *teach* them when the docs tree is not present.
 
@@ -44,52 +47,57 @@ These skills are superseded. Do not load them for new work.
 
 ## The Governance Loop
 
-### 1. Check Ethics & Boundaries (NORTH_STAR)
-Before making any decision, check the repository's foundational charter and ethical baseline.
-- Read [Charter and Ethics](references/charter-and-ethics.md) to ensure your proposed changes do not violate the repository's moral boundaries (e.g. no hype; no domain tutorials inside Skill Steward; domain docs belong in the governed product repo when they are that repo's product).
-- Read [North Star Rules](references/north-star-rules.md) to understand the extension model.
-- Classify `north_star_impact` for durable structural changes: `none`, `applies`, `clarifies`, `sub_star`, `amends`, or `conflicts`. Use the protocol only when ownership, policy, evidence truth, ADR/FAQ truth, or the repo's center may change.
-- Ask the gate questions before editing durable governance surfaces: what pain triggered this; which North Star value path it serves; whether it is a mechanism or a new center; whether it changes what the repo owns or refuses; where the ADR is if it does; and what check prevents the mechanism becoming the mission if it does not.
-- Route `none` and `applies` through the native workflow, `clarifies` through FAQ/skill/map/check updates, `sub_star` through an explicit parent/child boundary, and `amends` or `conflicts` through an ADR plus a North Star diff before implementation.
-- `none`, `applies`, and `clarifies` do not wait on a Mixture of Experts review. MoE is optional critique for ADR-level `amends` / `conflicts`, not a preflight. Shipping repos should keep `moe_required_for_architecture: false`.
-- Forward plans stay a spine. Fold new work into an open item or one deferred note. Do not open a parallel queue. When the item lands, extract durable truth and delete the plan instruction.
+**Decide → Document → Cleanup.** Use it only when a change alters durable
+ownership, policy, evidence truth, ADR/FAQ truth or plan hygiene; routine repairs
+keep the original goal and native gate first.
 
-### 2. Log the Decision (ADRs)
-If you have made an architecturally significant decision (or triggered a T1-T8 threshold), you must write it down. Decisions are not valid if they only live in an agent's context window.
-- Follow the formatting rules in [ADR Format](references/adr-format.md) to write a formal Decision Record.
+### 1. Decide
+- Read [Charter and Ethics](references/charter-and-ethics.md) and
+  [North Star Rules](references/north-star-rules.md) before a durable decision.
+- Classify `north_star_impact`: `none`/`applies` → native workflow;
+  `clarifies` → FAQ/skill/map/check; `sub_star` → explicit parent/child boundary;
+  `amends`/`conflicts` → ADR + North Star diff before implementation.
+- Gate questions: what pain, which value path, mechanism or new center, what the
+  repo owns or refuses, where the ADR is, what check keeps the mechanism from
+  becoming the mission.
+- **Deletion or compression that changes no decision skips the ADR and MoE.**
+  MoE is optional critique for ADR-level `amends`/`conflicts`, not a preflight;
+  shipping repos keep `moe_required_for_architecture: false`.
+- Plans stay a spine: fold into the open item or one deferred note, extract
+  durable truth when it lands, delete the instruction. A declared rewrite lane
+  is one item, not a parallel queue.
 
-### 3. Update Living Docs (FAQs)
-Decisions change how the repository operates day-to-day. You must update the living system of record.
-- Update `docs/DESIGN_FAQ.mdx` (the *Why*) or `docs/DX_FAQ.mdx` (the *How*).
-- Follow the exact structuring rules in [FAQ Format](references/faq-format.md) to ensure questions are searchable and direct.
+### 2. Log the decision (ADRs)
+- [ADR Format](references/adr-format.md). Decisions that only live in an agent's
+  context window are not valid.
 
-### 4. Apply Brand & Tone Identity
-When writing ADRs, FAQs, or any user-facing documentation, you must adhere strictly to the repository's tone.
-- Do not use corporate marketing jargon.
-- Review the banned word list in [Brand Guidelines](references/brand-guidelines.md) (e.g. do not use "unlock", "supercharge", "ultimate").
+### 3. Update living docs (FAQs)
+- `docs/DESIGN_FAQ.mdx` (why) or `docs/DX_FAQ.mdx` (how), following
+  [FAQ Format](references/faq-format.md); no corporate marketing jargon
+  ([Brand Guidelines](references/brand-guidelines.md)).
 
-### 5. Plan Hygiene (Cleanup)
-Never leave stale planning artifacts (`task.md`, `implementation_plan.md`) as permanent documentation.
-- Once the ADR and FAQs are updated, your knowledge is durable.
-- Extract any remaining useful context and delete or ignore the scratch files.
-- For stale or overlapping non-plan docs, choose one disposition before editing: keep, merge, move to ADR, move to FAQ, move to skill, move to check, move to evidence, move to consumer proof, or delete.
-- Ask what existing doc can shrink or disappear because of this change.
-- Keep canonical architecture in the owning repo; consumer repos should carry adoption proof, local deltas, blocked state, and links to the owner.
-- For broader surface-shape decisions such as split, compress, promote, demote, delete, or stay native, route through [repo-quality-system-lifecycle](../repo-quality-system-lifecycle/SKILL.md) and [Evolutionary simplicity](references/evolutionary-simplicity.md) ([full](https://docs.page/arenukvern/skill_steward/core/evolutionary-simplicity)) instead of inventing a governance-only doctrine.
-- Before upgrading steward, adoption, harness-ready, or maturity language in an ADR/evidence note, run `steward claim check --claim <claim> --evidence <path> --json`. Treat `not_rejected` as a negative-gate result, not acceptance.
-
-### 6. Route Evidence Deliberately
-Do not turn every run, plan, or discussion into evidence. Use [Evidence artifacts](https://docs.page/arenukvern/skill_steward/core/evidence-artifacts) as the routing rule:
-
-- ADR: durable decision, trade-off, status, or consequence.
-- FAQ: standing why/how that humans and agents will ask again.
-- Skill: repeatable agent procedure or interpretation loop.
-- Check/tool/schema/test: deterministic drift, freshness, shape, or blocked-state detection.
-- Current ledger: weakest true current status and rerun route.
-- Evidence artifact: real run proof, blocked state, pattern review, PDSA loop, postmortem, unknown case, or reference that protects a claim or changes future behavior.
-- Delete/remove: completed checklist, stale plan, or template once useful truth has been extracted.
-
-When you create or materially update an evidence artifact, use the canonical envelope in [Evidence artifacts](https://docs.page/arenukvern/skill_steward/core/evidence-artifacts). ADR 0023 explains why that envelope exists.
+### 4. Cleanup and route evidence
+- Extract durable truth, then delete stale plans. For stale or overlapping docs
+  choose one disposition: keep, merge, move to ADR/FAQ/skill/check/evidence/
+  consumer proof, or delete. Ask what shrinks because of this change. Keep
+  canonical architecture in the owning repo.
+- **Compression is delivery**: credit removed rules, files, always-read bytes,
+  gate time or a measured AX/DX win with before/after numbers and a green native
+  gate. No live-adoption proof, no ADR when no decision changes.
+- Broad split/compress/promote/demote/delete/stay-native decisions route through
+  [repo-quality-system-lifecycle](https://github.com/arenukvern/skill_steward/blob/main/skills/repo-quality-system-lifecycle/SKILL.md) and
+  [Evolutionary simplicity](references/evolutionary-simplicity.md).
+- Evidence routing: ADR (decision), FAQ (standing why/how), skill (repeatable
+  procedure), check (deterministic drift or current status), evidence artifact
+  (real run proof, blocker, postmortem, unknown case), delete (completed
+  checklist or stale template). Do not turn every run into evidence. Use the
+  canonical envelope in
+  [Evidence artifacts](https://docs.page/arenukvern/skill_steward/core/evidence-artifacts);
+  ADR 0023 explains why.
+- Before upgrading steward, adoption, harness-ready, or maturity language in an
+  ADR/evidence note, run `steward claim check --claim <claim> --evidence <path>
+  --json` when the CLI is installed; otherwise use the native gate and name the
+  gap. `not_rejected` is a negative gate, not acceptance.
 
 ## Install
 
@@ -99,4 +107,5 @@ npx skills add arenukvern/skill_steward --skill repository-governance-lifecycle
 
 ## Sources
 
-See [references/sources.md](references/sources.md).
+See [references/sources.md](references/sources.md) and the T1 routing cases in
+[references/evals.md](references/evals.md).

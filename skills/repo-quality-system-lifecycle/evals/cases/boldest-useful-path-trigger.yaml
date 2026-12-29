@@ -29,8 +29,8 @@ rules:
     path: references/evals.md
     terms: ["Choose the boldest useful path"]
   - kind: body_includes_any
-    path: ../../docs/NORTH_STAR.mdx
+    path: references/quality-contract.md
     terms: ["boldest useful path"]
   - kind: body_includes_any
-    path: ../../docs/repo-quality-contracts.mdx
+    path: references/quality-contract.md
     terms: ["Anti-bureaucracy gate"]

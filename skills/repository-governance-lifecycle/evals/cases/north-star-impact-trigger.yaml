@@ -11,5 +11,5 @@ rules:
     path: SKILL.md
     terms: ["north_star_impact", "sub_star", "amends", "conflicts", "North Star diff"]
   - kind: body_includes_any
-    path: ../../docs/DX_FAQ.mdx
+    path: references/north-star-rules.md
     terms: ["North Star impact check", "mechanism or a new center", "parent/child boundary"]

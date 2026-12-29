@@ -11,5 +11,5 @@ rules:
     path: references/ecology-review.md
     terms: ["repository ecology review", "Disposition", "move to check"]
   - kind: body_includes_any
-    path: ../../docs/start_here/executable-plans.mdx
+    path: references/quality-contract.md
     terms: ["Doc retirement dispositions", "Move to check", "Delete"]

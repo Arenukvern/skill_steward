@@ -12,7 +12,10 @@
 | OpenAI harness engineering | https://openai.com/index/harness-engineering/ | Harness feedback loop inspiration and agent-operable tooling |
 | Agent Skills spec | https://agentskills.io/ | Delivery surface for portable agent procedures |
 | Software Engineering at Google | https://abseil.io/resources/swe-book | Software ecology, long-lived engineering practice, and maintainability framing |
-
+| Evidence ladder | https://docs.page/arenukvern/skill_steward/core/evidence-ladder | Canonical for `references/evidence-ladder.md` |
+| Repo quality contracts (digest) | https://docs.page/arenukvern/skill_steward/repo-quality-contracts | Canonical for `references/quality-contract.md` |
+| Verification budget | https://docs.page/arenukvern/skill_steward/core/verification-budget | Canonical for `references/verification-budget.md` |
+| Capability ladder | https://docs.page/arenukvern/skill_steward/core/capability-ladder | Native gate / optional accelerator / named refusal |
 ## Changelog
 
 - 2026-06-06: initial citations for repo quality system lifecycle.

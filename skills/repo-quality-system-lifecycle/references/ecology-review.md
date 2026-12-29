@@ -79,7 +79,7 @@ Keep the two vocabularies distinct:
 - For experiment campaigns, require a product-owned oracle/capture/metric before
   any product-acceleration claim. Summaries with only Steward docs, schemas,
   evals, or harness changes are `support_only: true`.
-- When ecology PDSA hits the same friction, apply [work discipline](references/work-discipline.md) §2, then produce a disposition table and extract the durable lesson into ADR, FAQ, skill, check, CLI diagnostic, or current ledger.
+- When ecology PDSA hits the same friction, apply [work discipline](work-discipline.md) §2, then produce a disposition table and extract the durable lesson into ADR, FAQ, skill, check, CLI diagnostic, or current ledger.
 - Do not add sub-stewards, new broad skills, new benchmark scenarios, or new evidence indices from the same blocked detour unless the repaired owner still cannot represent the repo honestly.
 
 ## Promote repeated learning

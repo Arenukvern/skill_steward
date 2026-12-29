@@ -44,6 +44,32 @@ Keep Skill Steward and other agent-first repos **legible**: charter in one place
 
 If a doc paragraph could be replaced by reading a file or running an example, **delete the paragraph** and add a link.
 
+## AX, DX and refactoring (standing law)
+
+**AX (agent experience)** is how well the system can be **operated**; **DX
+(developer experience)** is how well it can be **built with**. The distinction is
+the activity, not the kind of participant: both belong to persons and agents.
+An agent is one of the main developers here, so its DX — clear contracts,
+legible maps, gates it can run — is a first-class product target; a person
+working through an agent has an AX. Neither term is an audience label.
+
+**Refactoring is delivery.** Removing standing rules, always-read bytes, tracked
+files, duplicate surfaces or gate time, or a measured performance/AX/DX win, is a
+product change, not maintenance. Credit it with before/after numbers and a green
+native gate; no live-adoption proof and no ADR when no decision changes. A
+declared rewrite lane is one item with frozen legacy oracles and one terminal
+verdict, not a parallel queue. Anti-bloat applies to governance itself: a rule
+with no check and no decision behind it is debt.
+
+## North Star impact check
+
+Classify `north_star_impact` before a durable structural change: `none`/
+`applies` → native workflow; `clarifies` → FAQ/skill/map/check; `sub_star` →
+declare the **parent/child boundary** and what it cannot override; `amends`/
+`conflicts` → ADR + North Star diff before implementation. Ask whether the
+change is a **mechanism or a new center** and which check keeps a mechanism from
+becoming the mission. Deletion that changes no decision skips the ADR.
+
 ## Doc lattice (layers)
 
 Build only layers the repo needs. See the [Doc lattice](https://docs.page/arenukvern/skill_steward/core/doc-lattice) concept (layer catalog).

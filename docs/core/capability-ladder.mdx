@@ -1,0 +1,40 @@
+# Concept: capability ladder
+
+A distributed skill must complete its loop in **any repo**, including one that
+has never adopted Steward. Global CLI and MCP are optional accelerators, never
+authority or a precondition.
+
+## Three rungs
+
+1. **Native gate** — the repo's own validation command, named in its `AGENTS.md`
+   or a plain contract file. The skill's procedure runs here.
+2. **Optional accelerator** — the `steward` CLI/MCP, if installed: one receipt,
+   typed actions, claim checks, eval runners. It can enforce more and emit
+   richer evidence, but the loop does not wait for it.
+3. **Named refusal** — when neither a needed capability nor a native equivalent
+   exists, name the gap, use the narrowest native read/edit/check, and record the
+   limitation. A silent skip or a green-looking fallback is not a refusal.
+
+`quality.validate` is simply the repo's own native validation command when the
+Steward CLI is absent. `steward map`/`adopt`/`claim check` apply only where
+installed. The numbered work-discipline rules are repo-agnostic; only the
+adapters are language- or framework-specific.
+
+## Why a ladder
+
+Skills are installed with `npx skills` into projects of any language, framework
+and tooling maturity. A procedure that begins with a CLI call is a procedure that
+fails for most of its audience. A cap, a check or a contract that only the CLI
+can read is not a cap — it is an optional convenience.
+
+See [verification-budget](verification-budget) for the runner-neutral contract
+that enforces caps at the first rung, and
+[distribution-boundaries](distribution-boundaries) for mission vs delivery
+surface.
+
+## Adoption check
+
+Copy a skill into an unrelated repo with no Steward installation and complete
+one workflow using only its shipped files and that repo's native gate. Minimum
+artifact: the native command used, the accelerator (if any), and the named gap
+if a capability was unavailable.

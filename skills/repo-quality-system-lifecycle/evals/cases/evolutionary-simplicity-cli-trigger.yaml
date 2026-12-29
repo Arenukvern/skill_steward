@@ -6,7 +6,7 @@ rules:
   - kind: file_exists
     path: references/evals.md
   - kind: file_exists
-    path: ../../docs/core/evolutionary-simplicity.mdx
+    path: references/evolutionary-simplicity.md
   - kind: body_includes_any
     path: SKILL.md
     terms: ["evolutionary simplicity"]
@@ -14,17 +14,17 @@ rules:
     path: SKILL.md
     terms: ["split, compress, promote, demote, delete, or stay native"]
   - kind: body_includes_any
-    path: ../../docs/core/evolutionary-simplicity.mdx
+    path: references/evolutionary-simplicity.md
     terms: ["simplicity is not a shape; it is a direction of evolution"]
   - kind: body_includes_any
-    path: ../../docs/core/evolutionary-simplicity.mdx
+    path: references/evolutionary-simplicity.md
     terms: ["Split when ownership, proof, effects, cadence, or audience diverge"]
   - kind: body_includes_any
-    path: ../../docs/core/evolutionary-simplicity.mdx
+    path: references/evolutionary-simplicity.md
     terms: ["Compress when user intent, CI flow, or navigation converges"]
   - kind: body_includes_any
-    path: ../../docs/core/evolutionary-simplicity.mdx
+    path: references/evolutionary-simplicity.md
     terms: ["child truths remain inspectable"]
   - kind: body_includes_any
-    path: ../../docs/DX_FAQ.mdx
+    path: references/quality-contract.md
     terms: ["Command surface evolution"]

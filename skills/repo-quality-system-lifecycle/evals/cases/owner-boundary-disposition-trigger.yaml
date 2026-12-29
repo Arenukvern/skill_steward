@@ -18,5 +18,5 @@ rules:
     path: references/ecology-review.md
     terms: ["move to consumer proof"]
   - kind: body_includes_any
-    path: ../../docs/repo-quality-contracts.mdx
+    path: references/quality-contract.md
     terms: ["The producer repo owns architecture, public contract, release provenance, and compatibility claims"]

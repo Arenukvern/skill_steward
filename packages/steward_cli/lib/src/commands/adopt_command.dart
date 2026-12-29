@@ -158,61 +158,34 @@ Welcome. This project uses **Skill Steward** to make repository purpose, validat
 
 ## Operational Desk
 
-- **Validate first**: use the native validation command recorded in `steward.yaml` (`quality.validate`). That is the delivery gate.
+- **Validate first**: the native `quality.validate` command in `steward.yaml` is the delivery gate.
 - **Show operational map**: `steward map`
-- **Health, not a preflight**: `steward doctor --json` inspects adoption. It does not replace the native gate and is not required before ordinary edits.
+- **Health, not a preflight**: `steward doctor --json` inspects adoption, it is not required before ordinary edits.
 
 ## Work discipline
 
-1. Two attempts on the same owner with no new evidence → rewrite, delete, or hand off. Do not open a third local patch.
-2. One obligation per claimant. Adjacent finds are a handoff, not the next edit.
-3. Prove the product or use-path before adding fixtures.
-4. Name the use-path. Fixture-only work, or a suite you will not rerun, is not delivery.
-5. Run the native gate for the change. A suite too slow to run on the edit is the bug.
-6. Keep the plan a spine. Fold into the open item, or extract and delete. Do not open a parallel queue.
+1. Name the outcome: a product use-path **or** a compression/refactor target with a measured before/after (rules, always-read bytes, files, gate time, latency, AX/DX).
+2. Two attempts on the same repair with no new evidence → rewrite, delete, or hand off. A declared rewrite lane keeps one claimant, frozen legacy oracles and one terminal verdict.
+3. One obligation per claimant. Adjacent finds are a handoff, not the next edit.
+4. Run the native gate for the change. A suite too slow to run on the edit is the bug.
+5. **Compression is delivery**: deleting rules, files, stale evidence or duplicate surfaces, or a measured performance/AX-DX win, is credited with before/after numbers and a green native gate — no live-adoption proof, no ADR when no decision changes.
+6. Keep the plan a spine. Fold into the open item, or extract and delete. One rewrite-lane item is not a parallel queue.
 
-Before editing a shipping repo, name the product use-path. If the only diff is `steward.yaml`, a fixture, an eval, or an evidence note, stop or leave the work native. A handoff does not create an owner.
+Before editing a shipping repo, name the outcome. Governance-only diffs are allowed when they **reduce** the compliance surface; otherwise leave work native. A handoff does not create an owner.
 
 ## North Star Impact
 
-Before durable structural changes, classify `north_star_impact`: `none`, `applies`, `clarifies`, `sub_star`, `amends`, or `conflicts`.
-
-- `none` / `applies`: use the native workflow and validation gate.
-- `clarifies`: update the smallest FAQ, docs map, skill, check, or validation message.
-- `sub_star`: declare the local parent/child boundary and what the sub-North Star cannot override.
-- `amends` / `conflicts`: stop and write or update an ADR before changing the repo center.
-
-Ask whether the change serves real product pain, which North Star value path it serves, and whether a mechanism is becoming the mission.
+Before durable structural changes, classify `north_star_impact`: `none`/`applies` → native workflow; `clarifies` → FAQ/docs map/skill/check; `sub_star` → declare the local parent/child boundary; `amends`/`conflicts` → ADR before changing the repo center. Deletion or compression that changes no decision skips the ADR and any architecture review. Ask whether the change serves real product pain and whether a mechanism is becoming the mission.
 
 ## Claims and Evidence
 
-Before claiming readiness, maturity, harness support, steward status, or adoption:
+Before claiming readiness, maturity, harness support, steward status, or adoption: name the exact claim, check the weakest proof that supports only it, route the durable artifact (ADR / FAQ / check / current ledger / evidence / delete completed plans), and record non-claims. If the same friction loops twice, fix the owner, move repeated drift to a check, leave the path native, or stop — do not make another packet.
 
-1. Name the exact claim.
-2. Check the weakest proof that supports only that claim.
-3. Route the durable artifact:
-   - ADR for durable decisions and trade-offs.
-   - FAQ/docs for standing why/how guidance.
-   - Check/tool/test for repeated deterministic drift.
-   - Current ledger for the weakest true current status.
-   - Evidence for real proof or blocked proof.
-   - Delete completed plans after extracting durable truth.
-4. Record non-claims.
-
-If the same friction loops twice, stop before making another packet. Name the pain signal, owner, native validation gate, smallest disposition, rerun route, and non-claims; then fix the owner, move repeated drift to a check/tool/skill/current ledger, leave the path native, or stop.
-
-If this repo needs a current claim ledger, run `steward evidence init --minimal`.
-Default to no harness: do not add actions, probes, benchmarks, or scenarios unless typed actions, probes, or benchmarks help real repo work.
-Use `steward.yaml` and harness proof only when typed actions, probes, or benchmarks help real repo work.
+If this repo needs a current claim ledger, run `steward evidence init --minimal`. Default to no harness: do not add actions, probes, benchmarks or scenarios unless they help real repo work.
 
 ## Active Skills
 
-Skills are installed locally under `.agents/skills/`. You can view them using:
-- `steward list`
-
-For more information on the project charter and decisions:
-- Read [NORTH_STAR.mdx](docs/NORTH_STAR.mdx) (if present)
-- Read [ADR Index](docs/decisions/README) (if present)
+Skills are installed locally under `.agents/skills/`; view them with `steward list`. Read [NORTH_STAR.mdx](docs/NORTH_STAR.mdx) and [ADR Index](docs/decisions/README) (if present).
 ''';
       await agentsMdFile.writeAsString(agentsMdContent);
       stdout.writeln('Created AGENTS.md in project root.');

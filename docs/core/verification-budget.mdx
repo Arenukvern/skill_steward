@@ -1,0 +1,74 @@
+# Concept: verification budget
+
+A verification surface is a product surface, not a pile. Its cost must be
+**declared, capped and owned**, and the cap must be readable without any Steward
+CLI or MCP server.
+
+## The cap is an invariant
+
+Declare the budget as data in a plain contract any runner can read:
+
+```yaml
+schema: steward/verify/v1
+budget:
+  total_ms: 900000          # hard ceiling for the whole surface
+  max_cases: 400
+  max_tools: 96
+  max_skipped: 8
+  ratchet: never_increase_without_supersede
+lanes:
+  - id: unit
+    adapter: native_test
+    selection: affected        # import closure, not --all
+    budget_ms: 240000
+    supersedes: [unit_legacy_*]
+```
+
+One run emits one receipt: `lane, wall_ms, cases, skipped, red, budget_used,
+cache_hits, superseded, non_claims`. Exceeding any cap fails closed at the
+**lane** level, and a case/tool count that grows without a `supersedes` entry
+fails the ratchet. A soft warning is not a cap: warnings accumulate too. One
+budget owner (one claimant) approves growth with an explicit `supersedes` list.
+
+The contract is runner-neutral and language-neutral. `steward verify` is an
+optional accelerator that can enforce it and emit the receipt; where the CLI is
+absent, the repo's own native runner or a one-line check enforces the same data.
+This follows the [capability ladder](capability-ladder) principle: native gate →
+optional accelerator → named refusal.
+
+## The moves are the strategy
+
+Hitting a cap triggers a **disposition choice**, not a deletion instruction. Use
+the full [Evolutionary simplicity](evolutionary-simplicity) move set and the
+[Generational architecture ladder](generational-architecture-ladder):
+
+| Move | On a verification surface |
+|------|---------------------------|
+| Stay native | Keep the language/framework's own test runner; add no wrapper |
+| Split | Separate fast and acceptance lanes when owner, proof, cadence or audience diverge |
+| Compress | N overlapping cases → one frozen oracle pack or conformance suite; child truths stay inspectable |
+| Promote | Repeated friction → a check, generator or adapter conformance suite (up the ladder) |
+| Demote | A custom runner back to a native command when it stops earning maintenance |
+| Delete | Stale, duplicate or extracted surface once durable truth lives elsewhere |
+
+Generational architecture licenses **large** changes: replacing an accumulated
+test/tool layer with a contract-as-data layer and a conformance suite is a
+rewrite lane with frozen legacy oracles and one terminal verdict, not a cleanup
+sprint. The objective is stability, architecture, AX/DX and end-user/agent
+experience — not a smaller number. Compression, refactor, move and rewrite are
+credited delivery with before/after numbers and a green native gate.
+
+## Coverage without accumulation
+
+- Freeze behavioral oracles from the live implementation before replacing accumulated checks; a case that adds no new oracle is redundant.
+- Select affected contracts by default (import closure); run `--all` only on a scheduled or owner-declared rewrite lane, under the same total cap.
+- Cache by content hash of inputs; unchanged contracts cost zero. Declare `sample: N` with a falsifier for expensive lanes.
+- Skips are not free: `max_skipped` forces "run or delete with a history line".
+
+## Adoption check
+
+Before adding a test, eval case or tool, name the move, the contract it serves,
+the budget it consumes and the surface it supersedes. If no move applies and no
+supersede exists, leave the surface native. Do not add shards to hide growth, and
+do not add a watcher tool: the cap belongs to the contract, checked by one
+existing check.

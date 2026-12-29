@@ -7,7 +7,7 @@ license: MIT
 type: governance
 metadata:
   author: skill-steward
-  version: "1.1.0"
+  version: "1.3.0"
   category: harness
 ---
 
@@ -76,6 +76,24 @@ Before promoting a generalized harness change, capture the proof from both sides
 | Docs | ADR/FAQ update when the boundary changed | Keeps future agents from rediscovering the same split. |
 
 Do not promote a local fix into the generalized harness when only one consumer has a private path workaround. Keep it local until the contract, schema, or rule has a reusable shape and at least one held-out or future-agent repeat proves it transfers.
+
+## Concepts (read on demand)
+
+This package is self-contained: every relative link resolves inside the copied
+skill directory, so it works in any repo without a Skill Steward checkout.
+**Capability ladder:** native gate (this repo's own validation command) -> optional Steward CLI/MCP -> named refusal. This skill completes its loop without the CLI; see [work discipline](references/work-discipline.md).
+
+| Concept | Digest |
+| --- | --- |
+| Portable invocation, setup channels, provenance rule | [portable-invocation.md](references/portable-invocation.md) |
+| Cap as invariant, moves as strategy, large rewrite lanes | [verification-budget.md](references/verification-budget.md) |
+| Advisory result guidance and its measured limits | [output-guidance.md](references/output-guidance.md) |
+| Work discipline, compression credited, rewrite lane | [work-discipline.md](references/work-discipline.md) |
+| T1 routing cases | [evals.md](references/evals.md) |
+
+Full concept essays: https://docs.page/arenukvern/skill_steward
+Compression and deletion of harness scaffolding are credited delivery with
+before/after numbers ([work discipline](references/work-discipline.md) §5).
 
 ## Install
 

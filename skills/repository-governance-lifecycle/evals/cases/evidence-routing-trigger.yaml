@@ -9,4 +9,4 @@ rules:
     terms: ["governance", "ADR", "doc lattice", "structural change"]
   - kind: body_includes_any
     path: SKILL.md
-    terms: ["Route Evidence Deliberately", "Evidence artifacts", "current_status_pointer", "move to evidence"]
+    terms: ["Cleanup and route evidence", "Evidence artifacts", "Compression is delivery"]
